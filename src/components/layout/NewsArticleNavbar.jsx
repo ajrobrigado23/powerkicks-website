@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
-import Logo from "../ui/Logo.jsx";
 import Button from "../ui/Button.jsx";
 import useNavigationMenu from "../../hooks/useNavigationMenu.js";
 import MenuOverlay from "./MenuOverlay.jsx";
 import {MENU_ITEMS} from "../../data/navigation.js";
+import SlideUpText from "../animations/SlideUpText.jsx";
 
 export default function NewsArticleNavbar() {
 
@@ -18,24 +17,21 @@ export default function NewsArticleNavbar() {
 
     return (
         <>
-            <nav className="fixed inset-x-0 top-0 z-40 bg-transparent px-8 py-2">
+            <nav className="fixed inset-x-0 top-0 z-40 bg-transparent px-8 py-4">
                 <div className="flex items-center justify-between">
 
                     {/* Back to news */}
                     <Link
                         to="/news"
                         aria-label="Back to Powerkicks news"
-                        className="group inline-flex items-center gap-2 text-black"
                     >
-                        <ArrowLeft
-                            size={20}
-                            strokeWidth={1.5}
-                            className="transition-transform duration-300 group-hover:-translate-x-1"
-                        />
-
-                        <span className="text-sm font-medium uppercase tracking-wider">
-                            Back to News
-                        </span>
+                        <button className="uppercase font-semibold text-sm">
+                            <SlideUpText
+                                isArrowLeft={true}
+                            >
+                                Back to news
+                            </SlideUpText>
+                        </button>
                     </Link>
 
                     <div className="flex items-center justify-between">
