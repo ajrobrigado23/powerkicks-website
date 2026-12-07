@@ -4,15 +4,35 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Preload critical fonts -->
+    <link
+            rel="preload"
+            href="/src/assets/fonts/GeneralSans-Regular.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+    />
+
+    <link
+            rel="preload"
+            href="/src/assets/fonts/Humane-Bold.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+    />
+
     <title>powerkicks-website</title>
-      <!--Everytime it reloads, it will go back to the top-->
-      <script>
-          window.history.scrollRestoration = "manual";
-          window.scrollTo(0, 0);
-      </script>
+
+    <!-- Every time the page reloads, scroll back to the top -->
+    <script>
+      window.history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+    </script>
   </head>
+
   <body>
-    <div id="root"></div>
+  <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
