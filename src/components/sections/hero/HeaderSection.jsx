@@ -30,7 +30,6 @@ export default function HeroSection() {
             */
             tl
                 .from(video, {
-                    opacity: 0,
                     scale: 1.04,
                     y: 10,
                     duration: 1.35,
@@ -123,14 +122,26 @@ export default function HeroSection() {
                 <div className="absolute inset-0 overflow-hidden bg-black">
                     <video
                         className="hero-video absolute inset-0 block h-full w-full object-cover object-center"
-                        src="/videos/Powerkicks-Video-compress.mp4"
                         poster="/videos/powerkicks-hero-poster.webp"
                         preload="metadata"
                         autoPlay
                         muted
                         loop
                         playsInline
-                    />
+                    >
+                        {/* Desktop video */}
+                        <source
+                            src="/videos/Powerkicks-Video-Compress-desktop.mp4"
+                            media="(min-width: 900px)"
+                            type="video/mp4"
+                        />
+
+                        {/* Mobile video */}
+                        <source
+                            src="/videos/Powerkicks-Video-Compress-mobile.mp4"
+                            type="video/mp4"
+                        />
+                    </video>
                 </div>
 
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/10 to-transparent" />
