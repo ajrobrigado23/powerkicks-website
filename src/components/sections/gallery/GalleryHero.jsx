@@ -49,6 +49,7 @@ const GalleryHero = forwardRef( (props, ref) => {
                     alt={firstImage.alt}
                     className="h-[800px] w-full py-2"
                     centerPercentage={firstImage.centerPercentage}
+                    priority
                 />
             </div>
 

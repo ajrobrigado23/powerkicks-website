@@ -1,9 +1,9 @@
-import imageOne from "../../../assets/images/togashi.jpg";
-import imageTwo from "../../../assets/images/asukasa.jpg";
-import imageThree from "../../../assets/images/frieren.jpg";
-import imageFour from "../../../assets/images/himmel.jpg";
-import imageFive from "../../../assets/images/kaidou.jpg";
-import imageSix from "../../../assets/images/komiya.jpg";
+import imageOne from "../../../assets/images/togashi.webp";
+import imageTwo from "../../../assets/images/asukasa.webp";
+import imageThree from "../../../assets/images/frieren.webp";
+import imageFour from "../../../assets/images/himmel.webp";
+import imageFive from "../../../assets/images/kaidou.webp";
+import imageSix from "../../../assets/images/komiya.webp";
 
 export const testimonials = [
     {

@@ -23,6 +23,8 @@ export default function GalleryJourney() {
                         <img
                             src={secondImage.src}
                             alt=""
+                            loading="lazy"
+                            decoding="async"
                             className="absolute inset-0 z-0 h-full w-full object-cover object-[center_40%]"
                         />
 

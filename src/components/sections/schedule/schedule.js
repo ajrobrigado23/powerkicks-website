@@ -1,14 +1,14 @@
-import scheduleImgOne from "../../../assets/images/schedule-images/section-2.jpg";
-import scheduleImgTwo from "../../../assets/images/schedule-images/section-3.jpg";
-import scheduleImgThree from "../../../assets/images/schedule-images/section-4.jpg";
-import scheduleImgFour from "../../../assets/images/schedule-images/section-5.jpg";
-import scheduleImgFive from "../../../assets/images/schedule-images/section-6.jpg";
-import scheduleImgSix from "../../../assets/images/schedule-images/section-7.jpg";
-import scheduleImgSeven from "../../../assets/images/schedule-images/section-8.jpg";
-import scheduleImgEight from "../../../assets/images/schedule-images/section-9.jpg";
-import scheduleImgNine from "../../../assets/images/schedule-images/section-10.jpg";
-import scheduleImgTenth from "../../../assets/images/schedule-images/section-11.jpg";
-import scheduleImgEleventh from "../../../assets/images/schedule-images/section-1.jpg";
+import scheduleImgOne from "../../../assets/images/schedule-images/section-2.webp";
+import scheduleImgTwo from "../../../assets/images/schedule-images/section-3.webp";
+import scheduleImgThree from "../../../assets/images/schedule-images/section-4.webp";
+import scheduleImgFour from "../../../assets/images/schedule-images/section-5.webp";
+import scheduleImgFive from "../../../assets/images/schedule-images/section-6.webp";
+import scheduleImgSix from "../../../assets/images/schedule-images/section-7.webp";
+import scheduleImgSeven from "../../../assets/images/schedule-images/section-8.webp";
+import scheduleImgEight from "../../../assets/images/schedule-images/section-9.webp";
+import scheduleImgNine from "../../../assets/images/schedule-images/section-10.webp";
+import scheduleImgTenth from "../../../assets/images/schedule-images/section-11.webp";
+import scheduleImgEleventh from "../../../assets/images/schedule-images/section-1.webp";
 
 export const scheduleImages = [
     {
