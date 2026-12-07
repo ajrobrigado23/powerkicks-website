@@ -21,6 +21,9 @@ export default function MenuOverlay({
     useEffect(() => {
         if (!isOpen) return;
 
+        // Capture the menu trigger element for focus restoration.
+        const triggerElement = triggerRef?.current;
+
         const previousOverflow = document.body.style.overflow;
 
         document.body.style.overflow = "hidden";
@@ -37,7 +40,9 @@ export default function MenuOverlay({
         return () => {
             document.body.style.overflow = previousOverflow;
             document.removeEventListener("keydown", handleKeyDown);
-            triggerRef?.current?.focus();
+
+            // Restore focus to the original menu trigger element.
+            triggerElement?.focus();
         };
     }, [isOpen, onClose, triggerRef]);
 
