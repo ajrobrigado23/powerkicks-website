@@ -9,7 +9,7 @@ export default function NewsList() {
             min-[1024px]:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]
             min-[1300px]:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]
         ">
-            {newsItems.map((news, index) => (
+            {newsItems.map((news) => (
                 <article
                     key={news.id}
                     className="grid grid-rows-subgrid row-span-4 min-w-0 py-8"
@@ -22,7 +22,7 @@ export default function NewsList() {
                         src={news.img}
                         className="w-full aspect-[4/3] object-cover"
                         alt={news.title}
-                        loading={index === 0 ? "eager" : "lazy"}
+                        loading="lazy"
                         decoding="async"
                     />
 
