@@ -98,6 +98,8 @@ export default function BrandCarousel({ brands }) {
                                 src={brand.logo}
                                 alt={brand.name}
                                 className="h-25 object-contain"
+                                loading="lazy"
+                                decoding="async"
                             />
                         </div>
                     ))}

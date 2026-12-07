@@ -10,7 +10,8 @@ export default function SchedulePicture({
                                             // controls the vertical object-position of the image
                                             centerPercentage = "50%",
                                             horizontalPosition = "center",
-                                            delay = 0
+                                            delay = 0,
+                                            priority = false
                                         }) {
     // ref for the outer wrapper that will be clipped/revlead
     const imageWrapRef = useRef(null);
@@ -89,6 +90,7 @@ export default function SchedulePicture({
                         alt={alt}
                         centerPercentage={centerPercentage}
                         horizontalPosition={horizontalPosition}
+                        priority={priority}
                     />
             </div>
         </div>

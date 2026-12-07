@@ -1,7 +1,10 @@
 import SlideUpText from "../../animations/SlideUpText.jsx";
 import galleryImgOne from "../../../assets/images/gallery-images/IMG_7550.webp";
 
-export default function NewsCard({ title, description }) {
+export default function NewsCard({
+                                     title,
+                                     description,
+                                     loading="lazy"}) {
 
     return (
         <article>
@@ -9,7 +12,9 @@ export default function NewsCard({ title, description }) {
             <img
                 src={galleryImgOne}
                 className="py-4"
-                alt="Powerkicks news image"/>
+                alt="Powerkicks news image"
+                loading={loading}
+                decoding="async"/>
 
             {/* News */}
             <div>

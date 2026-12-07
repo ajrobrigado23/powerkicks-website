@@ -10,6 +10,7 @@ export default function LiftZoomImage({
                                           // controls the vertical object-position of the image
                                           centerPercentage = "50%",
                                           horizontalPosition = "center",
+                                          priority= false,
                                       }) {
     // creates a reference to the image element so GSAP can animate it
     const imageRef = useRef(null);
@@ -68,6 +69,11 @@ export default function LiftZoomImage({
 
                 // Adds alt text for accessibility and SEO
                 alt={alt}
+
+                // Image loading optimization
+                loading={priority ? "eager" : "lazy"}
+                fetchPriority={priority ? "high" : "auto"}
+                decoding="async"
 
                 // Applies default or custom Tailwind styling to the image
                 className={imageClassName}
