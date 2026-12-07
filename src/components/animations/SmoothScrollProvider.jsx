@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function SmoothScrollProvider({ children }) {
-    // use lenis for smooth scrolling
+    // Use Lenis for smooth scrolling.
     const lenisRef = useRef(null);
 
     useEffect(() => {
@@ -18,24 +18,22 @@ export default function SmoothScrollProvider({ children }) {
 
         lenisRef.current = lenis;
 
-        // Whenever scroll moves, recalculate all ScrollTriggers
+        // Update ScrollTrigger whenever Lenis scrolls.
         const onScroll = () => {
             ScrollTrigger.update();
         };
 
-        // Everytime lenis scrolls, run onScroll
         lenis.on("scroll", onScroll);
 
-        // Animation frame loop (update every animation frame)
+        // Animation frame loop.
         const update = (time) => {
-            // Updates lenis every browser paint frame
             lenis.raf(time * 1000);
         };
 
         gsap.ticker.add(update);
         gsap.ticker.lagSmoothing(0);
 
-        // CleanUp on Unmount
+        // Cleanup on unmount.
         return () => {
             lenis.off("scroll", onScroll);
             gsap.ticker.remove(update);
@@ -44,6 +42,21 @@ export default function SmoothScrollProvider({ children }) {
         };
     }, []);
 
-    // Adds smooth scrolling behavior to wrapped components
+    // Refresh ScrollTrigger after fonts finish loading.
+    useEffect(() => {
+        let cancelled = false;
+
+        document.fonts.ready.then(() => {
+            if (!cancelled) {
+                ScrollTrigger.refresh(true);
+            }
+        });
+
+        return () => {
+            cancelled = true;
+        };
+    }, []);
+
+    // Adds smooth scrolling behavior to wrapped components.
     return children;
 }
