@@ -14,17 +14,22 @@ export default function BrandCarousel({ brands }) {
 
         if (!track) return;
 
-        const images = track.querySelectorAll("img");
-        let loaded = 0;
+        const images = Array.from(track.querySelectorAll("img"));
+        const pendingImages = new Set(images);
+        const cleanups = [];
 
+        let animation = null;
+        let cancelled = false;
+
+        // Start the marquee once all logos have settled.
         const startAnimation = () => {
-            /*
-             * The track contains four identical groups of logos.
-             * One quarter of the total width represents a complete cycle.
-             */
+            if (cancelled || animation) return;
+
             const singleWidth = track.scrollWidth / 4;
 
-            gsap.fromTo(
+            if (singleWidth <= 0) return;
+
+            animation = gsap.fromTo(
                 track,
                 { x: 0 },
                 {
@@ -36,40 +41,44 @@ export default function BrandCarousel({ brands }) {
             );
         };
 
-        // Start immediately when there are no assets to wait for.
-        if (images.length === 0) {
+        images.forEach((img) => {
+            // Handle successful and failed image requests.
+            const handleComplete = () => {
+                if (!pendingImages.delete(img)) return;
+
+                if (pendingImages.size === 0) {
+                    startAnimation();
+                }
+            };
+
+            img.addEventListener("load", handleComplete);
+            img.addEventListener("error", handleComplete);
+
+            cleanups.push(() => {
+                img.removeEventListener("load", handleComplete);
+                img.removeEventListener("error", handleComplete);
+            });
+
+            // Handle images that are already cached or completed.
+            if (img.complete) {
+                handleComplete();
+            }
+        });
+
+        if (pendingImages.size === 0) {
             startAnimation();
-            return;
         }
 
-        /*
-         * Wait until all logos are loaded before measuring the track.
-         * Image dimensions affect scrollWidth, so measuring earlier can
-         * produce an incorrect loop distance.
-         */
-        images.forEach((img) => {
-            if (img.complete) {
-                loaded++;
+        // Clean up listeners and animation on unmount.
+        return () => {
+            cancelled = true;
 
-                if (loaded === images.length) {
-                    startAnimation();
-                }
+            cleanups.forEach((cleanup) => cleanup());
 
-                return;
-            }
+            animation?.revert();
+        };
 
-            img.addEventListener("load", () => {
-                loaded++;
-
-                if (loaded === images.length) {
-                    startAnimation();
-                }
-            });
-        });
-    }, {
-                // Restrict GSAP's selector scope to this component.
-                scope: containerRef,
-            });
+    }, { scope: containerRef });
 
     return (
         <div className="flex flex-col items-center justify-center pt-[2rem]">
@@ -98,7 +107,7 @@ export default function BrandCarousel({ brands }) {
                                 src={brand.logo}
                                 alt={brand.name}
                                 className="h-25 object-contain"
-                                loading="lazy"
+                                loading="eager"
                                 decoding="async"
                             />
                         </div>
