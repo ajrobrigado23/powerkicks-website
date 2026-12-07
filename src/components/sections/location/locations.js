@@ -1,6 +1,6 @@
-import waltermartDasma from "../../../assets/images/waltermart-dasma-gym.jpg";
-import robinsonGenTri from "../../../assets/images/rob-gen-tri.jpg";
-import imusMainGym from "../../../assets/images/imus-gym.jpg";
+import waltermartDasma from "../../../assets/images/waltermart-dasma-gym.webp";
+import robinsonGenTri from "../../../assets/images/rob-gen-tri.webp";
+import imusMainGym from "../../../assets/images/imus-gym.webp";
 
 export const locations = [
     {
