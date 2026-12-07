@@ -124,6 +124,8 @@ export default function HeroSection() {
                     <video
                         className="hero-video absolute inset-0 block h-full w-full object-cover object-center"
                         src="/videos/Powerkicks-Video-compress.mp4"
+                        poster="/videos/powerkicks-hero-poster.webp"
+                        preload="metadata"
                         autoPlay
                         muted
                         loop
