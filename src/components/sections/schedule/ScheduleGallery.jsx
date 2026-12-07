@@ -5,12 +5,12 @@ import TrainingScheduleDetails from "./TrainingScheduleDetails.jsx";
 
 export default function ScheduleGallery() {
 
-    const firstImage = scheduleImages[0];
+    // const firstImage = scheduleImages[0];
     const secondImage = scheduleImages[1];
     const thirdImage = scheduleImages[2];
     const fourImage = scheduleImages[3];
     const fiveImage = scheduleImages[4];
-    const sixImage = scheduleImages[5];
+    // const sixImage = scheduleImages[5];
     const sevenImage = scheduleImages[6];
     const eightImage = scheduleImages[7];
     const nineImage = scheduleImages[8];
