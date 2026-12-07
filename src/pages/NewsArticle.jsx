@@ -14,11 +14,15 @@ export default function NewsArticle() {
                 <article className="grid grid-cols-12 gap-x-6 gap-y-12">
 
                     {/* Article image */}
+                    {/* Article image */}
                     <figure className="col-span-12">
                         <img
                             src={newsItems[0].img}
                             className="w-full h-[500px] object-cover object-top"
                             alt={newsItems[0].title}
+                            loading="eager"
+                            fetchPriority="high"
+                            decoding="async"
                         />
 
                         <figcaption className="mt-2 text-right text-xs font-medium">
@@ -54,6 +58,8 @@ export default function NewsArticle() {
                             src={newsItems[0].img}
                             className="w-full h-[500px] object-cover object-top"
                             alt={newsItems[0].title}
+                            loading="lazy"
+                            decoding="async"
                         />
 
                         <figcaption className="mt-2 text-right text-xs font-medium">
@@ -66,6 +72,8 @@ export default function NewsArticle() {
                             src={newsItems[0].img}
                             className="w-full h-[500px] object-cover object-top"
                             alt={newsItems[0].title}
+                            loading="lazy"
+                            decoding="async"
                         />
 
                         <figcaption className="mt-2 text-right text-xs font-medium">
