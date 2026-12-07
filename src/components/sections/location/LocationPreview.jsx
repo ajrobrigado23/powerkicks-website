@@ -119,6 +119,8 @@ export default function LocationPreview({ activeLocation, activeIndex,rowRefs })
                         ref={imageRef}
                         src={activeLocation.image}
                         alt={activeLocation.title}
+                        loading="eager"
+                        decoding="async"
                         className="h-full w-full object-cover"
                     />
                 </div>

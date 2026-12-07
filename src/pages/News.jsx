@@ -143,6 +143,7 @@ export default function News() {
                                     <NewsCard
                                         title={newsItems[0].title}
                                         description={newsItems[0].description}
+                                        loading="eager"
                                     />
                                     <NewsCard
                                         title={newsItems[0].title}
