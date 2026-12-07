@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 
-export default function LocationPreview({ activeLocation, activeRow }) {
+export default function LocationPreview({ activeLocation, activeIndex,rowRefs }) {
     // floating preview container (moves up/down)
     const panelRef = useRef(null);
     // wrapper of the image (for fade animation)
@@ -33,26 +33,41 @@ export default function LocationPreview({ activeLocation, activeRow }) {
         });
     }, [activeLocation]);
 
-    // Position panel (code logic)
+    // Position the preview panel based on the hovered row.
     useGSAP(() => {
 
-        if (!panelRef.current || !activeRow || !activeLocation) return;
+        if (!panelRef.current || activeIndex === null || !activeLocation) return;
 
-        // exact position of the hovered row on the screen (works with - scrolling, complex layout, transforms and responsive design)
+        // Retrieve the hovered row's DOM element after rendering.
+        const activeRow = rowRefs.current[activeIndex];
+
+        // Get the panel's parent container.
+        const offsetParent = panelRef.current.offsetParent;
+
+        // Prevent errors if the row or parent container is unavailable.
+        if (!activeRow || !offsetParent) return;
+
+        // Get the exact position of the hovered row.
         const rect = activeRow.getBoundingClientRect();
-        // position of the panel’s parent container
-        const parentRect = panelRef.current.offsetParent.getBoundingClientRect();
-        // height of preview panel
+
+        // Get the position of the panel's parent container.
+        const parentRect = offsetParent.getBoundingClientRect();
+
+        // Get the height of the preview panel.
         const panelHeight = panelRef.current.offsetHeight;
-        // formula, it aligns center to center with the row
-        const targetY = rect.top - parentRect.top + rect.height / 2 - panelHeight / 2;
-        // moves the panel vertically
+
+        // Align the center of the panel with the center of the hovered row.
+        const targetY =
+            rect.top - parentRect.top + rect.height / 2 - panelHeight / 2;
+
+        // Move the panel vertically.
         gsap.to(panelRef.current, {
             y: targetY,
             duration: 0.65,
             ease: "power3.out",
         });
-    }, [activeRow, activeLocation]);
+
+    }, [activeIndex, activeLocation, rowRefs]);
 
     // Image animation (on hover change)
     useGSAP(() => {

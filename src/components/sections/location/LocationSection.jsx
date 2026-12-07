@@ -22,10 +22,6 @@ export default function LocationSection() {
     const activeLocation =
         activeIndex !== null ? locations[activeIndex] : null;
 
-    // gets the DOM element of the hovered row
-    const activeRow =
-        activeIndex !== null ? rowRefs.current[activeIndex] : null;
-
     // has something hovered
     const hasActiveHover = activeIndex !== null;
 
@@ -52,7 +48,8 @@ export default function LocationSection() {
                             {/* display the hover image preview */}
                             <LocationPreview
                                 activeLocation={activeLocation}
-                                activeRow={activeRow}
+                                activeIndex={activeIndex}
+                                rowRefs={rowRefs}
                             />
                         </div>
                         <div />
