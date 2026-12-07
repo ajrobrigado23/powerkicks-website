@@ -1,4 +1,4 @@
-import galleryImgOne from "../assets/images/gallery-images/IMG_7550.JPG";
+import galleryImgOne from "../assets/images/gallery-images/IMG_7550.webp";
 
 // Temporary news data for the layout.
 export const newsItems = [

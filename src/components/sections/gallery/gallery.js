@@ -1,12 +1,12 @@
-import galleryImgOne from "../../../assets/images/gallery-images/IMG_7550.JPG";
-import galleryImgTwo from "../../../assets/images/gallery-images/IMG_7594.JPG";
-import galleryImgThree from "../../../assets/images/gallery-images/IMG_7095.JPG";
-import galleryImgFour from "../../../assets/images/gallery-images/IMG_7640.JPG";
-import galleryImgFive from "../../../assets/images/gallery-images/IMG_7666.JPG";
-import galleryImgSix from "../../../assets/images/gallery-images/IMG_7553.JPG";
-import galleryImgSeven from "../../../assets/images/gallery-images/IMG_7551.JPG";
-import galleryImgEight from "../../../assets/images/gallery-images/IMG_7100.JPG";
-import galleryImgNinth from "../../../assets/images/gallery-images/IMG_7119.JPG";
+import galleryImgOne from "../../../assets/images/gallery-images/IMG_7550.webp";
+import galleryImgTwo from "../../../assets/images/gallery-images/IMG_7594.webp";
+import galleryImgThree from "../../../assets/images/gallery-images/IMG_7095.webp";
+import galleryImgFour from "../../../assets/images/gallery-images/IMG_7640.webp";
+import galleryImgFive from "../../../assets/images/gallery-images/IMG_7666.webp";
+import galleryImgSix from "../../../assets/images/gallery-images/IMG_7553.webp";
+import galleryImgSeven from "../../../assets/images/gallery-images/IMG_7551.webp";
+import galleryImgEight from "../../../assets/images/gallery-images/IMG_7100.webp";
+import galleryImgNinth from "../../../assets/images/gallery-images/IMG_7119.webp";
 
 export const galleryImages = [
     {
