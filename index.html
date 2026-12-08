@@ -32,10 +32,21 @@
 
     <title>powerkicks-website</title>
 
+    <style>
+      html[data-home-loader-deadline] body { background-color: #000; }
+    </style>
+
     <!-- Every time the page reloads, scroll back to the top -->
     <script>
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
+
+      if (location.pathname === "/" && performance.getEntriesByType("navigation")[0]?.type !== "back_forward") {
+        const maxWait = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 3000 : 5500;
+        const { dataset } = document.documentElement;
+        dataset.homeLoaderDeadline = performance.now() + maxWait;
+        window.setTimeout(() => delete dataset.homeLoaderDeadline, maxWait);
+      }
     </script>
   </head>
 
