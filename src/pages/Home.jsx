@@ -1,8 +1,10 @@
 import Header from "../components/layout/Header.jsx";
+import HomepageLoader from "../components/layout/HomepageLoader.jsx";
 import { useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import useHomepageLoader from "../hooks/useHomepageLoader.js";
 
 import BrandSection from "../components/sections/brand/BrandSection.jsx";
 import TrainingSection from "../components/sections/training/TrainingSection.jsx";
@@ -16,6 +18,8 @@ import Footer from "../components/layout/Footer.jsx";
 const Home = () => {
     const headerRef = useRef(null);
     const logoSectionRef = useRef(null);
+    const { phase, finishExit } = useHomepageLoader(headerRef);
+    const showLoader = phase !== "done";
 
     const [navScrolled, setNavScrolled] = useState(false);
 
@@ -129,26 +133,30 @@ const Home = () => {
 
     return (
         <>
-            <Header ref={headerRef} navScrolled={navScrolled} />
+            {showLoader && <HomepageLoader phase={phase} onExit={finishExit} />}
 
-            <main>
-                <div ref={logoSectionRef}>
-                    <BrandSection />
-                </div>
+            <div inert={showLoader}>
+                <Header ref={headerRef} navScrolled={navScrolled} playHeroEntrance={!showLoader} />
 
-                <TrainingSection />
-                <InstructorsSection />
-                <LocationSection />
-                <TestimonialSection />
-                <FAQSection />
+                <main>
+                    <div ref={logoSectionRef}>
+                        <BrandSection />
+                    </div>
 
-                <PowerkicksMarqueeSection
-                    backgroundColorBlack={true}
-                    textIsBlack={false}
-                />
-            </main>
+                    <TrainingSection />
+                    <InstructorsSection />
+                    <LocationSection />
+                    <TestimonialSection />
+                    <FAQSection />
 
-            <Footer />
+                    <PowerkicksMarqueeSection
+                        backgroundColorBlack={true}
+                        textIsBlack={false}
+                    />
+                </main>
+
+                <Footer />
+            </div>
         </>
     );
 };
