@@ -1,0 +1,59 @@
+.brand-carousel-viewport {
+    container-type: inline-size;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+.brand-carousel-track {
+    display: flex;
+    width: max-content;
+    animation: scroll-brand-logos 50s linear infinite;
+}
+
+.brand-carousel-list {
+    display: flex;
+    flex: none;
+    min-width: 100cqw;
+}
+
+.brand-carousel-item {
+    display: flex;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    height: 4.5rem;
+    padding-inline: clamp(16px, 2vw, 32px);
+}
+
+.brand-carousel-logo {
+    width: min(24vw, var(--brand-logo-size));
+    max-width: none;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+@keyframes scroll-brand-logos {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-carousel-viewport {
+        mask-image: none;
+    }
+
+    .brand-carousel-track {
+        width: 100%;
+        animation: none;
+    }
+
+    .brand-carousel-list {
+        flex-wrap: wrap;
+        width: 100%;
+    }
+
+    .brand-carousel-list[aria-hidden="true"] {
+        display: none;
+    }
+}
