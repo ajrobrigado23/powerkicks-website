@@ -61,8 +61,8 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
     return (
         <section ref={sectionRef} aria-labelledby="home-hero-title">
             <div
-                className="grid items-center gap-6 px-page-gutter pt-28 pb-12 tablet:min-h-[70vh]
-                           tablet:grid-cols-[minmax(0,1fr)_minmax(0,32%)] tablet:gap-x-10"
+                className="bg-red-100 grid items-end gap-6 px-page-gutter pt-26 pb-12 tablet:min-h-[65vh]
+                           tablet:grid-cols-[minmax(0,1fr)_minmax(0,32%)] tablet:items-center tablet:gap-x-10"
             >
                 <h1
                     id="home-hero-title"
@@ -98,7 +98,7 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
 
             <BrandSection />
 
-            <div ref={videoSectionRef} className="relative h-[40vh] w-full overflow-hidden bg-black">
+            <div ref={videoSectionRef} className="relative h-[60vh] w-full overflow-hidden bg-black">
                 <video
                     ref={videoRef}
                     className="absolute inset-0 block h-full w-full object-cover object-top"
