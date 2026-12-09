@@ -8,7 +8,7 @@ export default function FAQSection () {
     const [openIndex, setOpenIndex] = useState(null);
 
     return (
-        <section className="w-full px-10 pt-[2rem] pb-[2rem] bg-black text-white">
+        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem] bg-black text-white">
             <div className="flex flex-col min-[700px]:gap-15 tablet:gap-20">
                 {/* Section heading */}
                 <div className="pb-15 text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold min-[700px]:pb-6">

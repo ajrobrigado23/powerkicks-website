@@ -54,7 +54,7 @@ export default function TrainingSection() {
     return (
         <section
             ref={sectionRef}
-            className="grid grid-cols-[1fr_1.8fr] grid-rows-[auto_auto_auto_auto] w-full px-10 py-10 gap-[2rem] bg-black text-white"
+            className="grid grid-cols-[1fr_1.8fr] grid-rows-[auto_auto_auto_auto] w-full px-page-gutter py-10 gap-[2rem] bg-black text-white"
         >
             {/* Section introduction */}
             <div className="row-start-1 col-span-2">

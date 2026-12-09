@@ -5,7 +5,7 @@ import { coaches } from "./coaches.js";
 export default function InstructorsSection() {
     return(
         <section
-            className="grid grid-cols-[1fr_1.8fr] w-full px-10 py-10 gap-[2rem] bg-black text-white"
+            className="grid grid-cols-[1fr_1.8fr] w-full px-page-gutter py-10 gap-[2rem] bg-black text-white"
         >
             {/* 1st Row */}
             <div className="col-span-2">

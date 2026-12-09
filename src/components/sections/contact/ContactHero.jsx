@@ -4,7 +4,7 @@ import ContactInformation from "./ContactInformation.jsx";
 export default function ContactHero() {
 
     return(
-        <section className="grid grid-cols-12 px-10 pt-[8rem] pb-[2rem] w-full">
+        <section className="grid grid-cols-12 px-page-gutter pt-[8rem] pb-[2rem] w-full">
             <div className="col-span-12 text-white">
                 <TextReveal
                     as="h1"

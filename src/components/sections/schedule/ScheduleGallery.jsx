@@ -18,7 +18,7 @@ export default function ScheduleGallery() {
     const eleventhImage = scheduleImages[10];
 
     return (
-        <section className="grid grid-cols-12 px-10 pt-20 text-white min-[751px]:pt-0">
+        <section className="grid grid-cols-12 px-page-gutter pt-20 text-white min-[751px]:pt-0">
             {/* 1st Row */}
             <div className="col-span-12 pb-[2rem] min-[601px]:col-span-5 min-[601px]:pb-0">
                 {/* header */}

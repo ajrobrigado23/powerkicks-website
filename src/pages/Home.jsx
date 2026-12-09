@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useHomepageLoader from "../hooks/useHomepageLoader.js";
 
-import BrandSection from "../components/sections/brand/BrandSection.jsx";
 import TrainingSection from "../components/sections/training/TrainingSection.jsx";
 import InstructorsSection from "../components/sections/instructors/InstructorsSection.jsx";
 import LocationSection from "../components/sections/location/LocationSection.jsx";
@@ -17,7 +16,7 @@ import Footer from "../components/layout/Footer.jsx";
 
 const Home = () => {
     const headerRef = useRef(null);
-    const logoSectionRef = useRef(null);
+    const videoSectionRef = useRef(null);
     const { phase, finishExit } = useHomepageLoader(headerRef);
     const showLoader = phase !== "done";
 
@@ -28,9 +27,9 @@ const Home = () => {
 
     useGSAP(() => {
         const header = headerRef.current;
-        const logoSection = logoSectionRef.current;
+        const videoSection = videoSectionRef.current;
 
-        if (!header || !logoSection) return;
+        if (!header || !videoSection) return;
 
         const showTopNav = () => {
             gsap.killTweensOf(".nav-inner");
@@ -91,7 +90,7 @@ const Home = () => {
             });
         };
 
-        // Hide the initial navbar as the header scrolls out of view.
+        // Hide the initial navbar when leaving the top of the homepage.
         const trigger1 = ScrollTrigger.create({
                                                   trigger: header,
                                                   start: "top top",
@@ -107,9 +106,9 @@ const Home = () => {
                                                   },
                                               });
 
-        // Switch navbar variants when the brand section reaches the viewport threshold.
+        // Switch navbar variants when the hero video reaches the viewport threshold.
         const trigger2 = ScrollTrigger.create({
-                                                  trigger: logoSection,
+                                                  trigger: videoSection,
                                                   start: "top 10%",
                                                   onEnter: () => {
                                                       showScrolledNav();
@@ -136,13 +135,14 @@ const Home = () => {
             {showLoader && <HomepageLoader phase={phase} onExit={finishExit} />}
 
             <div inert={showLoader}>
-                <Header ref={headerRef} navScrolled={navScrolled} playHeroEntrance={!showLoader} />
+                <Header
+                    ref={headerRef}
+                    navScrolled={navScrolled}
+                    playHeroEntrance={!showLoader}
+                    videoSectionRef={videoSectionRef}
+                />
 
                 <main>
-                    <div ref={logoSectionRef}>
-                        <BrandSection />
-                    </div>
-
                     <TrainingSection />
                     <InstructorsSection />
                     <LocationSection />

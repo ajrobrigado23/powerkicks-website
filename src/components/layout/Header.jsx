@@ -2,17 +2,12 @@ import NavBar from "./NavBar.jsx";
 import HeroSection from "../sections/hero/HeaderSection.jsx";
 import { forwardRef } from "react";
 
-const Header = forwardRef((props, ref) => {
-
-    const { navScrolled, playHeroEntrance } = props;
-
+const Header = forwardRef(({ navScrolled, playHeroEntrance, videoSectionRef }, ref) => {
     return (
-        <>
-            <header ref={ref} className="relative w-full min-h-screen tablet:h-screen tablet:overflow-hidden">
-                <NavBar navScrolled={navScrolled}/>
-                <HeroSection playEntrance={playHeroEntrance} />
-            </header>
-        </>
+        <header ref={ref} className="relative w-full bg-white">
+            <NavBar navScrolled={navScrolled} />
+            <HeroSection playEntrance={playHeroEntrance} videoSectionRef={videoSectionRef} />
+        </header>
     );
 });
 

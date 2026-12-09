@@ -26,7 +26,7 @@ export default function LocationSection() {
     const hasActiveHover = activeIndex !== null;
 
     return (
-        <section className="w-full px-10 pt-[2rem] pb-[2rem]">
+        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem]">
             <div className="pb-8">
                 {/* Header */}
                 <div className="flex flex-col gap-10 pb-8 min-[700px]:gap-15 tablet:gap-20">
