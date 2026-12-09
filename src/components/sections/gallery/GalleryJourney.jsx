@@ -15,9 +15,9 @@ export default function GalleryJourney() {
 
     return (
         <>
-            <section className="grid grid-cols-12  gap-x-4 px-10">
+            <section className="grid grid-cols-12  gap-x-4 px-page-gutter">
                 {/* step by step training journey */}
-                <div className="col-span-12 py-10 -mx-10">
+                <div className="col-span-12 py-10 -mx-page-gutter">
                     <div className="relative overflow-hidden h-[750px]">
                         {/* Image */}
                         <img
@@ -32,19 +32,19 @@ export default function GalleryJourney() {
                         <div className="absolute inset-0 z-10 bg-black/50"/>
 
                         {/* Text */}
-                        <h3 className="absolute top-10 left-10 z-20 text-white text-[clamp(2rem,6vw,10rem)] leading-[1] font-semibold uppercase">
+                        <h3 className="absolute top-10 left-page-gutter z-20 text-white text-[clamp(2rem,6vw,10rem)] leading-[1] font-semibold uppercase">
                             Our
                             <br/>
                             Step-by-Step
                             <br/>
                             Training Journey
                         </h3>
-                        <p className="absolute bottom-5 left-10 z-20 text-[clamp(0.65rem,1vw,0.75rem)] tracking-wider font-medium uppercase text-white">
+                        <p className="absolute bottom-5 left-page-gutter z-20 text-[clamp(0.65rem,1vw,0.75rem)] tracking-wider font-medium uppercase text-white">
                             Powerkicks
                         </p>
 
 
-                        <p className="absolute bottom-5 right-10 z-20 text-[clamp(0.65rem,1vw,0.75rem)] tracking-wider font-medium uppercase text-white">
+                        <p className="absolute bottom-5 right-page-gutter z-20 text-[clamp(0.65rem,1vw,0.75rem)] tracking-wider font-medium uppercase text-white">
                             2026
                         </p>
 

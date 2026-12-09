@@ -6,6 +6,8 @@
     --font-sans: "General Sans", sans-serif;
     --font-humane: "Humane", sans-serif;
 
+    --spacing-page-gutter: clamp(24px, 9.143px + 3.81vw, 64px);
+
     /* Custom breakpoints */
     --breakpoint-phone: 31.3125rem;
     --breakpoint-tablet: 56.25rem;
@@ -23,6 +25,6 @@ body,
 
 /* Global body styles */
 body {
-    background-color: #F7F7F7;
+    background-color: #FFFFFF;
     font-family: var(--font-sans);
 }

@@ -3,7 +3,7 @@ import SlideUpText from "../animations/SlideUpText.jsx";
 export default function Footer({backgroundColorBlack=true, textColorWhite=true}) {
 
     return (
-        <footer className={`w-full px-10 pt-[2rem] pb-[1rem] ${backgroundColorBlack && "bg-black"} ${textColorWhite && "text-white"}`}>
+        <footer className={`w-full px-page-gutter pt-[2rem] pb-[1rem] ${backgroundColorBlack && "bg-black"} ${textColorWhite && "text-white"}`}>
             <div className="grid grid-cols-1 gap-10 min-[501px]:grid-cols-2">
                 {/* Terms of Service */}
                 <div className="flex flex-col">

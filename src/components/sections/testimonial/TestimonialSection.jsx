@@ -62,7 +62,7 @@ export default function TestimonialSection() {
     };
 
     return (
-        <section className="w-full px-10 pt-[2rem] pb-[2rem]">
+        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem]">
             <div className="flex flex-col min-[700px]:gap-15 tablet:gap-20">
                 {/* Header */}
                 <div className="text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold pb-6">

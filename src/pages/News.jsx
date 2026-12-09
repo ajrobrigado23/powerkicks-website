@@ -102,7 +102,7 @@ export default function News() {
                         </TextTicker>
                     </div>
 
-                    <div className="text-white flex justify-between px-10">
+                    <div className="text-white flex justify-between px-page-gutter">
                         <h5>Top news</h5>
 
                         <div className="w-[70%]">

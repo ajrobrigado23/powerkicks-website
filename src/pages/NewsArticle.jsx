@@ -9,7 +9,7 @@ export default function NewsArticle() {
         <>
             <NewsArticleNavbar></NewsArticleNavbar>
 
-            <main className="px-6 pt-[2rem] pb-20 md:px-10">
+            <main className="px-page-gutter pt-[2rem] pb-20">
 
                 <article className="grid grid-cols-12 gap-x-6 gap-y-12">
 

@@ -164,7 +164,7 @@ export default function MenuOverlay({
             <div className="
                 grid h-full grid-cols-2
                 grid-rows-[auto_1fr_auto]
-                p-8
+                px-page-gutter py-8
             ">
 
                 {/* Powerkicks branding */}
