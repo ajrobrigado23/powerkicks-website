@@ -61,8 +61,8 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
     return (
         <section ref={sectionRef} aria-labelledby="home-hero-title">
             <div
-                className="grid items-end gap-6 px-page-gutter pt-26 pb-12
-                           tablet:grid-cols-[minmax(0,1fr)_minmax(0,32%)] tablet:gap-x-10
+                className="grid items-end gap-6 px-page-gutter pt-26 pb-[clamp(3rem,3.25vw,5rem)] text-[clamp(0.95rem,1.15vw,1.125rem)]
+                           tablet:grid-cols-[minmax(0,1fr)_clamp(32%,26.5em,40%)] tablet:gap-x-10
                            tablet:pt-[clamp(8rem,4.5rem_+_6.75vw,12.75rem)]"
             >
                 <h1
@@ -81,9 +81,9 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
                 </h1>
 
                 <div className="hero-copy">
-                    <p className="max-w-[44ch] text-[clamp(0.95rem,1.15vw,1.125rem)] leading-relaxed font-medium text-[#171A18]">
+                    <p className="max-w-[60ch] leading-relaxed font-medium text-[#171A18]">
                         At Powerkicks Taekwondo in Cavite, we teach students one kick at a time. Each class gives
-                        them a chance to sharpen their focus, practice with a partner, and find the discipline to
+                        them a chance to sharpen their focus, practice with a partner, and find the&nbsp;discipline to
                         try again.
                     </p>
                     <Link
