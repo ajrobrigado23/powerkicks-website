@@ -12,12 +12,14 @@ export default function BrandCarousel({ brands }) {
                         className="brand-carousel-list"
                     >
                         {brands.map(({ name, logo, size }) => (
-                            <li key={name} className="brand-carousel-item">
+                            <li key={name} className="brand-carousel-item h-18 max-phone:h-14">
                                 <img
                                     src={logo}
                                     alt={duplicate ? "" : name}
                                     style={{ "--brand-logo-size": `${size}px` }}
-                                    className="brand-carousel-logo opacity-60 grayscale transition duration-300
+                                    className="brand-carousel-logo w-[min(24vw,var(--brand-logo-size))]
+                                               max-phone:w-[min(18cqw,calc(var(--brand-logo-size)*0.8))]
+                                               opacity-60 grayscale transition duration-300
                                                hover:opacity-100 hover:grayscale-0"
                                     decoding="async"
                                 />
