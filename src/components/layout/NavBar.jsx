@@ -110,7 +110,7 @@ export default function NavBar({
                             </div>
 
                             <ul
-                                className={`nav-links ms-[6rem] flex font-bold text-[0.7rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
+                                className={`nav-links ms-auto me-[8rem] flex font-bold text-[0.7rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
                                     navScrolled && "hidden"
                                 }`}
                             >
@@ -132,11 +132,10 @@ export default function NavBar({
                             >
                                 <div className="nav-button-inner">
                                     <Button
-                                        className="flex items-center justify-center font-bold tracking-wider text-sm uppercase"
+                                        className="flex rounded-full items-center justify-center font-bold tracking-wider text-sm uppercase"
                                         padding="px-4 py-3"
-                                        backgroundColor="bg-[#B91C1C]"
                                     >
-                                        Get Free Trial
+                                        Register now
                                     </Button>
                                 </div>
                             </div>
