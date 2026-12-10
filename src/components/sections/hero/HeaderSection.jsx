@@ -61,12 +61,13 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
     return (
         <section ref={sectionRef} aria-labelledby="home-hero-title">
             <div
-                className="bg-red-100 grid items-end gap-6 px-page-gutter pt-26 pb-12 tablet:min-h-[65vh]
-                           tablet:grid-cols-[minmax(0,1fr)_minmax(0,32%)] tablet:items-center tablet:gap-x-10"
+                className="grid items-end gap-6 px-page-gutter pt-26 pb-12
+                           tablet:grid-cols-[minmax(0,1fr)_minmax(0,32%)] tablet:gap-x-10
+                           tablet:pt-[clamp(8rem,4.5rem_+_6.75vw,12.75rem)]"
             >
                 <h1
                     id="home-hero-title"
-                    className="text-[clamp(2.75rem,5.6vw,6rem)] leading-[0.98] font-bold tracking-[-0.045em] text-[#171A18]"
+                    className="text-[clamp(2.75rem,5.6vw,6rem)] leading-[0.98] font-semibold tracking-[-0.020em] text-[#171A18]"
                 >
                     <span className="block overflow-hidden">
                         <span className="hero-line block">Build discipline,</span>
