@@ -16,7 +16,7 @@ const brands = [
 
 export default function BrandSection() {
     return (
-        <section aria-label="Partners and affiliations" className="w-full py-6">
+        <section aria-label="Partners and affiliations" className="w-full py-6 max-phone:pb-5">
             <BrandCarousel brands={brands} />
         </section>
     );
