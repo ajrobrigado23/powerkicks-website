@@ -21,7 +21,7 @@ const Home = () => {
         <>
             {showLoader && <HomepageLoader phase={phase} onExit={finishExit} />}
 
-            <div inert={showLoader}>
+            <div className="home-page" inert={showLoader}>
                 <Header
                     ref={headerRef}
                     playHeroEntrance={!showLoader}
