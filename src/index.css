@@ -31,6 +31,17 @@ body,
     overflow-x: hidden;
 }
 
+/* Let mobile homepage backgrounds extend through the scrollbar gutter. */
+@media (width < 56.25rem) {
+    html:has(.home-page) {
+        scrollbar-width: none;
+    }
+
+    html:has(.home-page)::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 /* Global body styles */
 body {
     background-color: #FFFFFF;
