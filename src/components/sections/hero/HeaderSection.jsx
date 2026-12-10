@@ -83,7 +83,7 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
                 </h1>
 
                 <div className="hero-copy">
-                    <p className="max-w-[60ch] leading-relaxed font-medium text-[#171A18]">
+                    <p className="max-w-[60ch] leading-normal font-medium text-[#171A18]">
                         At Powerkicks Taekwondo in Cavite, we teach students one kick at a time. Each class gives
                         them a chance to sharpen their focus, practice with a partner, and find the&nbsp;discipline to
                         try again.

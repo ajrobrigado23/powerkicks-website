@@ -27,9 +27,10 @@ export default function DisciplineSection() {
                     Discipline defines everything.
                 </h2>
 
-                <div className="mt-10 max-w-[26em] space-y-8 tracking-wide
+                <div className="mt-10 max-w-full space-y-8 tracking-wide
                                 text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)] leading-[1.20] font-medium
-                                tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0">
+                                tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0
+                                tablet:max-w-[19em]">
                     <p className="tablet:pt-10">
                         At Powerkicks, discipline begins in the moment after a missed kick. You listen to your coach,
                         reset your stance,{" "}
@@ -49,13 +50,13 @@ export default function DisciplineSection() {
 
                 <dl className="mt-8 space-y-12 tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0">
                     {stats.map(({ value, label, description }) => (
-                        <div key={label} className="group flex flex-col gap-2 tablet:first:pt-8 tablet:last:pt-12">
-                            <dt className="text-lg leading-tight font-semibold text-[#7F7F7F]">{label}</dt>
+                        <div key={label} className="group flex flex-col gap-3 tablet:first:pt-8 tablet:last:pt-12">
+                            <dt className="text-3xl font-semibold">{label}</dt>
                             <dd className="order-first text-[clamp(3rem,5.25vw,4.75rem)] leading-none font-semibold
-                                           tracking-tight text-[#FBC352]">
+                                           text-[#FBC352]">
                                 {value}
                             </dd>
-                            <dd className="max-w-[40ch] leading-normal font-normal group-first:max-w-[44ch]">
+                            <dd className="max-w-[40ch] leading-normal font-medium group-first:max-w-[44ch] text-[#7F7F7F]">
                                 {description}
                             </dd>
                         </div>
