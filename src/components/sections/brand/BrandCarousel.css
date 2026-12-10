@@ -21,12 +21,10 @@
     flex: 1 0 auto;
     align-items: center;
     justify-content: center;
-    height: 4.5rem;
-    padding-inline: clamp(16px, 2vw, 32px);
+    padding-inline: clamp(16px, 2.50vw, 32px);
 }
 
 .brand-carousel-logo {
-    width: min(24vw, var(--brand-logo-size));
     max-width: none;
     aspect-ratio: 1;
     object-fit: contain;
