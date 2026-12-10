@@ -110,7 +110,7 @@ export default function NavBar({
                             </div>
 
                             <ul
-                                className={`nav-links ms-auto me-[8rem] flex font-bold text-[0.7rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
+                                className={`nav-links ms-auto me-[8rem] flex font-bold text-[0.70rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
                                     navScrolled && "hidden"
                                 }`}
                             >
