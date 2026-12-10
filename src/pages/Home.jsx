@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import useHomepageLoader from "../hooks/useHomepageLoader.js";
 
-import TrainingSection from "../components/sections/training/TrainingSection.jsx";
+import DisciplineSection from "../components/sections/discipline/DisciplineSection.jsx";
 import InstructorsSection from "../components/sections/instructors/InstructorsSection.jsx";
 import LocationSection from "../components/sections/location/LocationSection.jsx";
 import TestimonialSection from "../components/sections/testimonial/TestimonialSection.jsx";
@@ -143,7 +143,7 @@ const Home = () => {
                 />
 
                 <main>
-                    <TrainingSection />
+                    <DisciplineSection />
                     <InstructorsSection />
                     <LocationSection />
                     <TestimonialSection />
