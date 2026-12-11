@@ -17,13 +17,13 @@ export default function DisciplineSection() {
     return (
         <section
             aria-labelledby="discipline-title"
-            className="grid gap-12 bg-black px-page-gutter pt-28 pb-24
+            className="grid gap-12 bg-black px-page-gutter pt-38 pb-24
                        text-[clamp(0.95rem,1.15vw,1.125rem)] text-[#E7E7DB]
                        tablet:grid-cols-[minmax(0,1fr)_clamp(32%,26.5em,40%)] tablet:grid-rows-[repeat(3,auto)]
-                       tablet:gap-x-32 tablet:gap-y-0 tablet:pb-38"
+                       tablet:gap-x-32 tablet:gap-y-2 tablet:pb-38"
         >
             <div className="tablet:row-span-3 tablet:grid tablet:grid-rows-subgrid">
-                <h2 id="discipline-title" className="text-xs font-semibold tracking-widest text-[#FFFFFF]">
+                <h2 id="discipline-title" className="text-xs font-semibold tracking-widest text-[#FFFFFF] pb-[1rem]">
                     Discipline defines everything.
                 </h2>
 
@@ -51,7 +51,7 @@ export default function DisciplineSection() {
                 <dl className="mt-8 space-y-12 tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0">
                     {stats.map(({ value, label, description }) => (
                         <div key={label} className="group flex flex-col gap-3 tablet:first:pt-8 tablet:last:pt-12">
-                            <dt className="text-3xl font-semibold">{label}</dt>
+                            <dt className="text-3xl font-semibold text-[#FFFFFF]">{label}</dt>
                             <dd className="order-first text-[clamp(3rem,5.25vw,4.75rem)] leading-none font-semibold
                                            text-[#FBC352]">
                                 {value}

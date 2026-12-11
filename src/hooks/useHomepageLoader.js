@@ -44,7 +44,8 @@ export default function useHomepageLoader(headerRef) {
         return stopWaiting;
     }, [deadline, headerRef]);
 
+    const startFade = useCallback(() => setPhase("fading"), []);
     const finishExit = useCallback(() => setPhase("done"), []);
 
-    return { phase, finishExit };
+    return { phase, startFade, finishExit };
 }

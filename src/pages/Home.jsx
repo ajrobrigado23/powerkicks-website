@@ -14,17 +14,18 @@ import Footer from "../components/layout/Footer.jsx";
 const Home = () => {
     const headerRef = useRef(null);
     const videoSectionRef = useRef(null);
-    const { phase, finishExit } = useHomepageLoader(headerRef);
+    const { phase, startFade, finishExit } = useHomepageLoader(headerRef);
     const showLoader = phase !== "done";
+    const playHeroEntrance = phase === "fading" || phase === "done";
 
     return (
         <>
-            {showLoader && <HomepageLoader phase={phase} onExit={finishExit} />}
+            {showLoader && <HomepageLoader phase={phase} onFadeStart={startFade} onExit={finishExit} />}
 
             <div className="home-page" inert={showLoader}>
                 <Header
                     ref={headerRef}
-                    playHeroEntrance={!showLoader}
+                    playHeroEntrance={playHeroEntrance}
                     videoSectionRef={videoSectionRef}
                 />
 

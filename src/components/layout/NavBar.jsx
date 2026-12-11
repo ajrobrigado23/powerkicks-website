@@ -13,6 +13,7 @@ export default function NavBar({
                                    navScrolled,
                                    isBlack = false,
                                    compactNavigationRef,
+                                   animateOnMount = true,
                                }) {
     
     const navigationRef = useRef(null);
@@ -27,6 +28,8 @@ export default function NavBar({
 
     // Reveal the navbar content when the navbar mounts.
     useGSAP(() => {
+        if (!animateOnMount) return;
+
         gsap.fromTo(
             [".nav-text-inner", ".nav-button-inner"],
             {
@@ -40,7 +43,7 @@ export default function NavBar({
                 delay: 0.25,
             }
         );
-    },{scope: navigationRef});
+    }, { scope: navigationRef, dependencies: [animateOnMount], revertOnUpdate: true });
 
     // External link attributes.
     const getLinkProps = (item) => {
