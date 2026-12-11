@@ -58,7 +58,9 @@ export default function DisciplineSection() {
                                 {value}
                             </dd>
                             <dd className="max-w-[40ch] leading-normal font-medium group-first:max-w-[44ch] text-[#7F7F7F]">
-                                {description}
+                                <ScrollRevealText>
+                                    {description}
+                                </ScrollRevealText>
                             </dd>
                         </div>
                     ))}
