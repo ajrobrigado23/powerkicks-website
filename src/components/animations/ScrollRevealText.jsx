@@ -74,8 +74,8 @@ export default function ScrollRevealText({ as: Tag = "p", className, children, s
                     { transform: "translate3d(0, 0, 0)" },
                 ], {
                     delay: index * 62.5,
-                    duration: 1000,
-                    easing: "cubic-bezier(0.16, 1, 0.35, 1)",
+                    duration: 760,
+                    easing: "cubic-bezier(0.16, 0.76, 0.4, 1)",
                     fill: "backwards",
                 });
             });
