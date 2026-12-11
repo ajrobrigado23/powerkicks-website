@@ -1,13 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { useGSAP } from "@gsap/react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SlideUpText from "../../animations/SlideUpText.jsx";
 import BrandSection from "../brand/BrandSection.jsx";
 
-export default function HeroSection({ playEntrance = true, videoSectionRef }) {
-    const sectionRef = useRef(null);
-    const entranceRef = useRef(null);
+export default function HeroSection({ videoSectionRef }) {
     const videoRef = useRef(null);
     const [hasPlayingFrame, setHasPlayingFrame] = useState(false);
 
@@ -39,27 +35,8 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
         };
     }, []);
 
-    useGSAP(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-        const timeline = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
-        entranceRef.current = timeline;
-
-        timeline
-            .from(".hero-line", { yPercent: 100, duration: 0.9, stagger: 0.12 })
-            .from(".hero-copy", { opacity: 0, y: 18, duration: 0.55 }, "-=0.4");
-
-        return () => {
-            entranceRef.current = null;
-        };
-    }, { scope: sectionRef });
-
-    useLayoutEffect(() => {
-        if (playEntrance) entranceRef.current?.play();
-    }, [playEntrance]);
-
     return (
-        <section ref={sectionRef} aria-labelledby="home-hero-title">
+        <section aria-labelledby="home-hero-title">
             <div
                 className="grid items-end gap-6 px-page-gutter pt-26 pb-[clamp(3rem,3.25vw,5rem)] text-[clamp(0.95rem,1.15vw,1.125rem)]
                            max-phone:pt-32 max-phone:pb-5
@@ -71,31 +48,33 @@ export default function HeroSection({ playEntrance = true, videoSectionRef }) {
                     className="text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.98] font-semibold tracking-[-0.020em]
                                text-[#171A18] tablet:text-[clamp(2.75rem,5.6vw,6rem)]"
                 >
-                    <span className="block overflow-hidden">
-                        <span className="hero-line block">Build discipline,</span>
+                    <span className="block [clip-path:inset(-0.08em)]">
+                        <span className="hero-reveal-line block">Build discipline,</span>
                     </span>{" "}
-                    <span className="block overflow-hidden">
-                        <span className="hero-line block">one kick at</span>
+                    <span className="block [clip-path:inset(-0.08em)]">
+                        <span className="hero-reveal-line block">one kick at</span>
                     </span>{" "}
-                    <span className="block overflow-hidden">
-                        <span className="hero-line block text-[#646464]">a time.</span>
+                    <span className="block [clip-path:inset(-0.08em)]">
+                        <span className="hero-reveal-line block text-[#646464]">a time.</span>
                     </span>
                 </h1>
 
-                <div className="hero-copy">
-                    <p className="max-w-[60ch] leading-normal font-medium text-[#171A18]">
+                <div>
+                    <p className="hero-reveal-copy max-w-[60ch] leading-normal font-medium text-[#171A18]">
                         At Powerkicks Taekwondo in Cavite, we teach students one kick at a time. Each class gives
                         them a chance to sharpen their focus, practice with a partner, and find the&nbsp;discipline to
                         try again.
                     </p>
-                    <Link
-                        to="/contact"
-                        aria-label="Get Free Trial"
-                        className="mt-4 inline-flex rounded-full bg-[#B91C1C] text-xs font-bold text-white uppercase
-                                   focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C]"
-                    >
-                        <SlideUpText isButton padding="px-4 py-3">Get Free Trial</SlideUpText>
-                    </Link>
+                    <div className="mt-4 flex w-fit [clip-path:inset(-6px)]">
+                        <Link
+                            to="/contact"
+                            aria-label="Get Free Trial"
+                            className="hero-reveal-cta inline-flex rounded-full bg-[#B91C1C] text-xs font-bold text-white uppercase
+                                       focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B91C1C]"
+                        >
+                            <SlideUpText isButton padding="px-4 py-3">Get Free Trial</SlideUpText>
+                        </Link>
+                    </div>
                 </div>
             </div>
 

@@ -22,12 +22,21 @@ function shuffleArray(array) {
 // Shuffle once when the module is loaded.
 const SHUFFLED_TENETS = shuffleArray(TENETS);
 
-export default function HomepageLoader({ phase, onExit }) {
+export default function HomepageLoader({ phase, onFadeStart, onExit }) {
     const overlayRef = useRef(null);
     const progressRef = useRef(null);
     const fillTimelineRef = useRef(null);
+    const isFading = phase === "fading";
 
     useLayoutEffect(() => {
+        if (isFading) {
+            // The scrollbar is back for text measurement, but the overlay still blocks scrolling.
+            const overlay = overlayRef.current;
+            const preventWheel = (event) => event.preventDefault();
+            overlay.addEventListener("wheel", preventWheel, { passive: false });
+            return () => overlay.removeEventListener("wheel", preventWheel);
+        }
+
         const { style } = document.documentElement;
         const previousOverflow = style.overflow;
         style.overflow = "hidden";
@@ -35,7 +44,7 @@ export default function HomepageLoader({ phase, onExit }) {
         return () => {
             style.overflow = previousOverflow;
         };
-    }, []);
+    }, [isFading]);
 
     useGSAP(() => {
         const motion = gsap.matchMedia();
@@ -66,7 +75,7 @@ export default function HomepageLoader({ phase, onExit }) {
         return () => motion.revert();
     }, { scope: overlayRef });
 
-    const isExiting = phase === "exiting";
+    const isExiting = phase === "exiting" || phase === "fading";
 
     useGSAP(() => {
         if (!isExiting) return;
@@ -80,8 +89,13 @@ export default function HomepageLoader({ phase, onExit }) {
         fillTimelineRef.current?.kill();
         gsap.timeline({ onComplete: onExit })
             .to(progressRef.current, { scaleX: 1, duration: 0.42, ease: "power2.inOut" })
-            .to(overlayRef.current, { autoAlpha: 0, duration: 0.3, ease: "power2.inOut" });
-    }, { scope: overlayRef, dependencies: [isExiting, onExit], revertOnUpdate: true });
+            .to(overlayRef.current, {
+                autoAlpha: 0,
+                duration: 0.3,
+                ease: "power2.inOut",
+                onStart: onFadeStart,
+            });
+    }, { scope: overlayRef, dependencies: [isExiting, onFadeStart, onExit], revertOnUpdate: true });
 
     return (
         <div
