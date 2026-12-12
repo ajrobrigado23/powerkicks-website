@@ -24,7 +24,7 @@ export default function DisciplineSection() {
                        tablet:gap-x-32 tablet:gap-y-2 tablet:pb-38 tablet:pt-38"
         >
             <div className="tablet:row-span-3 tablet:grid tablet:grid-rows-subgrid">
-                <h2 id="discipline-title" className="text-xs font-semibold tracking-widest text-[#FFFFFF] pb-[1rem]">
+                <h2 id="discipline-title" className="text-xs font-semibold tracking-widest text-[#FFFFFF]">
                     Discipline defines everything.
                 </h2>
 
@@ -52,7 +52,7 @@ export default function DisciplineSection() {
                 <dl className="mt-8 space-y-12 tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0">
                     {stats.map(({ value, label, description }) => (
                         <div key={label} className="group flex flex-col gap-3 tablet:first:pt-8 tablet:last:pt-12">
-                            <dt className="text-3xl font-semibold text-[#FFFFFF]">{label}</dt>
+                            <dt className="text-3xl font-semibold text-[#E7E7DB]">{label}</dt>
                             <dd className="order-first text-[clamp(3rem,5.25vw,4.75rem)] leading-none font-semibold
                                            text-[#FBC352]">
                                 {value}
