@@ -1,3 +1,5 @@
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
+
 const definitions = [
     {
         question: "What is kyorugi?",
@@ -42,11 +44,13 @@ export default function TrainingSection() {
                 >
                     How we train at <span className="block text-[#666666]">powerkicks</span>
                 </h2>
-                <p className="mt-12 max-w-[23em] text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)]
-                              leading-[1.2] font-semibold text-[#000000]">
+                <ScrollRevealText
+                    className="mt-12 max-w-[23em] text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)]
+                               leading-[1.2] font-semibold text-[#000000]"
+                >
                     Kyorugi brings together footwork, timing, and control. Training starts with how you move on your own,{" "}
                     <span className="text-[#666666]">then builds toward moving with a partner.</span>
-                </p>
+                </ScrollRevealText>
             </div>
 
             <div>
@@ -57,7 +61,9 @@ export default function TrainingSection() {
                     {definitions.map(({ question, answer }) => (
                         <div key={question}>
                             <dt className="text-lg font-bold text-[#171A18] desktop:text-2xl">{question}</dt>
-                            <dd className="mt-2 max-w-[44ch] leading-normal">{answer}</dd>
+                            <ScrollRevealText as="dd" className="mt-2 max-w-[44ch] leading-normal">
+                                {answer}
+                            </ScrollRevealText>
                         </div>
                     ))}
                 </dl>
@@ -77,7 +83,9 @@ export default function TrainingSection() {
                             {String(index + 1).padStart(2, "0")}.
                         </span>
                         <h3 className="text-lg font-bold text-[#171A18] desktop:text-xl">{title}</h3>
-                        <p className="max-w-[44ch] leading-normal">{description}</p>
+                        <ScrollRevealText className="max-w-[44ch] leading-normal">
+                            {description}
+                        </ScrollRevealText>
                     </li>
                 ))}
             </ol>
