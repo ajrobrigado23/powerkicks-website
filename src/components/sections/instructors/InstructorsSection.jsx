@@ -1,11 +1,12 @@
 import CoachProfile from "./CoachProfile.jsx";
 import { coaches } from "./coaches.js";
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
 
 export default function InstructorsSection() {
     return (
         <section
             aria-labelledby="instructors-title"
-            className="grid gap-y-[clamp(3.5rem,9vw,12rem)] bg-black px-page-gutter
+            className="grid gap-y-[clamp(3.5rem,9vw,12rem)] text-[clamp(0.95rem,1.15vw,1.125rem)] bg-black px-page-gutter
                        py-[clamp(3.5rem,7vw,8rem)] text-white
                        tablet:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]
                        tablet:gap-x-[clamp(2rem,3.25vw,5rem)]"
@@ -26,10 +27,10 @@ export default function InstructorsSection() {
                         Who’s in your <span className="block text-[#7F7F7F]">corner?</span>
                     </h2>
                 </div>
-                <p className="max-w-[60ch] leading-normal font-regular">
+                <ScrollRevealText className="max-w-[60ch] leading-normal">
                     Meet the Powerkicks coaches who guide your training. From your first kick,
                     they help you sharpen your technique and build confidence on and off the mat.
-                </p>
+                </ScrollRevealText>
             </header>
 
             {coaches.map((coach, index) => (

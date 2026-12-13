@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
 import SlideUpText from "../../animations/SlideUpText.jsx";
 import EditorialPicture from "../../ui/EditorialPicture.jsx";
 
@@ -34,12 +35,12 @@ export default function CoachProfile({ coach, number }) {
             <div className="grid min-w-0 mt-4 gap-y-12
                             text-[clamp(1rem,0.875rem_+_0.35vw,1.25rem)] leading-relaxed
                             tablet:col-start-2 tablet:row-start-2 tablet:mt-0 tablet:gap-y-[clamp(1.5rem,3vw,4rem)]">
-                <p className="max-w-[56ch]">{bio}</p>
+                <ScrollRevealText className="max-w-[56ch]">{bio}</ScrollRevealText>
 
                 {achievements && (
                     <div>
                         <h4 className={`${labelClass} text-[#7F7F7F]`}>Achievements</h4>
-                        <p className="mt-2 max-w-[56ch]">{achievements}</p>
+                        <ScrollRevealText className="mt-2 max-w-[56ch]">{achievements}</ScrollRevealText>
                     </div>
                 )}
 
@@ -50,8 +51,10 @@ export default function CoachProfile({ coach, number }) {
                                        leading-snug tablet:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] tablet:gap-x-4">
                             {trainingDetails.map(({ label, description }) => (
                                 <div key={label} className="grid gap-y-2 tablet:col-span-2 tablet:grid-cols-subgrid">
-                                    <dt className="text-xl">{label}</dt>
-                                    <dd className="text-[#7F7F7F]">{description}</dd>
+                                    <ScrollRevealText className="text-xl">{label}</ScrollRevealText>
+                                    <ScrollRevealText as="dd" className="text-[#7F7F7F]">
+                                        {description}
+                                    </ScrollRevealText>
                                 </div>
                             ))}
                         </dl>
