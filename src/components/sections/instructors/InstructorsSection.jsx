@@ -11,7 +11,7 @@ export default function InstructorsSection() {
                        tablet:gap-x-[clamp(2rem,3.25vw,5rem)]"
         >
             <header
-                className="grid items-end gap-y-5 tablet:col-span-2 tablet:gap-x-10
+                className="grid items-end gap-y-12 tablet:col-span-2 tablet:gap-x-10 tablet:gap-y-5
                            tablet:grid-cols-[minmax(0,1fr)_clamp(32%,calc(26.5*clamp(0.95rem,1.15vw,1.125rem)),40%)]"
             >
                 <div>

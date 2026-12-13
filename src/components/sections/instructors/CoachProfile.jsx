@@ -7,8 +7,20 @@ export default function CoachProfile({ coach, number }) {
     const labelClass = "text-[clamp(0.75rem,0.675rem_+_0.2vw,0.875rem)] font-semibold tracking-wider";
 
     return (
-        <article className="grid items-start gap-y-6 tablet:col-span-2 tablet:grid-cols-subgrid">
-            <figure>
+        <article className="grid items-start gap-y-6 tablet:col-span-2 tablet:grid-cols-subgrid
+                            tablet:grid-rows-[auto_1fr] tablet:gap-y-[clamp(1.5rem,3vw,4rem)]">
+            <header className="grid gap-y-2 leading-relaxed tablet:col-start-2 tablet:row-start-1">
+                <p className="text-[clamp(0.75rem,0.675rem_+_0.2vw,0.875rem)]
+                              font-semibold tracking-[0.15rem] uppercase">Meet your coach</p>
+
+                <h3 className="text-[clamp(1.625rem,1.25rem_+_1vw,2.5rem)]
+                               leading-tight font-bold text-[#FBC352]">
+                    {name}
+                </h3>
+                <p className={`${labelClass} text-[#7F7F7F]`}>{title}</p>
+            </header>
+
+            <figure className="tablet:col-start-1 tablet:row-span-2 tablet:row-start-1">
                 <EditorialPicture src={image} alt={alt} className="aspect-[15/16]" />
                 <figcaption className="mt-3 flex items-baseline gap-x-5
                                        text-[clamp(0.5rem,0.425rem_+_0.2vw,0.625rem)]
@@ -19,19 +31,9 @@ export default function CoachProfile({ coach, number }) {
                 </figcaption>
             </figure>
 
-            <div className="grid min-w-0 gap-y-[clamp(1.5rem,3vw,4rem)]
-                            text-[clamp(1rem,0.875rem_+_0.35vw,1.25rem)] leading-relaxed">
-                <header className="grid gap-y-2">
-                    <p className="text-[clamp(0.75rem,0.675rem_+_0.2vw,0.875rem)]
-                                  font-semibold tracking-[0.15rem] uppercase">Meet your coach</p>
-
-                    <h3 className="text-[clamp(1.625rem,1.25rem_+_1vw,2.5rem)]
-                                   leading-tight font-bold text-[#FBC352]">
-                        {name}
-                    </h3>
-                    <p className={`${labelClass} text-[#7F7F7F]`}>{title}</p>
-                </header>
-
+            <div className="grid min-w-0 mt-4 gap-y-12
+                            text-[clamp(1rem,0.875rem_+_0.35vw,1.25rem)] leading-relaxed
+                            tablet:col-start-2 tablet:row-start-2 tablet:mt-0 tablet:gap-y-[clamp(1.5rem,3vw,4rem)]">
                 <p className="max-w-[56ch]">{bio}</p>
 
                 {achievements && (
