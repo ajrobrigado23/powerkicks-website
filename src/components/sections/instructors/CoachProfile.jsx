@@ -1,33 +1,71 @@
-import InfoRow from "../../ui/InfoRow.jsx";
+import { Link } from "react-router-dom";
+import SlideUpText from "../../animations/SlideUpText.jsx";
 import EditorialPicture from "../../ui/EditorialPicture.jsx";
 
-export default function CoachProfile({
-        name,
-        image,
-        alt,
-        description,
-        achievements,
-    }) {
+export default function CoachProfile({ coach, number }) {
+    const { name, image, alt, shortName, title, role: bio, achievements, year, trainingDetails } = coach;
+    const labelClass = "text-[clamp(0.75rem,0.675rem_+_0.2vw,0.875rem)] font-semibold tracking-wider";
 
     return (
-        <>
-            {/* 4th Row */}
-            <div className="col-start-1 py-[2rem]">
-                <p className="font-normal text-[clamp(0.75rem,1.25vw,0.90rem)]">
-                    {name}
-                </p>
+        <article className="grid items-start gap-y-6 tablet:col-span-2 tablet:grid-cols-subgrid">
+            <figure>
+                <EditorialPicture src={image} alt={alt} className="aspect-[15/16]" />
+                <figcaption className="mt-3 flex items-baseline gap-x-5
+                                       text-[clamp(0.5rem,0.425rem_+_0.2vw,0.625rem)]
+                                       font-semibold tracking-[0.20em] uppercase">
+                    <span aria-hidden="true">{String(number).padStart(2, "0")}</span>
+                    <span>Powerkicks Taekwondo</span>
+                    {year && <span className="ms-auto">{year}</span>}
+                </figcaption>
+            </figure>
+
+            <div className="grid min-w-0 gap-y-[clamp(1.5rem,3vw,4rem)]
+                            text-[clamp(1rem,0.875rem_+_0.35vw,1.25rem)] leading-relaxed">
+                <header className="grid gap-y-2">
+                    <p className="text-[clamp(0.75rem,0.675rem_+_0.2vw,0.875rem)]
+                                  font-semibold tracking-[0.15rem] uppercase">Meet your coach</p>
+
+                    <h3 className="text-[clamp(1.625rem,1.25rem_+_1vw,2.5rem)]
+                                   leading-tight font-bold text-[#FBC352]">
+                        {name}
+                    </h3>
+                    <p className={`${labelClass} text-[#7F7F7F]`}>{title}</p>
+                </header>
+
+                <p className="max-w-[56ch]">{bio}</p>
+
+                {achievements && (
+                    <div>
+                        <h4 className={`${labelClass} text-[#7F7F7F]`}>Achievements</h4>
+                        <p className="mt-2 max-w-[56ch]">{achievements}</p>
+                    </div>
+                )}
+
+                {trainingDetails?.length > 0 && (
+                    <div>
+                        <h4 className={`${labelClass} text-[#7F7F7F]`}>On the mats with Coach {shortName}</h4>
+                        <dl className="mt-4 grid gap-y-4 text-[clamp(1rem,0.9rem_+_0.2vw,1.125rem)]
+                                       leading-snug tablet:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] tablet:gap-x-4">
+                            {trainingDetails.map(({ label, description }) => (
+                                <div key={label} className="grid gap-y-2 tablet:col-span-2 tablet:grid-cols-subgrid">
+                                    <dt className="text-xl">{label}</dt>
+                                    <dd className="text-[#7F7F7F]">{description}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    </div>
+                )}
+
+                <Link
+                    to="/schedule"
+                    aria-label="View class schedule"
+                    className="inline-flex min-h-11 items-center justify-self-end
+                               text-[clamp(0.875rem,0.8rem_+_0.2vw,1rem)] font-bold uppercase
+                               focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                    <SlideUpText isArrowRight>View class schedule</SlideUpText>
+                </Link>
             </div>
-            <div className="h-full py-[2rem] desktop:col-start-2 desktop:justify-self-start">
-                <EditorialPicture src={image} alt={alt} />
-            </div>
-            {/* 5th Row */}
-            <InfoRow label="Head Coach">
-                {description}
-            </InfoRow>
-            {/* 6th Row */}
-            <InfoRow label="Achievements">
-                {achievements}
-            </InfoRow>
-        </>
-    )
+        </article>
+    );
 }

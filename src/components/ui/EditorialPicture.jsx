@@ -6,6 +6,7 @@ export default function EditorialPicture({
                                              src,
                                              alt,
                                              priority = false,
+                                             className = "h-[550px]",
                                          }) {
     const containerRef = useRef(null);
     const imageRef = useRef(null);
@@ -38,7 +39,7 @@ export default function EditorialPicture({
     return (
         <div
             ref={containerRef}
-            className="w-full h-[550px] overflow-hidden"
+            className={`w-full overflow-hidden ${className}`}
         >
             <img
                 ref={imageRef}
