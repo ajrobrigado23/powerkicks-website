@@ -8,8 +8,10 @@ export default function LocationRow({ location, isActive, indicator, ...buttonPr
                         motion-safe:transition-colors ${isActive ? "text-black" : "text-[#666666]"}`}
         >
             <span className="grid gap-y-2">
-                <span className="text-2xl leading-tight font-medium tablet:text-4xl">{location.title}</span>
-                <span className="text-sm leading-normal">{location.address}</span>
+                <span className="text-[clamp(1.5rem,0.835rem_+_3.33vw,2rem)] leading-tight font-medium tablet:text-4xl">
+                    {location.title}
+                </span>
+                <span className="text-xs leading-normal tablet:text-sm">{location.address}</span>
             </span>
             {indicator}
         </button>
