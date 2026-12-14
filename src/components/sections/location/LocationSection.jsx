@@ -1,95 +1,73 @@
-import { useRef, useState } from "react";
-import { locations } from "./locations.js";
-import LocationRow from "./LocationRow.jsx";
-import LocationPreview from "./LocationPreview.jsx";
+import { useId, useState } from "react";
 import LocationAccordionItem from "./LocationAccordionItem.jsx";
+import LocationPreview from "./LocationPreview.jsx";
+import LocationRow from "./LocationRow.jsx";
+import { locations } from "./locations.js";
 
 export default function LocationSection() {
-    // track which row is currently hovered (null means nothing)
-    const [activeIndex, setActiveIndex] = useState(null);
-    // stores references to each row DOM element (positioning the preview GSAP)
-    const rowRefs = useRef([]);
-    // For the UI Accordion
-    const [openIndex, setOpenIndex] = useState(null);
-
-    // saves each row's DOM element
-    const setRowRef = (element, index) => {
-        // [div1, div2, div3]
-        rowRefs.current[index] = element;
-    };
-
-    // gets the actual location object based on hover
-    const activeLocation =
-        activeIndex !== null ? locations[activeIndex] : null;
-
-    // has something hovered
-    const hasActiveHover = activeIndex !== null;
+    const previewId = useId();
+    const [activeIndex, setActiveIndex] = useState(0);
+    const [openId, setOpenId] = useState(null);
+    const activeLocation = locations[activeIndex];
 
     return (
-        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem]">
-            <div className="pb-8">
-                {/* Header */}
-                <div className="flex flex-col gap-10 pb-8 min-[700px]:gap-15 tablet:gap-20">
-                    <div className="pb-6 text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold">
-                        <p className="mb-1 text-sm font-semibold text-[#7F7F7F]">
-                            Our Branches
-                        </p>
-                        <h3>Find a Powerkicks</h3>
-                        <h3>Near You</h3>
-                    </div>
+        <section
+            aria-labelledby="locations-title"
+            className="grid gap-y-12 bg-[#EAE8DF] px-page-gutter py-14 text-black
+                       text-[clamp(0.95rem,1.15vw,1.125rem)]
+                       tablet:tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)]
+                       tablet:gap-x-10 tablet:gap-y-[clamp(4rem,8vw,8rem)] tablet:py-32"
+        >
+            <header className="grid items-end gap-y-12 tablet:col-span-2 tablet:grid-cols-subgrid">
+                <div>
+                    <p className="text-xs font-bold tracking-wider text-[#666666] uppercase">Our Locations</p>
+                    <h2
+                        id="locations-title"
+                        className="mt-4 text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.94]
+                                   font-semibold tracking-[-0.02em] tablet:text-[clamp(2.75rem,5.6vw,6rem)]"
+                    >
+                        Where we train{" "}
+                        <span className="block">in <span className="text-[#666666]">Cavite.</span></span>
+                    </h2>
                 </div>
+                <p className="max-w-full
+                              leading-[1.2]">
+                    Meet the Powerkicks coaches who guide your training. From your first kick, they help you sharpen
+                    your technique and build confidence on and off the mat.
+                </p>
+            </header>
 
-                {/* Desktop - (Implement a Hover Image Reveal) */}
-                <div className="relative hidden min-[1090px]:block pt-[2rem]">
-                    {/* Overlay layer aligned to same grid */}
-                    <div className="pointer-events-none absolute inset-0 z-20 grid grid-cols-[1.5fr_1fr_1.8fr]">
-                        <div />
-                        <div className="relative">
-                            {/* display the hover image preview */}
-                            <LocationPreview
-                                activeLocation={activeLocation}
-                                activeIndex={activeIndex}
-                                rowRefs={rowRefs}
-                            />
-                        </div>
-                        <div />
-                    </div>
-
-                    <div className="relative z-10">
-                        {/* Loop through all branches */}
-                        {locations.map((location, index) => (
-                            // Render each row
-                            <LocationRow
-                                key={location.id}
-                                ref={(element) => setRowRef(element, index)}
-                                location={location}
-                                locationLength={locations.length}
-                                isActive={activeIndex === index}
-                                hasActiveHover={hasActiveHover}
-                                onHover={() => setActiveIndex(index)}
-                                onLeave={() => setActiveIndex(null)}
-                            />
-                        ))}
-                    </div>
-                </div>
-
-                {/* Mobile / tablet fallback (Make it Accordion UI (Accordion Component) ) */}
-                <div className="min-[1090px]:hidden">
+            <div className="hidden items-start desktop:col-span-2 desktop:grid desktop:grid-cols-subgrid">
+                <ul role="list" className="divide-y divide-black/15 border-b border-black/15">
                     {locations.map((location, index) => (
-                        <LocationAccordionItem
-                            key={location.id}
-                            location={location}
-                            locationLength={locations.length}
-                            // check if this item is open
-                            isOpen={openIndex === index}
-                            onToggle={() =>
-                                // if already open (close it), if closed (open it)
-                                setOpenIndex(openIndex === index ? null : index)
-                            }
-                        />
+                        <li key={location.id} className="first:[&>button]:pt-0">
+                            <LocationRow
+                                location={location}
+                                isActive={activeIndex === index}
+                                aria-pressed={activeIndex === index}
+                                aria-controls={previewId}
+                                onClick={() => setActiveIndex(index)}
+                                onPointerEnter={({pointerType}) => {
+                                    if (pointerType === "mouse") setActiveIndex(index);
+                                }}
+                            />
+                        </li>
                     ))}
-                </div>
+                </ul>
+                <LocationPreview id={previewId} location={activeLocation}/>
+            </div>
 
+            <div className="divide-y divide-black/15 border-b border-black/15 tablet:col-span-2 desktop:hidden">
+                {locations.map((location) => (
+                    <LocationAccordionItem
+                        key={location.id}
+                        location={location}
+                        isOpen={openId === location.id}
+                        onToggle={() => setOpenId((currentId) => currentId === location.id
+                            ? null
+                            : location.id)}
+                    />
+                ))}
             </div>
         </section>
     );
