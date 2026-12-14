@@ -27,4 +27,7 @@ export const locations = [
         description:
             "A supportive training space for beginners and competitive students who want strong fundamentals.",
     },
-];
+].map((location) => ({
+    ...location,
+    directionsUrl: `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(location.address)}`,
+}));
