@@ -3,6 +3,7 @@ import LocationAccordionItem from "./LocationAccordionItem.jsx";
 import LocationPreview from "./LocationPreview.jsx";
 import LocationRow from "./LocationRow.jsx";
 import { locations } from "./locations.js";
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
 
 export default function LocationSection() {
     const previewId = useId();
@@ -30,11 +31,10 @@ export default function LocationSection() {
                         <span className="block">in <span className="text-[#666666]">Cavite.</span></span>
                     </h2>
                 </div>
-                <p className="max-w-full
-                              leading-[1.2]">
+                <ScrollRevealText className="leading-[1.2]">
                     Meet the Powerkicks coaches who guide your training. From your first kick, they help you sharpen
                     your technique and build confidence on and off the mat.
-                </p>
+                </ScrollRevealText>
             </header>
 
             <div className="hidden items-start desktop:col-span-2 desktop:grid desktop:grid-cols-subgrid">

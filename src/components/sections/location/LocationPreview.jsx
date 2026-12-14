@@ -14,7 +14,7 @@ export default function LocationPreview({ id, location }) {
                     className="block size-full object-cover motion-safe:animate-[location-photo-in_200ms_ease-out]"
                 />
             </div>
-            <p className="text-sm leading-normal font-semibold ">{location.description}</p>
+            <p className="text-sm leading-normal font-medium">{location.description}</p>
             <a
                 href={location.directionsUrl}
                 target="_blank"
