@@ -13,7 +13,7 @@ export default function LocationSection() {
     return (
         <section
             aria-labelledby="locations-title"
-            className="grid gap-y-12 bg-[#EAE8DF] px-page-gutter py-14 text-black
+            className="grid gap-y-12 bg-[#EAE8DF] px-page-gutter py-22 text-black
                        text-[clamp(0.95rem,1.15vw,1.125rem)]
                        tablet:tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)]
                        tablet:gap-x-10 tablet:gap-y-[clamp(4rem,8vw,8rem)] tablet:py-32"
