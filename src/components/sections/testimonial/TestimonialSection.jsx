@@ -87,7 +87,7 @@ export default function TestimonialSection() {
                     </p>
                 </header>
                 {/* Testimonial Section */}
-                <div className="grid grid-cols-1 items-stretch min-[1200px]:grid-cols-[72px_3fr_1fr]">
+                <div className="grid grid-cols-1 items-stretch tablet:-mx-page-gutter min-[1200px]:grid-cols-[72px_3fr_1fr]">
                     {/* Column 1 */}
                     <div
                         className="
@@ -99,9 +99,8 @@ export default function TestimonialSection() {
                                     justify-center
                                     items-center
                                     gap-6
-                                    h-full
                                     border
-                                    border-black/20
+                                    border-[#C8C5BA]
                                     text-[clamp(0.85rem,1.5vw,1.25rem)]
                                     font-semibold
                                     p-6
@@ -128,7 +127,7 @@ export default function TestimonialSection() {
                     </div>
                     {/* Column 2 */}
                     <div
-                        className="col-start-1 relative flex h-full border border-black/20 overflow-x-hidden min-[1200px]:border-l-0 min-[1200px]:col-start-2">
+                        className="col-start-1 relative flex max-tablet:h-full border border-[#C8C5BA] overflow-x-hidden min-[1200px]:border-l-0 min-[1200px]:col-start-2">
                         <TestimonialCarousel
                             currentPage={safeCurrentPage}
                             testimonials={testimonials}
@@ -137,7 +136,7 @@ export default function TestimonialSection() {
 
                         {/* Buttons section */}
                         <div
-                            className="absolute bottom-10 left-6 flex gap-8 text-[clamp(0.75rem,1.5vw,0.85rem)] font-semibold">
+                            className="absolute bottom-4 right-6 flex gap-8 text-[clamp(0.75rem,1.5vw,0.85rem)] font-semibold tablet:left-6 tablet:bottom-5">
                             {/* Prev Button */}
                             <button
                                 type="button"
@@ -185,9 +184,9 @@ export default function TestimonialSection() {
 
                     </div>
                     {/* Column 3 */}
-                    <div className="hidden min-[1200px]:col-start-3 min-[1200px]:block">
+                    <div className="relative hidden min-[1200px]:col-start-3 min-[1200px]:block">
                         <img
-                            className="object-cover object-center w-full h-full"
+                            className="absolute inset-0 size-full object-cover object-center"
                             src={blackBeltImg}
                             alt="black belt dobuk with black background"
                         />

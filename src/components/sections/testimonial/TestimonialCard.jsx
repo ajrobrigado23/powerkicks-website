@@ -4,7 +4,7 @@ import quotesImg from "../../../assets/images/quotes-2.png"
 export default function TestimonialCard({ name, title, quotes, image, isLastCardInPage}) {
 
     return (
-        <div className={`box-border flex h-full w-full flex-col gap-1 border-black/20 p-6 pb-[98px] ${isLastCardInPage ? "border-r-0" : "border-r"}`}>
+        <div className={`box-border flex w-full flex-col gap-1 border-black/20 p-6 pb-[98px] max-tablet:h-full tablet:pb-16 ${isLastCardInPage ? "border-r-0" : "border-r"}`}>
             <img
                 className="block h-8 w-8 object-contain"
                 src={quotesImg}
@@ -18,16 +18,13 @@ export default function TestimonialCard({ name, title, quotes, image, isLastCard
                     max-w-full
                     tracking-[0.025rem]
                     text-[clamp(0.85rem,1.5vw,1.20rem)]
-                    py-8
+                    py-8 tablet:pt-5 tablet:pb-16
                 "
             >
                 {quotes}
             </p>
 
-            {/* Push this whole bottom area to the bottom */}
-            <div className="mt-auto">
-                <div className="ml-1 w-12 border-t pb-4" />
-
+            <div className="mt-auto tablet:pb-2">
                 <div className="flex min-w-0 gap-2 items-start">
                     <img
                         className="h-15 w-15 shrink-0 rounded-full object-cover object-center"
