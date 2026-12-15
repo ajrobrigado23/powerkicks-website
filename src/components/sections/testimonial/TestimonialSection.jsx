@@ -76,9 +76,9 @@ export default function TestimonialSection() {
                                        font-semibold tracking-[-0.02em]
                                        tablet:text-[clamp(4.0625rem,calc(8.072917vw_-_3.6875rem),6rem)]"
                         >
-                            In their own words, <br/>
-                            on and off the{" "} <br/>
-                            <span className="text-[#666666] min-[1800px]:block">mat.</span>
+                            In their own words,<br className="hidden tablet:block" />{" "}
+                            on and off the<br className="hidden tablet:block" />{" "}
+                            <span className="text-[#666666]">mat.</span>
                         </h2>
                     </div>
                     <p className="leading-normal">
