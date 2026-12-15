@@ -42,6 +42,16 @@ body,
     }
 }
 
+@media (912px <= width <= 1032px) and (orientation: portrait) {
+    #testimonials-title {
+        text-wrap: balance;
+    }
+
+    #testimonials-title br {
+        display: none;
+    }
+}
+
 /* Global body styles */
 body {
     background-color: #FFFFFF;
