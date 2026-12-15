@@ -28,7 +28,7 @@ export default function LocationSection() {
                                    font-semibold tracking-[-0.02em] tablet:text-[clamp(2.75rem,5.6vw,6rem)]"
                     >
                         Where we train{" "}
-                        <span className="block">in <span className="text-[#666666]">Cavite.</span></span>
+                        <span className="block">in <span className="text-[#666666]">cavite.</span></span>
                     </h2>
                 </div>
                 <ScrollRevealText className="leading-[1.2]">

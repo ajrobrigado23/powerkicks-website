@@ -26,21 +26,21 @@ export default function TestimonialCarousel({
     }, [testimonials, cardsPerPage]);
 
     return(
-        <div className="h-full w-full overflow-x-hidden overflow-y-visible">
+        <div className="w-full overflow-x-hidden overflow-y-visible max-tablet:h-full">
 
             <div
-                className="flex h-full transition-transform duration-500 ease-out will-change-transform"
+                className="flex transition-transform duration-500 ease-out will-change-transform max-tablet:h-full"
                 style={{ transform: `translateX(-${currentPage * 100}%)` }}
             >
                 {groupedTestimonials.map((group, pageIndex) => (
                     <div
                         key={pageIndex}
-                        className="flex h-full min-w-full"
+                        className="flex min-w-full max-tablet:h-full"
                     >
                         {group.map((testimonial, index) => (
                             <div
                                 key={index}
-                                className="h-full shrink-0"
+                                className="shrink-0 max-tablet:h-full tablet:flex"
                                 style={{ width: `${100 / cardsPerPage}%` }}
                             >
                                 <TestimonialCard
