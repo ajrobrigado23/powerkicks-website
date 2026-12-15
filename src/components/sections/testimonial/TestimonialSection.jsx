@@ -62,30 +62,30 @@ export default function TestimonialSection() {
     };
 
     return (
-        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem]">
-            <div className="flex flex-col min-[700px]:gap-15 tablet:gap-20">
-                {/* Header */}
-                <div className="text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold pb-6">
-                    <p className="mb-1 text-sm font-semibold text-[#7F7F7F]">Testimonials</p>
-                    <h3>Champion Share</h3>
-                    <h3>Their Stories</h3>
-                </div>
-                <div
-                    className="flex flex-col gap-4 pb-12 min-[700px]:pb-0 min-[700px]:flex-row min-[700px]:justify-between"
+        <section aria-labelledby="testimonials-title" className="w-full bg-white px-page-gutter py-8">
+            <div className="flex flex-col py-20 gap-y-12 tablet:gap-y-[clamp(4rem,8vw,8rem)]">
+                <header
+                    className="grid items-end gap-y-12 text-[clamp(0.95rem,1.15vw,1.125rem)] text-black
+                               tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)] tablet:gap-x-10"
                 >
-                    <p className="opacity-0
-                                  min-[700px]:opacity-100
-                                  min-[700px]:font-semibold
-                                  min-[700px]:tracking-[0.025rem]
-                                  min-[700px]:text-[0.80rem]
-                                  tablet:text-[clamp(0.80rem,1.25vw,1rem)]
-                                ">
-                        Achievements
+                    <div>
+                        <p className="text-xs font-bold tracking-wider text-[#666666] uppercase">Student Voices</p>
+                        <h2
+                            id="testimonials-title"
+                            className="mt-4 text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.94]
+                                       font-semibold tracking-[-0.02em]
+                                       tablet:text-[clamp(4.0625rem,calc(8.072917vw_-_3.6875rem),6rem)]"
+                        >
+                            In their own words, <br/>
+                            on and off the{" "} <br/>
+                            <span className="text-[#666666] min-[1800px]:block">mat.</span>
+                        </h2>
+                    </div>
+                    <p className="leading-normal">
+                        Powerkicks Taekwondo students share what they remember from training, what challenged them,
+                        and what they carry into everyday life.
                     </p>
-                    <p className="font-medium max-w-full tracking-[0.025rem] text-[clamp(0.85rem,1.5vw,1rem)] min-[700px]:max-w-md tablet:max-w-2xl">
-                        More than medals and victories, our success is measured by the lives we shape. Discover our
-                        students’ stories and experiences throughout their Powerkicks journey.</p>
-                </div>
+                </header>
                 {/* Testimonial Section */}
                 <div className="grid grid-cols-1 items-stretch min-[1200px]:grid-cols-[72px_3fr_1fr]">
                     {/* Column 1 */}
@@ -196,7 +196,7 @@ export default function TestimonialSection() {
 
             </div>
             {/* Bottom section */}
-            <div className="flex justify-between pt-6">
+            <div className="flex justify-between items-end pt-6">
                 <div className="flex justify-center items-end gap-6">
                     <img
                         className="block object-contain w-5 h-5"
