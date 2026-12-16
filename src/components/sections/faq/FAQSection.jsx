@@ -1,53 +1,42 @@
+import { useState } from "react";
 import FAQAccordionItem from "./FAQAccordionItem.jsx";
 import { faqs } from "./faq.js";
-import { useState } from "react";
 
-export default function FAQSection () {
-
-    // For the UI Accordion
+export default function FAQSection() {
     const [openIndex, setOpenIndex] = useState(null);
 
     return (
-        <section className="w-full px-page-gutter pt-[2rem] pb-[2rem] bg-black text-white">
-            <div className="flex flex-col min-[700px]:gap-15 tablet:gap-20">
-                {/* Section heading */}
-                <div className="pb-15 text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold min-[700px]:pb-6">
-                    <p className="mb-1 text-sm font-semibold text-[#7F7F7F]">Before You Start</p>
-                    <h3>Frequently asked</h3>
-                    <h3>questions</h3>
-                </div>
-                {/* FAQ content section */}
-                <div
-                    className="flex flex-col pb-0 min-[700px]:flex-row min-[700px]:justify-between"
+        <section
+            aria-labelledby="faq-title"
+            className="grid gap-y-12 bg-black px-page-gutter py-22 text-[clamp(0.95rem,1.15vw,1.125rem)] text-white
+                       tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)] tablet:gap-x-10
+                       tablet:gap-y-[clamp(4rem,8vw,8rem)] tablet:py-32"
+        >
+            <header className="col-span-full">
+                <p className="text-xs font-bold tracking-wider text-[#7F7F7F] uppercase">Common questions</p>
+                <h2
+                    id="faq-title"
+                    className="mt-4 text-start text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.94]
+                               font-semibold tracking-[-0.02em] text-balance
+                               tablet:text-[clamp(4.0625rem,6.2vw,6rem)]"
                 >
-                    <p className="
-                                    hidden
-                                    text-[#7F7F7F]
-                                    min-[700px]:block
-                                    min-[700px]:font-semibold
-                                    min-[700px]:tracking-[0.025rem]
-                                    min-[700px]:text-[0.80rem]
-                                    tablet:text-[clamp(0.80rem,1.25vw,1rem)]
-                                ">
-                        Everything you need to know before starting your Powerkicks journey.
-                    </p>
-                    {/* FAQ accordion items */}
-                    <div className="flex flex-col pl-0 gap-15 min-[700px]:pl-15 min-[900px]:pl-30">
-                        {faqs.map((item, index) => (
-                            <FAQAccordionItem
-                                key={item.id}
-                                faq={item}
-                                // check if this item is open
-                                isOpen={openIndex === index}
-                                onToggle={() =>
-                                    // if already open (close it), if closed (open it)
-                                    setOpenIndex(openIndex === index ? null : index)
-                                }
-                            />
-                        ))}
-                    </div>
-                </div>
-
+                    Before your first class{" "}
+                    <span className="text-end block">Your questions, <span className="text-[#7F7F7F]">answered</span></span>
+                </h2>
+            </header>
+            <p className="max-w-[50ch] leading-relaxed font-medium text-[#7F7F7F]">
+                Wondering what to wear, what to bring, or how a class works? Here’s what to expect when you step
+                onto the mat at Powerkicks.
+            </p>
+            <div className="min-w-0 divide-y divide-white/35">
+                {faqs.map((item, index) => (
+                    <FAQAccordionItem
+                        key={item.id}
+                        faq={item}
+                        isOpen={openIndex === index}
+                        onToggle={() => setOpenIndex(current => current === index ? null : index)}
+                    />
+                ))}
             </div>
         </section>
     );
