@@ -6,7 +6,7 @@ export default function TestimonialCard({ name, title, quotes, image, isLastCard
     return (
         <div className={`box-border flex w-full flex-col gap-1 border-black/20 p-6 pb-[98px] max-tablet:h-full tablet:pb-16 ${isLastCardInPage ? "border-r-0" : "border-r"}`}>
             <img
-                className="block h-8 w-8 object-contain"
+                className="block h-8 w-8 object-contain my-4"
                 src={quotesImg}
                 alt="quotes"
             />
@@ -15,13 +15,14 @@ export default function TestimonialCard({ name, title, quotes, image, isLastCard
                 className="
                     font-regular
                     italic
+                    text-justify
                     max-w-full
                     tracking-[0.025rem]
-                    text-[clamp(0.85rem,1.5vw,1.20rem)]
-                    py-8 tablet:pt-5 tablet:pb-16
+                    text-[clamp(0.9375rem,1.63511vw,1.375rem)]
+                    py-8 px-6 tablet:pt-5 tablet:pb-12
                 "
             >
-                {quotes}
+                "{quotes}"
             </p>
 
             <div className="mt-auto tablet:pb-2">
