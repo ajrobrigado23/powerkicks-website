@@ -63,7 +63,7 @@ export default function TestimonialSection() {
 
     return (
         <section aria-labelledby="testimonials-title" className="w-full bg-white px-page-gutter py-8">
-            <div className="flex flex-col py-20 gap-y-12 tablet:gap-y-[clamp(4rem,8vw,8rem)]">
+            <div className="flex flex-col py-18 gap-y-12 tablet:gap-y-[clamp(4rem,8vw,8rem)]">
                 <header
                     className="grid items-end gap-y-12 text-[clamp(0.95rem,1.15vw,1.125rem)] text-black
                                tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)] tablet:gap-x-10"
@@ -195,17 +195,9 @@ export default function TestimonialSection() {
 
             </div>
             {/* Bottom section */}
-            <div className="flex justify-between items-end pt-6">
-                <div className="flex justify-center items-end gap-6">
-                    <img
-                        className="block object-contain w-5 h-5"
-                        src={quotesImg}
-                        alt="quotes"/>
-                    <p className="tracking-[0.025rem] text-[clamp(0.45rem,1vw,0.65rem)] font-medium">Strong body. Strong
-                        mind. Strong life</p>
-                </div>
-                <p className="uppercase tracking-[0.025rem] font-semibold text-[clamp(0.45rem,1vw,0.65rem)]">Powerkicks
-                    Taekwondo</p>
+            <div className="flex justify-between items-end uppercase tracking-[0.15rem] font-bold text-[0.60rem]">
+                <p>Powerkicks Taekwondo</p>
+                <p>Students Answers</p>
             </div>
 
         </section>
