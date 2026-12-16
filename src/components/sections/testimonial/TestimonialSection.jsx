@@ -98,12 +98,12 @@ export default function TestimonialSection() {
                                     flex-col
                                     justify-center
                                     items-center
-                                    gap-6
+                                    gap-4
                                     border
                                     border-[#C8C5BA]
                                     text-[clamp(0.85rem,1.5vw,1.25rem)]
                                     font-semibold
-                                    p-6
+                                    p-4
                                 "
                     >
                         {
@@ -136,7 +136,7 @@ export default function TestimonialSection() {
 
                         {/* Buttons section */}
                         <div
-                            className="absolute bottom-4 right-6 flex gap-8 text-[clamp(0.75rem,1.5vw,0.85rem)] font-semibold tablet:left-6 tablet:bottom-5">
+                            className="absolute bottom-4 right-6 flex gap-8 text-[clamp(0.875rem,0.8rem_+_0.2vw,1rem)] font-bold tablet:left-6 tablet:bottom-5">
                             {/* Prev Button */}
                             <button
                                 type="button"

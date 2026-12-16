@@ -25,7 +25,7 @@ export default function TestimonialCard({ name, title, quotes, image, isLastCard
                 "{quotes}"
             </p>
 
-            <div className="mt-auto tablet:pb-2">
+            <div className="mt-auto tablet:pb-4">
                 <div className="flex min-w-0 gap-2 items-start">
                     <img
                         className="h-15 w-15 shrink-0 rounded-full object-cover object-center"
