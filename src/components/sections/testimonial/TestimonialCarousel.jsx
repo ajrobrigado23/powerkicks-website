@@ -6,6 +6,7 @@ const formatPage = number => String(number).padStart(2, "0");
 
 export default function TestimonialCarousel({ testimonials }) {
     const trackRef = useRef(null);
+    const targetRef = useRef(null);
     const [stops, setStops] = useState([0]);
     const [page, setPage] = useState(0);
 
@@ -14,6 +15,10 @@ export default function TestimonialCarousel({ testimonials }) {
         let positions = [0];
 
         function syncPage() {
+            if (targetRef.current !== null) {
+                if (Math.abs(track.scrollLeft - targetRef.current) > 1) return;
+                targetRef.current = null;
+            }
             const nearest = positions.reduce((best, position, index) =>
                 Math.abs(position - track.scrollLeft) < Math.abs(positions[best] - track.scrollLeft) ? index : best, 0);
             setPage(nearest);
@@ -21,8 +26,16 @@ export default function TestimonialCarousel({ testimonials }) {
 
         function measure() {
             const end = track.scrollWidth - track.clientWidth;
-            // Several trailing cards share the same final reachable scroll position.
-            positions = [...new Set(Array.from(track.children, card => Math.min(card.offsetLeft, end)))];
+            const trailingGap = parseFloat(getComputedStyle(track).paddingRight);
+            const interior = [];
+            for (const card of Array.from(track.children).slice(1, -1)) {
+                // When the last card already fits, snap directly to its padded end.
+                const beforeLastCardFits = card.offsetLeft < end - trailingGap - 1;
+                card.style.scrollSnapAlign = beforeLastCardFits ? "start" : "none";
+                if (beforeLastCardFits) interior.push(card.offsetLeft);
+            }
+            positions = end > 1 ? [0, ...interior, end] : [0];
+            targetRef.current = null;
             setStops(positions);
             syncPage();
         }
@@ -30,15 +43,27 @@ export default function TestimonialCarousel({ testimonials }) {
         measure();
         const observer = new ResizeObserver(measure);
         observer.observe(track);
+        function releaseTarget() {
+            targetRef.current = null;
+            syncPage();
+        }
+        const interruptEvents = ["pointerdown", "wheel", "keydown"];
+        interruptEvents.forEach(event => track.addEventListener(event, releaseTarget, { passive: true }));
         track.addEventListener("scroll", syncPage, { passive: true });
+        track.addEventListener("scrollend", releaseTarget);
         return () => {
             observer.disconnect();
+            interruptEvents.forEach(event => track.removeEventListener(event, releaseTarget));
             track.removeEventListener("scroll", syncPage);
+            track.removeEventListener("scrollend", releaseTarget);
         };
     }, [testimonials]);
 
     function goTo(index) {
-        trackRef.current.scrollTo({ left: stops[index] });
+        const left = stops[index];
+        targetRef.current = left;
+        setPage(index);
+        trackRef.current.scrollTo({ left });
     }
 
     const first = page === 0;
@@ -48,7 +73,10 @@ export default function TestimonialCarousel({ testimonials }) {
     return (
         <>
             <div ref={trackRef} role="region" aria-label="Student testimonials" tabIndex={0}
-                 className="relative -mr-page-gutter grid auto-cols-[85%] grid-flow-col gap-[clamp(1rem,1.5vw,2rem)]
+                 className="relative -mx-page-gutter grid auto-cols-[85%]
+                            grid-flow-col items-stretch [--card-gap:clamp(1rem,1.5vw,2rem)] gap-(--card-gap)
+                            pl-page-gutter pr-(--card-gap) [&>:first-child]:scroll-ml-page-gutter
+                            [&>:last-child]:snap-end [&>:last-child]:scroll-mr-(--card-gap)
                             snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth
                             [scrollbar-width:none] min-[651px]:auto-cols-[44%] min-[1100px]:auto-cols-[25%]">
                 {testimonials.map((testimonial, index) => (
