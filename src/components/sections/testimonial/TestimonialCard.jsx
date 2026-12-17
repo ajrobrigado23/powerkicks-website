@@ -1,62 +1,32 @@
-import { Star } from "lucide-react"
-import quotesImg from "../../../assets/images/quotes-2.png"
+import { Star } from "lucide-react";
 
-export default function TestimonialCard({ name, title, quotes, image, isLastCardInPage}) {
+const themes = [
+    "bg-[#EAE8DF] text-black",
+    "bg-[#FBC352] text-black",
+    "bg-[#000000] text-white",
+];
+
+export default function TestimonialCard({ testimonial, index }) {
+    const { headline, quotes, name, title, img } = testimonial;
+    const themeIndex = index % themes.length;
+    const secondaryColor = themeIndex === 2 ? "text-[#BDBDBD]" : "text-[#333333]";
 
     return (
-        <div className={`box-border flex w-full flex-col gap-1 border-black/20 p-6 pb-[98px] max-tablet:h-full tablet:pb-16 ${isLastCardInPage ? "border-r-0" : "border-r"}`}>
-            <img
-                className="block h-8 w-8 object-contain my-4"
-                src={quotesImg}
-                alt="quotes"
-            />
-
-            <p
-                className="
-                    font-regular
-                    italic
-                    text-justify
-                    max-w-full
-                    tracking-[0.025rem]
-                    text-[clamp(0.9375rem,1.63511vw,1.375rem)]
-                    py-8 px-6 tablet:pt-5 tablet:pb-12
-                "
-            >
-                "{quotes}"
-            </p>
-
-            <div className="mt-auto tablet:pb-4">
-                <div className="flex min-w-0 gap-2 items-start">
-                    <img
-                        className="h-15 w-15 shrink-0 rounded-full object-cover object-center"
-                        src={image}
-                        alt=""
-                    />
-
-                    <div className="flex min-w-0 flex-col">
-                        <div className="flex gap-1">
-                            {[...Array(5)].map((_, index) => (
-                                <Star
-                                    key={index}
-                                    size={15}
-                                    color="#B91C1C"
-                                    fill="#B91C1C"
-                                />
-                            ))}
-                        </div>
-
-                        <p className="truncate pt-2 font-semibold tracking-[0.025rem] text-[clamp(0.55rem,1.5vw,0.75rem)]">
-                            {name}
-                        </p>
-
-                        <p className="truncate font-medium tracking-[0.025rem] text-[clamp(0.45rem,1.5vw,0.65rem)] text-[#7F7F7F]">
-                            {title}
-                        </p>
-                    </div>
-
-                </div>
+        <article className={`flex min-w-0 snap-start flex-col p-[clamp(1.25rem,2.6vw,3.5rem)] ${themes[themeIndex]}`}>
+            <div role="img" aria-label="5 out of 5 stars" className="flex gap-1 text-[#B91C1C]">
+                {Array.from({ length: 5 }, (_, i) => <Star key={i} size={16} fill="currentColor" aria-hidden="true" />)}
             </div>
-
-        </div>
+            <h3 className="mt-7 font-bold">{headline}</h3>
+            <blockquote className={`mt-3 text-[clamp(0.9375rem,1.63511vw,1.375rem)] leading-snug ${secondaryColor}`}>
+                {quotes}
+            </blockquote>
+            <footer className="mt-auto flex items-center gap-3 pt-8">
+                <img src={img} alt="" className="size-[clamp(2.75rem,3.6vw,4rem)] shrink-0 self-end rounded-full object-cover" />
+                <div>
+                    <p className="text-sm leading-tight font-bold">{name}</p>
+                    <p className={`mt-1 text-xs leading-snug ${secondaryColor}`}>{title}</p>
+                </div>
+            </footer>
+        </article>
     );
 }

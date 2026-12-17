@@ -20,7 +20,7 @@ export default function FAQSection() {
                                font-semibold tracking-[-0.02em] text-balance
                                tablet:text-[clamp(4.0625rem,6.2vw,6rem)]"
                 >
-                    Before your first class{" "}
+                    Before your first <span className="text-[#7F7F7F]">class{" "}</span>
                     <span className="text-end block">Your questions, <span className="text-[#7F7F7F]">answered</span></span>
                 </h2>
             </header>
