@@ -11,7 +11,7 @@ export default function FAQSection() {
             aria-labelledby="faq-title"
             className="grid gap-y-12 bg-black px-page-gutter py-22 text-[clamp(0.95rem,1.15vw,1.125rem)] text-white
                        tablet:grid-cols-[minmax(0,1fr)_clamp(46%,30em,55%)] tablet:gap-x-10
-                       tablet:gap-y-[clamp(4rem,8vw,8rem)] tablet:py-32"
+                       tablet:gap-y-[clamp(4rem,8vw,8rem)] tablet:pt-32 tablet:pb-40"
         >
             <header className="col-span-full">
                 <p className="text-xs font-bold tracking-wider text-[#7F7F7F] uppercase">Common questions</p>

@@ -15,32 +15,37 @@ const socials = [
 const headingClass = "mb-4 text-sm font-semibold desktop:mb-6";
 const linksClass = "grid justify-items-start gap-2 text-[clamp(1.125rem,1.6vw,1.75rem)] font-semibold uppercase";
 
-export default function HomeFooter({ mainRef }) {
+export default function HomeFooter({ faqPanelRef }) {
     const footerRef = useRef(null);
-    const contentRef = useRef(null);
 
     useGSAP(() => {
         const media = gsap.matchMedia();
         media.add("(prefers-reduced-motion: no-preference)", () => {
-            const tween = gsap.from(contentRef.current, {
-                y: () => -parseFloat(getComputedStyle(footerRef.current).getPropertyValue("--footer-travel")),
+            const panel = faqPanelRef.current;
+            const faq = panel.firstElementChild;
+            const takeover = gsap.to(faq, {
+                y: () => -Math.min(window.innerHeight * 0.05, 48),
                 ease: "none",
                 scrollTrigger: {
-                    trigger: footerRef.current,
-                    start: "top bottom",
-                    end: "clamp(top center)",
+                    trigger: panel,
+                    start: "bottom bottom",
+                    endTrigger: footerRef.current,
+                    end: "top top",
+                    pin: panel,
+                    pinType: "transform",
+                    pinSpacing: false,
                     scrub: true,
                     invalidateOnRefresh: true,
                 },
             });
 
-            // Opening a FAQ answer moves the marquee and the footer together.
+            // Measure the unpinned FAQ again after its accordion settles.
             let timer;
             const observer = new ResizeObserver(() => {
                 clearTimeout(timer);
-                timer = setTimeout(() => tween.scrollTrigger.refresh(), 80);
+                timer = setTimeout(() => takeover.scrollTrigger.refresh(), 80);
             });
-            observer.observe(mainRef.current);
+            observer.observe(faq);
             return () => {
                 clearTimeout(timer);
                 observer.disconnect();
@@ -50,8 +55,8 @@ export default function HomeFooter({ mainRef }) {
     }, { scope: footerRef });
 
     return (
-        <footer ref={footerRef} className="overflow-clip bg-white text-black [--footer-travel:24px] tablet:[--footer-travel:64px]">
-            <div ref={contentRef} className="pt-[clamp(2.5rem,4vw,5rem)] pb-5">
+        <footer ref={footerRef} className="relative z-10 min-h-dvh overflow-clip bg-white text-black">
+            <div className="pt-[clamp(2.5rem,4vw,5rem)] pb-5">
                 <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-page-gutter desktop:grid-cols-[1fr_1.15fr_2fr] desktop:gap-x-10">
                     <section>
                         <h2 className={headingClass}>Social Media</h2>
