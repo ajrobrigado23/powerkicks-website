@@ -17,7 +17,7 @@ export default function TestimonialSection() {
                     <span className="testimonial-heading-ending">
                         on and off the <span className="text-[#7F7F7F]">mat.</span>
                     </span>{" "}
-                    <span className="testimonial-heading-second block">
+                    <span className="testimonial-heading-second block tablet:pt-2">
                         The stories behind{" "}
                         <span className="testimonial-heading-ending">
                             their <span className="text-[#7F7F7F]">progress.</span>

@@ -25,7 +25,7 @@ export default function FAQAccordionItem({ faq, isOpen, onToggle }) {
                     aria-expanded={isOpen}
                     aria-controls={answerId}
                     className="flex w-full items-start justify-between gap-4 text-left
-                               text-[clamp(1.25rem,2vw,1.875rem)] leading-snug font-semibold"
+                               text-[clamp(1.25rem,1.72vw,1.875rem)] leading-snug font-semibold"
                 >
                     {faq.question}
                     <span aria-hidden="true" className="relative flex size-6 shrink-0 items-center justify-center">
