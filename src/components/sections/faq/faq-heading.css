@@ -1,0 +1,11 @@
+/* Match the testimonial heading's phone and tablet layout breakpoints. */
+@media (width < 68.125rem), (pointer: coarse) and (width <= 90rem) {
+    .faq-heading-ending {
+        display: block;
+        text-align: end;
+    }
+
+    .faq-heading-second {
+        padding-block-start: 1rem;
+    }
+}
