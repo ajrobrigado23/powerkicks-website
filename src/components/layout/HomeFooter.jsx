@@ -14,6 +14,7 @@ const socials = [
 ];
 const headingClass = "mb-4 text-sm font-semibold desktop:mb-6";
 const linksClass = "grid justify-items-start gap-2 text-[clamp(1.125rem,1.6vw,1.75rem)] font-semibold uppercase";
+const footerGridClass = "grid grid-cols-2 gap-x-6 px-page-gutter desktop:grid-cols-[1fr_1.15fr_2fr] desktop:gap-x-10";
 
 export default function HomeFooter({ faqPanelRef }) {
     const footerRef = useRef(null);
@@ -23,6 +24,13 @@ export default function HomeFooter({ faqPanelRef }) {
         media.add("(prefers-reduced-motion: no-preference)", () => {
             const panel = faqPanelRef.current;
             const faq = panel.firstElementChild;
+            let pendingMeasurement = false;
+            let timer;
+            function measureWhenAboveFooter() {
+                if (!pendingMeasurement || footerRef.current.getBoundingClientRect().top < window.innerHeight - 1) return;
+                pendingMeasurement = false;
+                takeover.scrollTrigger.refresh();
+            }
             const takeover = gsap.to(faq, {
                 y: () => -Math.min(window.innerHeight * 0.05, 48),
                 ease: "none",
@@ -36,14 +44,19 @@ export default function HomeFooter({ faqPanelRef }) {
                     pinSpacing: false,
                     scrub: true,
                     invalidateOnRefresh: true,
+                    onLeaveBack: () => {
+                        clearTimeout(timer);
+                        timer = setTimeout(measureWhenAboveFooter, 0);
+                    },
                 },
             });
 
-            // Measure the unpinned FAQ again after its accordion settles.
-            let timer;
+            // Keep the current pin and spacer while the footer covers the FAQ.
+            // Apply the new accordion height once the reader scrolls back above it.
             const observer = new ResizeObserver(() => {
+                pendingMeasurement = true;
                 clearTimeout(timer);
-                timer = setTimeout(() => takeover.scrollTrigger.refresh(), 80);
+                timer = setTimeout(measureWhenAboveFooter, 80);
             });
             observer.observe(faq);
             return () => {
@@ -56,8 +69,8 @@ export default function HomeFooter({ faqPanelRef }) {
 
     return (
         <footer ref={footerRef} className="relative z-10 min-h-dvh overflow-clip bg-white text-black">
-            <div className="pt-[clamp(2.5rem,4vw,5rem)] pb-5">
-                <div className="grid grid-cols-2 gap-x-6 gap-y-10 px-page-gutter desktop:grid-cols-[1fr_1.15fr_2fr] desktop:gap-x-10">
+            <div className="pt-[clamp(2.5rem,4vw,5rem)] pb-2">
+                <div className={`${footerGridClass} gap-y-10`}>
                     <section>
                         <h2 className={headingClass}>Social Media</h2>
                         <ul className={linksClass}>
@@ -104,9 +117,23 @@ export default function HomeFooter({ faqPanelRef }) {
                 <div className="@container mt-[clamp(3rem,7vw,8rem)]">
                     <p className="-translate-x-[0.05em] text-[16.16cqw] leading-none font-semibold tracking-[-0.055em]">POWERKICKS</p>
                 </div>
-                <div className="mt-2 flex flex-wrap justify-between gap-x-6 gap-y-1 px-page-gutter text-xs font-medium">
-                    <p>Made &amp; Curated By Albert Robrigado</p>
-                    <p>© {new Date().getFullYear()} Powerkicks, All rights reserved</p>
+                <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-semibold uppercase tablet:text-xs`}>
+                    <p className="col-span-full desktop:col-span-1 ">© {new Date().getFullYear()} Powerkicks, All rights reserved</p>
+
+                    <div className="col-span-full flex flex-wrap items-end justify-between gap-x-6 gap-y-2 desktop:col-start-3 desktop:col-span-1">
+                        <button
+                            type="button"
+                            aria-label="Back to top"
+                            className="uppercase focus-visible:outline-offset-4"
+                            onClick={() => window.scrollTo({
+                                top: 0,
+                                behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+                            })}
+                        >
+                            <SlideUpText>Back to top</SlideUpText>
+                        </button>
+                        <p className="ms-auto text-end">Design &amp; Development by Albert Robrigado</p>
+                    </div>
                 </div>
             </div>
         </footer>
