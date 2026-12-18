@@ -1,6 +1,7 @@
 import { useState } from "react";
 import FAQAccordionItem from "./FAQAccordionItem.jsx";
 import { faqs } from "./faq.js";
+import "./faq-heading.css";
 
 export default function FAQSection() {
     const [openIndex, setOpenIndex] = useState(null);
@@ -20,8 +21,13 @@ export default function FAQSection() {
                                font-semibold tracking-[-0.02em] text-balance
                                tablet:text-[clamp(4.0625rem,6.2vw,6rem)]"
                 >
-                    Before your first <span className="text-[#7F7F7F]">class{" "}</span>
-                    <span className="text-end block">Your questions, <span className="text-[#7F7F7F]">answered</span></span>
+                    Before your{" "}
+                    <span className="faq-heading-ending">
+                        first <span className="text-[#7F7F7F]">class</span>
+                    </span>{" "}
+                    <span className="faq-heading-second block text-end">
+                        Your questions, <span className="text-[#7F7F7F]">answered</span>
+                    </span>
                 </h2>
             </header>
             <p className="max-w-[50ch] leading-relaxed font-medium text-[#7F7F7F]">

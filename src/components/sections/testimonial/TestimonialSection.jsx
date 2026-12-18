@@ -10,7 +10,7 @@ export default function TestimonialSection() {
                 <h2
                     id="testimonials-title"
                     className="mt-4 text-start text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.94]
-                               font-semibold tracking-[-0.02em] text-balance max-phone:text-[clamp(1.75rem,8vw,2.25rem)]
+                               font-semibold tracking-[-0.02em] text-balance max-phone:text-[clamp(1.875rem,8.9vw,2.5rem)]
                                tablet:text-[clamp(4.0625rem,calc(8.072917vw_-_3.6875rem),6rem)]"
                 >
                     In their own words,{" "}
