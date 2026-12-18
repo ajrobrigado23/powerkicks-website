@@ -9,12 +9,11 @@ import InstructorsSection from "../components/sections/instructors/InstructorsSe
 import LocationSection from "../components/sections/location/LocationSection.jsx";
 import TestimonialSection from "../components/sections/testimonial/TestimonialSection.jsx";
 import FAQSection from "../components/sections/faq/FAQSection.jsx";
-import PowerkicksMarqueeSection from "../components/sections/marquee/PowerkicksMarqueeSection.jsx";
 import HomeFooter from "../components/layout/HomeFooter.jsx";
 
 const Home = () => {
     const headerRef = useRef(null);
-    const mainRef = useRef(null);
+    const faqPanelRef = useRef(null);
     const videoSectionRef = useRef(null);
     const { phase, startFade, finishExit } = useHomepageLoader(headerRef);
     const showLoader = phase !== "done";
@@ -31,16 +30,18 @@ const Home = () => {
                     videoSectionRef={videoSectionRef}
                 />
 
-                <main ref={mainRef}>
+                <main>
                     <DisciplineSection />
                     <TrainingSection />
                     <InstructorsSection />
                     <LocationSection />
                     <TestimonialSection />
-                    <FAQSection />
+                    <div ref={faqPanelRef} className="bg-black motion-safe:min-h-dvh">
+                        <FAQSection />
+                    </div>
                 </main>
 
-                <HomeFooter mainRef={mainRef} />
+                <HomeFooter faqPanelRef={faqPanelRef} />
             </div>
         </>
     );
