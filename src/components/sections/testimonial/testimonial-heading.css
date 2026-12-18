@@ -1,0 +1,18 @@
+@reference "../../../index.css";
+
+.testimonial-heading-second {
+    text-align: end;
+}
+
+/* Include landscape tablets whose viewport is wider than the desktop breakpoint. */
+@media (width < 68.125rem), (pointer: coarse) and (width <= 90rem) {
+    .testimonial-heading-second {
+        padding-block-start: 1rem;
+        text-align: start;
+    }
+
+    .testimonial-heading-ending {
+        display: block;
+        text-align: end;
+    }
+}
