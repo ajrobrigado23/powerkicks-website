@@ -10,10 +10,11 @@ import LocationSection from "../components/sections/location/LocationSection.jsx
 import TestimonialSection from "../components/sections/testimonial/TestimonialSection.jsx";
 import FAQSection from "../components/sections/faq/FAQSection.jsx";
 import PowerkicksMarqueeSection from "../components/sections/marquee/PowerkicksMarqueeSection.jsx";
-import Footer from "../components/layout/Footer.jsx";
+import HomeFooter from "../components/layout/HomeFooter.jsx";
 
 const Home = () => {
     const headerRef = useRef(null);
+    const mainRef = useRef(null);
     const videoSectionRef = useRef(null);
     const { phase, startFade, finishExit } = useHomepageLoader(headerRef);
     const showLoader = phase !== "done";
@@ -30,21 +31,16 @@ const Home = () => {
                     videoSectionRef={videoSectionRef}
                 />
 
-                <main>
+                <main ref={mainRef}>
                     <DisciplineSection />
                     <TrainingSection />
                     <InstructorsSection />
                     <LocationSection />
                     <TestimonialSection />
                     <FAQSection />
-
-                    <PowerkicksMarqueeSection
-                        backgroundColorBlack={true}
-                        textIsBlack={false}
-                    />
                 </main>
 
-                <Footer />
+                <HomeFooter mainRef={mainRef} />
             </div>
         </>
     );

@@ -1,4 +1,5 @@
 import SlideUpText from "../animations/SlideUpText.jsx";
+import { privacy, terms } from "../../data/footer.js";
 
 export default function Footer({backgroundColorBlack=true, textColorWhite=true}) {
 
@@ -8,10 +9,7 @@ export default function Footer({backgroundColorBlack=true, textColorWhite=true})
                 {/* Terms of Service */}
                 <div className="flex flex-col">
                     <h4 className="text-[clamp(0.90rem,1.5vw,1.50rem)] font-semibold pb-2">Terms of Service</h4>
-                    <p className="text-[#7F7F7F] text-[clamp(0.80rem,1.2vw,0.90rem)] font-medium tracking-[0.025rem]">By accessing www.powerkickstkd.com, you agree to abide by these Terms of Service and to comply
-                        with all applicable laws and regulations. If you do not agree with these Terms of Service,
-                        you are prohibited from using or accessing this website or using any other services provided
-                        by Powerkicks platforms.</p>
+                    <p className="text-[#7F7F7F] text-[clamp(0.80rem,1.2vw,0.90rem)] font-medium tracking-[0.025rem]">{terms}</p>
                 </div>
                 {/* Social Media */}
                 <div className="hidden flex-col items-center min-[501px]:flex">
@@ -33,10 +31,7 @@ export default function Footer({backgroundColorBlack=true, textColorWhite=true})
                 {/* Privacy Policy */}
                 <div className="flex flex-col">
                     <h4 className="text-[clamp(0.90rem,1.5vw,1.50rem)] font-semibold pb-2">Privacy Policy</h4>
-                    <p className="text-[#7F7F7F] text-[clamp(0.80rem,1.2vw,0.90rem)] font-medium tracking-[0.025rem]">Your privacy is important to us. It is Powerkicks policy to respect your privacy and comply
-                        with any applicable law and regulation regarding any personal information we may collect
-                        about you, including across our website, www.powerkickstkd.com, and other sites we
-                        own and operate.</p>
+                    <p className="text-[#7F7F7F] text-[clamp(0.80rem,1.2vw,0.90rem)] font-medium tracking-[0.025rem]">{privacy}</p>
                 </div>
                 {/* Contact Us */}
                 <div className="hidden flex-col items-center min-[501px]:flex">
