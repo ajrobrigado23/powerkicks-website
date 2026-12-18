@@ -36,7 +36,7 @@ const Home = () => {
                     <InstructorsSection />
                     <LocationSection />
                     <TestimonialSection />
-                    <div ref={faqPanelRef} className="bg-black motion-safe:min-h-dvh">
+                    <div ref={faqPanelRef} className="bg-black motion-safe:min-h-dvh motion-safe:[overflow-anchor:none]">
                         <FAQSection />
                     </div>
                 </main>
