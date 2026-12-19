@@ -34,7 +34,7 @@ export default function FAQAccordionItem({ faq, isOpen, onToggle }) {
                     </span>
                 </button>
             </h3>
-            <div id={answerId} ref={contentRef} aria-hidden={!isOpen} className="overflow-hidden" style={{ height: 0 }}>
+            <div data-takeover-answer id={answerId} ref={contentRef} aria-hidden={!isOpen} className="overflow-hidden" style={{ height: 0 }}>
                 <p className="pt-4 leading-relaxed text-[#7F7F7F]">{faq.answer}</p>
             </div>
         </article>
