@@ -9,7 +9,7 @@ import InstructorsSection from "../components/sections/instructors/InstructorsSe
 import LocationSection from "../components/sections/location/LocationSection.jsx";
 import TestimonialSection from "../components/sections/testimonial/TestimonialSection.jsx";
 import FAQSection from "../components/sections/faq/FAQSection.jsx";
-import HomeFooter from "../components/layout/HomeFooter.jsx";
+import SiteFooter from "../components/layout/SiteFooter.jsx";
 
 const Home = () => {
     const headerRef = useRef(null);
@@ -36,12 +36,12 @@ const Home = () => {
                     <InstructorsSection />
                     <LocationSection />
                     <TestimonialSection />
-                    <div ref={faqPanelRef} className="home-faq-panel bg-black phone:motion-safe:min-h-dvh motion-safe:[overflow-anchor:none]">
+                    <div ref={faqPanelRef} className="bg-black phone:motion-safe:min-h-dvh motion-safe:[overflow-anchor:none]">
                         <FAQSection />
                     </div>
                 </main>
 
-                <HomeFooter faqPanelRef={faqPanelRef} />
+                <SiteFooter sectionRef={faqPanelRef} />
             </div>
         </>
     );
