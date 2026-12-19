@@ -135,7 +135,7 @@ export default function HomeFooter({ faqPanelRef }) {
                         </section>
                     </div>
                 </div>
-                <div className="@container mt-[clamp(3rem,7vw,8rem)]">
+                <div className="@container mt-12 tablet:mt-[clamp(3rem,7vw,8rem)]">
                     <p className="-translate-x-[0.05em] text-[16.16cqw] leading-none font-semibold tracking-[-0.055em]">POWERKICKS</p>
                 </div>
                 <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-medium uppercase max-phone:mt-6 max-phone:gap-x-2 max-phone:text-[0.4375rem] tablet:mt-6 tablet:font-semibold tablet:text-xs`}>
