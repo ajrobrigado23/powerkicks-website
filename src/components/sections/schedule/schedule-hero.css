@@ -1,0 +1,33 @@
+.schedule-class-group {
+    display: flex;
+    flex: none;
+    /* Use the lettering's baseline rather than the center of its line box. */
+    align-items: baseline;
+    min-width: 100vw;
+    gap: 1.5vw;
+    padding-inline-end: 1.5vw;
+    font-size: max(10rem, 32vw);
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.schedule-class-group img {
+    flex: 1 0 28vw;
+    width: 28vw;
+    /* Humane Bold's curved capitals extend slightly above and below its cap box. */
+    height: calc(1cap + 0.034em);
+    transform: translateY(0.016em);
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .schedule-class-track {
+        animation: schedule-class-scroll 20s linear infinite;
+    }
+}
+
+@keyframes schedule-class-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
