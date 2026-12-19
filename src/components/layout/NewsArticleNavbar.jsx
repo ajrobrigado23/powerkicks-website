@@ -17,7 +17,7 @@ export default function NewsArticleNavbar() {
 
     return (
         <>
-            <nav className="relative inset-x-0 top-0 bg-transparent px-8 py-4">
+            <nav className="relative inset-x-0 top-0 bg-transparent px-page-gutter py-4">
                 <div className="flex items-center justify-between">
 
                     {/* Back to news */}

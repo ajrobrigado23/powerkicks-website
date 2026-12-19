@@ -1,48 +1,23 @@
 import BrandCarousel from "./BrandCarousel.jsx";
 
 const brands = [
-    { name: "kukkiwon", logo: "/logo/kukkiwon.png" },
-    { name: "pta", logo: "/logo/pta-logo-black.png" },
-    { name: "robinson", logo: "/logo/robinson-logo.png" },
-    { name: "waltermart", logo: "/logo/waltermart-logo.png" },
-    { name: "world taekwondo", logo: "/logo/world-taekwondo.png" },
-    { name: "district imus", logo: "/logo/district-logo.png" },
-    { name: "shift", logo: "/logo/shift-logo.png" },
-    { name: "kix", logo: "/logo/kix-logo.png" },
-    { name: "kwon", logo: "/logo/kwon-logo.png" },
-    { name: "adidas", logo: "/logo/adidas-logo.png" },
+    // Account for the transparent padding in each logo asset.
+    { name: "Kukkiwon", logo: "/logo/kukkiwon.png", size: 92 },
+    { name: "Philippine Taekwondo Association", logo: "/logo/pta-logo-black.png", size: 114 },
+    { name: "Robinsons Malls", logo: "/logo/robinson-logo.png", size: 84 },
+    { name: "WalterMart", logo: "/logo/waltermart-logo.png", size: 122 },
+    { name: "World Taekwondo", logo: "/logo/world-taekwondo.png", size: 132 },
+    { name: "District Imus", logo: "/logo/district-logo.png", size: 112 },
+    { name: "Shift", logo: "/logo/shift-logo.png", size: 72 },
+    { name: "Kix", logo: "/logo/kix-logo.png", size: 86 },
+    { name: "Kwon", logo: "/logo/kwon-logo.png", size: 140 },
+    { name: "Adidas", logo: "/logo/adidas-logo.png", size: 88 },
 ];
 
 export default function BrandSection() {
     return (
-        <section className="w-full px-10 pt-[4rem] pb-[6rem]">
-            <div className="flex flex-col min-[700px]:gap-15 tablet:gap-20">
-                <div className="text-[clamp(3rem,5vw,4.5rem)] leading-[0.9] font-bold pb-6">
-                    <p className="mb-1 text-sm font-semibold text-[#7F7F7F]">Partners / Affiliation</p>
-                    <h3>Backed by</h3>
-                    <h3>trusted institutions</h3>
-                </div>
-                <div
-                    className="flex flex-col gap-4 pb-12 min-[700px]:pb-0 min-[700px]:flex-row min-[700px]:justify-between"
-                >
-                    <p className="opacity-0
-                                  min-[700px]:opacity-100
-                                  min-[700px]:font-semibold
-                                  min-[700px]:tracking-[0.025rem]
-                                  min-[700px]:text-[0.90rem]
-                                  tablet:text-[clamp(0.75rem,1.25vw,0.90rem)]
-                                ">
-                        Recognized by
-                    </p>
-                    <p className="font-medium max-w-full tracking-[0.025rem] text-[clamp(0.85rem,1.5vw,1rem)] min-[700px]:max-w-md tablet:max-w-2xl">
-                        Our commitment to excellence is reflected in the brands we trust and our affiliations with
-                        recognized Taekwondo organizations, supporting quality training, established standards, and the
-                        growth of every student.
-                    </p>
-                </div>
-                {/* Brand Carousel */}
-                <BrandCarousel brands={brands}></BrandCarousel>
-            </div>
+        <section aria-label="Partners and affiliations" className="w-full py-6 max-phone:pb-5">
+            <BrandCarousel brands={brands} />
         </section>
     );
 }

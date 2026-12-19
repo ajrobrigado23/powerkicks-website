@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import SmoothScrollProvider from "./components/animations/SmoothScrollProvider.jsx";
 import Home from "./pages/Home.jsx";
 
@@ -24,12 +24,14 @@ const App = () => {
             <SmoothScrollProvider>
                 <Suspense fallback={<p role="status" className="p-6">Loading page…</p>}>
                     <Routes>
-                        <Route path="/" element={<Home />} />
+                        <Route element={<div className="wide-page-gutter"><Outlet /></div>}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/schedule" element={<Schedule />} />
+                            <Route path="/gallery" element={<Gallery />} />
+                            <Route path="/contact" element={<Contact />} />
+                        </Route>
                         <Route path="/news" element={<News />} />
                         <Route path="/news/:slug" element={<NewsArticle />} />
-                        <Route path="/schedule" element={<Schedule />} />
-                        <Route path="/gallery" element={<Gallery />} />
-                        <Route path="/contact" element={<Contact />} />
                     </Routes>
                 </Suspense>
             </SmoothScrollProvider>

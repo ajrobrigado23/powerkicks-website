@@ -6,6 +6,9 @@
     --font-sans: "General Sans", sans-serif;
     --font-humane: "Humane", sans-serif;
 
+    --spacing-page-inset: clamp(24px, 9.143px + 3.81vw, 64px);
+    --spacing-page-gutter: var(--spacing-page-inset);
+
     /* Custom breakpoints */
     --breakpoint-phone: 31.3125rem;
     --breakpoint-tablet: 56.25rem;
@@ -13,6 +16,13 @@
 }
 
 /* Global layout */
+html:has(.wide-page-gutter) {
+    /* Use the page width inside the scrollbar for centered content. */
+    container-type: inline-size;
+    --page-content-max: clamp(1224px, 100vw - 200px, 1720px);
+    --spacing-page-gutter: max(var(--spacing-page-inset), calc((100cqw - var(--page-content-max)) / 2));
+}
+
 html,
 body,
 #root {
@@ -21,8 +31,19 @@ body,
     overflow-x: hidden;
 }
 
+/* Let mobile homepage backgrounds extend through the scrollbar gutter. */
+@media (width < 56.25rem) {
+    html:has(.home-page) {
+        scrollbar-width: none;
+    }
+
+    html:has(.home-page)::-webkit-scrollbar {
+        display: none;
+    }
+}
+
 /* Global body styles */
 body {
-    background-color: #F7F7F7;
+    background-color: #FFFFFF;
     font-family: var(--font-sans);
 }

@@ -64,7 +64,7 @@ export default function NewsScrollColumn({ children }) {
         >
             <div
                 ref={contentRef}
-                className="px-6 py-10 lg:px-10"
+                className="px-page-gutter py-10"
             >
                 {children}
             </div>

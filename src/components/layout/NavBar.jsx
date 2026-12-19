@@ -12,6 +12,8 @@ import useNavigationMenu from "../../hooks/useNavigationMenu.js";
 export default function NavBar({
                                    navScrolled,
                                    isBlack = false,
+                                   compactNavigationRef,
+                                   animateOnMount = true,
                                }) {
     
     const navigationRef = useRef(null);
@@ -26,6 +28,8 @@ export default function NavBar({
 
     // Reveal the navbar content when the navbar mounts.
     useGSAP(() => {
+        if (!animateOnMount) return;
+
         gsap.fromTo(
             [".nav-text-inner", ".nav-button-inner"],
             {
@@ -39,7 +43,7 @@ export default function NavBar({
                 delay: 0.25,
             }
         );
-    },{scope: navigationRef});
+    }, { scope: navigationRef, dependencies: [animateOnMount], revertOnUpdate: true });
 
     // External link attributes.
     const getLinkProps = (item) => {
@@ -75,24 +79,50 @@ export default function NavBar({
         );
     }
 
+    const registerButton = (
+        <Button
+            className="flex rounded-full items-center justify-center font-bold tracking-wider text-sm uppercase"
+            padding="px-4 py-3"
+        >
+            Register now
+        </Button>
+    );
+
+    const compactMenuClassName = "text-black px-[0.70rem] py-[0.65rem] bg-[#dee2e6] rounded-4xl";
+    const renderMenuButton = (className) => (
+        <Button
+            className={`max-[901px]:flex flex-col justify-center items-center gap-1 cursor-pointer ${className}`}
+            onClick={(event) => {
+                menuButtonRef.current = event.currentTarget;
+                handleToggle();
+            }}
+            aria-label="Toggle menu"
+            aria-expanded={menuOpen}
+            aria-controls={menuId}
+            isMenu={true}
+        >
+            Menu
+        </Button>
+    );
+
     return(
         <>
             <nav
                 id="main-nav"
                 ref={navigationRef}
-                className="fixed top-0 left-0 w-full z-40"
+                className={`${compactNavigationRef ? "absolute" : "fixed"} top-0 left-0 w-full z-40`}
             >
                 <div className="nav-mask overflow-hidden">
                     <div
                         className={
                             `nav-inner w-full
                             ${isBlack ? 'text-white' : 'text-black'} 
-                            ${navScrolled ? "py-4 bg-transparent" : `py-2 ${isBlack ? 'bg-black' : 'bg-[#F7F7F7]'}`}
+                            ${navScrolled ? "py-4 bg-transparent" : `py-2 ${isBlack ? 'bg-black' : 'bg-white'}`}
                         `}
                     >
                         <div className="flex h-full items-center justify-between">
-                            <h1
-                                className={`font-bold text-2xl ms-10 uppercase tracking-wider ${
+                            <div
+                                className={`font-bold text-2xl ms-page-gutter uppercase tracking-wider ${
                                     navScrolled && "hidden"
                                 }`}
                             >
@@ -107,10 +137,10 @@ export default function NavBar({
                                         </Link>
                                     </div>
                                 </div>
-                            </h1>
+                            </div>
 
                             <ul
-                                className={`nav-links ms-[6rem] flex font-bold text-[0.7rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
+                                className={`nav-links ms-auto me-[8rem] flex font-bold text-[0.70rem] uppercase tracking-wide gap-8 max-[1100px]:text-[0.65rem] max-[901px]:hidden ${
                                     navScrolled && "hidden"
                                 }`}
                             >
@@ -127,41 +157,40 @@ export default function NavBar({
 
                             <div
                                 className={`overflow-hidden max-[901px]:ml-auto max-[901px]:me-4 ${
-                                    navScrolled ? "ml-auto me-2" : "me-10 hidden min-[575px]:block"
+                                    navScrolled ? "ml-auto me-2" : "me-page-gutter hidden min-[575px]:block"
                                 }`}
                             >
                                 <div className="nav-button-inner">
-                                    <Button
-                                        className="flex items-center justify-center font-bold tracking-wider text-sm uppercase"
-                                        padding="px-4 py-3"
-                                        backgroundColor="bg-[#B91C1C]"
-                                    >
-                                        Get Free Trial
-                                    </Button>
+                                    {registerButton}
                                 </div>
                             </div>
 
-                            {/* Menu Button */}
-                            <Button
-                                className={`max-[901px]:flex flex-col justify-center items-center gap-1 me-8 cursor-pointer ${
-                                    navScrolled
-                                        ? "text-black px-[0.70rem] py-[0.65rem] bg-[#dee2e6] rounded-4xl"
-                                        : "hidden"
-                                }`}
-                                ref={menuButtonRef}
-                                onClick={handleToggle}
-                                aria-label="Toggle menu"
-                                aria-expanded={menuOpen}
-                                aria-controls={menuId}
-                                isMenu={true}
-                            >
-                                Menu
-                            </Button>
+                            {renderMenuButton(`me-page-gutter ${navScrolled ? compactMenuClassName : "hidden"}`)}
                         </div>
                     </div>
 
                 </div>
             </nav>
+
+            {compactNavigationRef && (
+                <nav
+                    ref={compactNavigationRef}
+                    aria-label="Quick navigation"
+                    inert
+                    className="pointer-events-none fixed inset-x-0 top-0 z-40 flex items-center justify-end py-4"
+                >
+                    <div className="me-2 overflow-hidden max-[901px]:me-4">
+                        <div data-compact-register className="pointer-events-auto">
+                            {registerButton}
+                        </div>
+                    </div>
+                    <div className="me-page-gutter overflow-hidden">
+                        <div data-compact-menu className="pointer-events-auto flex">
+                            {renderMenuButton(compactMenuClassName)}
+                        </div>
+                    </div>
+                </nav>
+            )}
 
             {/* Dropdown section */}
             <MenuOverlay
