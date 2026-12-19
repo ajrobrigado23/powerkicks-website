@@ -22,7 +22,27 @@ export default function HomeFooter({ faqPanelRef }) {
 
     useGSAP(() => {
         const media = gsap.matchMedia();
-        media.add("(prefers-reduced-motion: no-preference)", () => {
+        media.add("(width < 31.3125rem) and (prefers-reduced-motion: no-preference)", () => {
+            const panel = faqPanelRef.current;
+            const faq = panel.firstElementChild;
+            const answers = Array.from(faq.querySelectorAll("[id^='faq-answer-']"));
+            // One answer can be open. Reserve its space before the sticky pin begins.
+            const measure = () => {
+                const openHeight = answers.reduce((sum, answer) => sum + answer.getBoundingClientRect().height, 0);
+                const tallest = Math.max(0, ...answers.map(answer => answer.firstElementChild.offsetHeight));
+                const height = Math.ceil(faq.getBoundingClientRect().height - openHeight + tallest);
+                panel.style.setProperty("--faq-height", `${height}px`);
+            };
+            measure();
+            const observer = new ResizeObserver(measure);
+            observer.observe(faq);
+            answers.forEach(answer => observer.observe(answer.firstElementChild));
+            return () => {
+                observer.disconnect();
+                panel.style.removeProperty("--faq-height");
+            };
+        });
+        media.add("(min-width: 31.3125rem) and (prefers-reduced-motion: no-preference)", () => {
             const panel = faqPanelRef.current;
             const faq = panel.firstElementChild;
             let pendingMeasurement = false;
