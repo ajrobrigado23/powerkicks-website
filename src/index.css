@@ -42,6 +42,32 @@ body,
     }
 }
 
+@media (width < 31.3125rem) and (prefers-reduced-motion: no-preference) {
+    /* Clip horizontal overflow without introducing a scroll container for sticky. */
+    body:has(.home-page),
+    #root:has(.home-page) {
+        overflow-x: clip;
+    }
+
+    .home-faq-panel {
+        position: sticky;
+        height: var(--faq-height, auto);
+        min-height: 100svh;
+        top: min(0px, calc(100svh - var(--faq-height, 100svh)));
+    }
+
+    /* Let the last FAQ row reach the viewport before the footer covers it. */
+    .home-page > main::after {
+        content: "";
+        display: block;
+        height: 100lvh;
+    }
+
+    .home-page > footer {
+        margin-top: -100lvh;
+    }
+}
+
 /* Global body styles */
 body {
     background-color: #FFFFFF;
