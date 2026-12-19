@@ -1,6 +1,7 @@
 import TestimonialCarousel from "./TestimonialCarousel.jsx";
 import { testimonials } from "./testimonials.js";
 import "./testimonial-heading.css";
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
 
 export default function TestimonialSection() {
     return (
@@ -28,11 +29,11 @@ export default function TestimonialSection() {
 
             <TestimonialCarousel testimonials={testimonials} />
 
-            <p className="mt-[clamp(3rem,5vw,6rem)] max-w-[76ch] text-[clamp(0.95rem,1.15vw,1.125rem)] leading-relaxed tablet:w-[58%]">
+            <ScrollRevealText className="mt-[clamp(3rem,5vw,6rem)] max-w-[76ch] text-[clamp(0.95rem,1.15vw,1.125rem)] leading-relaxed tablet:w-[58%]">
                 Powerkicks Taekwondo students share what they remember from training, what challenged them,
                 and what they carry into everyday life. They reflect on the moments they wanted to give up,
                 the people who encouraged them to keep going, and the small victories that made every effort worthwhile.
-            </p>
+            </ScrollRevealText>
         </section>
     );
 }
