@@ -2,6 +2,7 @@ import { useState } from "react";
 import FAQAccordionItem from "./FAQAccordionItem.jsx";
 import { faqs } from "./faq.js";
 import "./faq-heading.css";
+import ScrollRevealText from "../../animations/ScrollRevealText.jsx";
 
 export default function FAQSection() {
     const [openIndex, setOpenIndex] = useState(null);
@@ -30,10 +31,10 @@ export default function FAQSection() {
                     </span>
                 </h2>
             </header>
-            <p className="max-w-[50ch] leading-relaxed font-medium text-[#7F7F7F]">
+            <ScrollRevealText className="max-w-[50ch] leading-relaxed font-medium text-[#7F7F7F]">
                 Wondering what to wear, what to bring, or how a class works? Here’s what to expect when you step
                 onto the mat at Powerkicks.
-            </p>
+            </ScrollRevealText>
             <div className="min-w-0 divide-y divide-white/35">
                 {faqs.map((item, index) => (
                     <FAQAccordionItem

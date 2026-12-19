@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { MENU_ITEMS } from "../../data/navigation.js";
 import { privacy, terms } from "../../data/footer.js";
 import SlideUpText from "../animations/SlideUpText.jsx";
+import ScrollRevealText from "../animations/ScrollRevealText.jsx";
 
 const pages = [{ label: "Home", to: "/" }, ...MENU_ITEMS.slice(0, 4)];
 const socials = [
@@ -106,18 +107,18 @@ export default function HomeFooter({ faqPanelRef }) {
                         </section>
                         <section className="pt-8">
                             <h2 className={headingClass}>Terms of Service</h2>
-                            <p>{terms}</p>
+                            <ScrollRevealText>{terms}</ScrollRevealText>
                         </section>
                         <section className="pt-8">
                             <h2 className={headingClass}>Privacy Policy</h2>
-                            <p>{privacy}</p>
+                            <ScrollRevealText>{privacy}</ScrollRevealText>
                         </section>
                     </div>
                 </div>
                 <div className="@container mt-[clamp(3rem,7vw,8rem)]">
                     <p className="-translate-x-[0.05em] text-[16.16cqw] leading-none font-semibold tracking-[-0.055em]">POWERKICKS</p>
                 </div>
-                <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-medium uppercase max-phone:mt-6 max-phone:gap-x-2 max-phone:text-[0.4375rem] tablet:font-semibold tablet:text-xs`}>
+                <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-medium uppercase max-phone:mt-6 max-phone:gap-x-2 max-phone:text-[0.4375rem] tablet:mt-6 tablet:font-semibold tablet:text-xs`}>
                     <p className="col-span-full max-phone:col-span-1 phone:mt-6 tablet:mt-0 desktop:col-span-1">© {new Date().getFullYear()} Powerkicks, All rights reserved</p>
 
                     <div className="col-span-full flex flex-wrap items-end justify-between gap-x-6 gap-y-2 max-phone:col-span-1 desktop:col-start-3 desktop:col-span-1">

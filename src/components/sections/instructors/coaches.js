@@ -1,6 +1,5 @@
 import kikoImg from "../../../assets/images/coach-kiko.webp";
-import andyImg from "../../../assets/images/coach-andy.webp";
-import brigidthImg from "../../../assets/images/coach-brigidth.webp";
+import elijahImg from "../../../assets/images/coach-elijah.webp";
 
 const fundamentalsTraining = [
     {
@@ -26,10 +25,10 @@ export const coaches = [
         trainingDetails: fundamentalsTraining,
     },
     {
-        name: "Andy Gacilos",
-        image: andyImg,
-        alt: "Coach Andy",
-        shortName: "Andy",
+        name: "Elijah Fhed Rumbaoa",
+        image: elijahImg,
+        alt: "Coach Elijah",
+        shortName: "Elijah",
         title: "Assistant Coach",
         year: "2022",
         role: "Supports training sessions and ensures proper fundamentals are applied consistently.",
@@ -37,10 +36,10 @@ export const coaches = [
         trainingDetails: fundamentalsTraining,
     },
     {
-        name: "Bridgith Baraoidan",
-        image: brigidthImg,
-        alt: "Coach Brigidth",
-        shortName: "Bridgith",
+        name: "Albert Robrigado",
+        image: kikoImg,
+        alt: "Coach Albert",
+        shortName: "Albert",
         title: "Assistant Coach",
         year: "2024",
         role: "Supports training sessions and ensures proper fundamentals are applied consistently.",
