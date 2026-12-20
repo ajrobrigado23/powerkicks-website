@@ -79,20 +79,37 @@ export const scheduleImages = [
     },
 ];
 
+const allBelts = "All belt categories (from White Belt to Black Belt)";
+
 export const scheduleAddress = [
     {
         id: "dasmarinas",
         name: "Waltermart Dasmarinas",
-        address:"KM 30 Emilio Aguinaldo Highway, Bo. Burol, Dasmariñas, Cavite"
+        address: "KM 30 Emilio Aguinaldo Highway, Bo. Burol, Dasmariñas, Cavite",
+        sessions: [
+            { day: "Thursday", start: "5:00pm", end: "7:00pm", level: allBelts },
+            { day: "Saturday", start: "5:00pm", end: "7:00pm", level: allBelts },
+            { day: "Sunday", start: "4:00pm", end: "6:00pm", level: allBelts },
+        ],
     },
     {
         id: "gentri",
         name: "Robinson General Trias",
-        address:"A. Soriano Highway, EPZA-Bacao Diversion Road, Barangay Tejero, General Trias, Cavite"
+        address: "A. Soriano Highway, EPZA-Bacao Diversion Road, Barangay Tejero, General Trias, Cavite",
+        sessions: [
+            { day: "Saturday", start: "11:30am", end: "2:30pm", level: allBelts },
+            { day: "Sunday", start: "11:30am", end: "2:30pm", level: allBelts },
+        ],
     },
     {
         id: "bucandala",
         name: "Imus Bucandala Gym",
-        address:"Abundant Harvest 210, Bucandala 3 Imus, Cavite (Near Imus National Highschool)"
+        address: "Abundant Harvest 210, Bucandala 3 Imus, Cavite (Near Imus National Highschool)",
+        sessions: [
+            { day: "Monday", start: "5:00pm", end: "7:00pm", level: allBelts },
+            { day: "Wednesday", start: "5:00pm", end: "7:00pm", level: allBelts },
+            { day: "Friday", start: "5:00pm", end: "7:00pm", level: "Novice category starting from White Belt to Blue Belt" },
+            { day: "Friday", start: "7:30pm", end: "9:30pm", level: "Advance category starting from Red Belt to Black Belt" },
+        ],
     },
 ];

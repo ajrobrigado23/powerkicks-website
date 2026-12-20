@@ -1,7 +1,10 @@
 import TextReveal from "../../animations/TextReveal.jsx";
+import { scheduleAddress } from "./schedule.js";
 import ScheduleDay from "./ScheduleDay.jsx";
 
 export default function TrainingScheduleDetails({ className, location }) {
+    const sessions = scheduleAddress.find((branch) => branch.id === location)?.sessions ?? [];
+    const days = [...new Set(sessions.map(({ day }) => day))];
     return (
         <>
             <TextReveal
@@ -17,112 +20,19 @@ export default function TrainingScheduleDetails({ className, location }) {
                 Training Schedule
             </TextReveal>
 
-            {/* dasmarinas */}
             <div className={className}>
-                {location === "dasmarinas" && (
-                    <>
-                        {/* Thursday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Thursday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                5:00<span className="text-sm font-light">pm</span> - 7:00<span className="text-sm font-light">pm</span>
+                {days.map((day) => (
+                    <div key={day} className={`flex flex-col min-w-[120px] ${location === "gentri" && day === "Sunday" ? "mr-[10%] min-[751px]:mr-0 min-[1246px]:mr-[25%]" : ""}`}>
+                        {sessions.filter((session) => session.day === day).map(({ start, end, level }, index) => (
+                            <ScheduleDay key={start} day={index === 0 ? day : undefined} category={level}>
+                                {start.slice(0, -2)}<span className="text-sm font-light">{start.slice(-2)}</span>
+                                {" - "}
+                                {end.slice(0, -2)}<span className="text-sm font-light">{end.slice(-2)}</span>
                             </ScheduleDay>
-                        </div>
-
-                        {/* Saturday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Saturday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                5:00<span className="text-sm font-light">pm</span> - 7:00<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-
-                        {/* Sunday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Sunday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                4:00<span className="text-sm font-light">pm</span> - 6:00<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-                    </>
-                )}
+                        ))}
+                    </div>
+                ))}
             </div>
-
-            {/* robinson general trias */}
-            <div className={className}>
-                {location === "gentri" && (
-                    <>
-                        {/* Saturday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Saturday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                11:30<span className="text-sm font-light">am</span> - 2:30<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-
-                        {/* Sunday */}
-                        <div className="flex flex-col min-w-[120px] mr-[10%] min-[751px]:mr-0 min-[1246px]:mr-[25%]">
-                            <ScheduleDay
-                                day="Sunday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                11:30<span className="text-sm font-light">am</span> - 2:30<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-                    </>
-                )}
-            </div>
-
-            {/* imus bucandala gym */}
-            <div className={className}>
-                {location === "bucandala" && (
-                    <>
-                        {/* Monday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Monday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                5:00<span className="text-sm font-light">pm</span> - 7:00<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-
-                        {/* Wednesday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Wednesday"
-                                category={"All belt categories (from White Belt to Black Belt)"}
-                            >
-                                5:00<span className="text-sm font-light">pm</span> - 7:00<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-
-                        {/* Friday */}
-                        <div className="flex flex-col min-w-[120px]">
-                            <ScheduleDay
-                                day="Friday"
-                                category={"Novice category starting from White Belt to Blue Belt"}
-                            >
-                                5:00<span className="text-sm font-light">pm</span> - 7:00<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                            <ScheduleDay
-                                category={"Advance category starting from Red Belt to Black Belt"}
-                            >
-                                7:30<span className="text-sm font-light">pm</span> - 9:30<span className="text-sm font-light">pm</span>
-                            </ScheduleDay>
-                        </div>
-                    </>
-                )}
-            </div>
-
             <TextReveal
                 as="h4"
                 type="words"
