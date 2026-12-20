@@ -1,5 +1,6 @@
 import NavBar from "../components/layout/NavBar.jsx";
 import ScheduleHero from "../components/sections/schedule/ScheduleHero.jsx";
+import ScheduleBranchCards from "../components/sections/schedule/ScheduleBranchCards.jsx";
 import Footer from "../components/layout/Footer.jsx";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
@@ -39,7 +40,7 @@ export default function Schedule() {
             </header>
 
             <main>
-
+                <ScheduleBranchCards />
             </main>
 
             <Footer/>

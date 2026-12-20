@@ -1,0 +1,82 @@
+import { Fragment, useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { scheduleAddress, scheduleImages } from "./schedule.js";
+import "./schedule-branch-cards.css";
+
+const trainingPhoto = scheduleImages.find((image) => image.id === 3);
+
+export default function ScheduleBranchCards() {
+    const sectionRef = useRef(null);
+
+    useGSAP(() => {
+        const media = gsap.matchMedia();
+        media.add("(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)", () => {
+            const cards = [...sectionRef.current.querySelectorAll("article")];
+            const outgoing = cards.slice(0, -1);
+            const measure = () => outgoing.forEach((card) => {
+                card.style.setProperty("--branch-height", card.offsetHeight + "px");
+            });
+            measure();
+            outgoing.forEach((card, index) => {
+                gsap.timeline({
+                    scrollTrigger: {
+                        trigger: cards[index + 1].previousElementSibling,
+                        start: "top bottom",
+                        end: "top top",
+                        scrub: true,
+                    },
+                }).to(card.firstElementChild, { scale: 0.9, rotationX: 8, ease: "none" }, 0)
+                    .to(card.querySelector(".branch-shade"), { opacity: 0.15, ease: "none" }, 0);
+            });
+
+            const observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
+            cards.forEach((card) => observer.observe(card));
+            ScrollTrigger.addEventListener("refreshInit", measure);
+            return () => {
+                observer.disconnect();
+                ScrollTrigger.removeEventListener("refreshInit", measure);
+                outgoing.forEach((card) => card.style.removeProperty("--branch-height"));
+            };
+        });
+        return () => media.revert();
+    }, { scope: sectionRef });
+
+    return (
+        <section ref={sectionRef} aria-label="Training schedules by branch" className="branch-schedules relative isolate">
+            {scheduleAddress.map(({ id, name, address, sessions }, index) => (
+                <Fragment key={id}>
+                    {/* A normal-flow marker keeps scroll measurements independent of sticky positioning. */}
+                    <div aria-hidden="true" />
+                    <article aria-labelledby={`branch-${id}`} className="branch-card">
+                        <div className={`branch-panel px-page-gutter ${index === 1 ? "bg-[#EAE8DF]" : "bg-white"}`}>
+                            <img className="aspect-[2/1] w-full object-cover tablet:aspect-[3.2/1] tablet:max-h-[30svh] tablet:w-3/4"
+                                 src={trainingPhoto.src} alt="A young Powerkicks student having her height measured"
+                                 loading="lazy" decoding="async" />
+                            <h2 id={`branch-${id}`} className="mt-5 text-[clamp(2.5rem,5.6vw,6rem)] leading-none font-semibold tracking-tight">
+                                {name}
+                            </h2>
+                            <p className="mt-3 font-semibold text-[#666666]">{address}</p>
+                            <table aria-labelledby={`branch-${id}`} className="branch-table mt-[clamp(2rem,5vw,6rem)] w-full text-left tablet:mt-[clamp(2rem,5svh,6rem)]">
+                                <thead><tr>{["Training day", "Session time", "Belt level"].map((label) => (
+                                    <th key={label} scope="col">{label}</th>
+                                ))}</tr></thead>
+                                <tbody>{sessions.map(({ day, start, end, level }) => (
+                                    <tr key={`${day}-${start}`}>
+                                        <th scope="row" className="font-medium">{day}</th>
+                                        <td className="font-bold text-[#333333]">
+                                            <span className="tablet:hidden">Session time · </span>{start} – {end}
+                                        </td>
+                                        <td className="text-base"><span className="tablet:hidden">Belt level · </span>{level}</td>
+                                    </tr>
+                                ))}</tbody>
+                            </table>
+                            <div aria-hidden="true" className="branch-shade pointer-events-none absolute inset-0 bg-black opacity-0" />
+                        </div>
+                    </article>
+                </Fragment>
+            ))}
+        </section>
+    );
+}
