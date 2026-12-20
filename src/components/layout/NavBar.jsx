@@ -116,7 +116,7 @@ export default function NavBar({
             <nav
                 id="main-nav"
                 ref={navigationRef}
-                className={`${compactNavigationRef ? "absolute" : "fixed"} top-0 left-0 w-full z-40`}
+                className={`${compactNavigationRef ? "absolute z-41" : "fixed z-40"} top-0 left-0 w-full`}
             >
                 <div className="nav-mask overflow-hidden">
                     <div
