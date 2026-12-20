@@ -11,7 +11,7 @@ export default function ScheduleHero({ ref }) {
                     <p>On the mat</p>
                     <h1 id="schedule-title">Weekly schedule</h1>
                 </div>
-                <div className="grid gap-[1.25em] text-[clamp(1.25rem,2.1vw,2.5rem)] leading-tight font-medium tablet:col-span-7">
+                <div className="grid gap-[1.25em] tracking-wide text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)] leading-[1.20] font-medium tablet:col-span-7">
                     <p>
                         Every day, somewhere in Cavite, we’re on the mat. Find your time to train in{" "}
                         <span className="text-[#7F7F7F]">Dasmariñas, General Trias, or Imus.</span>

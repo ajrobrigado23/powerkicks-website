@@ -40,13 +40,13 @@ export default function TrainingSection() {
                 <h2
                     id="training-title"
                     className="mt-4 text-[clamp(2.875rem,12.2cqw,3.125rem)] leading-[0.90] font-semibold
-                               tracking-[-0.020em] text-[#171A18] tablet:text-[clamp(2.75rem,5.6vw,6rem)]"
+                               tracking-[-0.020em] text-[#000000] tablet:text-[clamp(2.75rem,5.6vw,6rem)]"
                 >
                     How we train at <span className="block text-[#666666]">powerkicks</span>
                 </h2>
                 <ScrollRevealText
-                    className="mt-12 max-w-[23em] text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)]
-                               leading-[1.2] font-semibold text-[#000000]"
+                    className="mt-12 max-w-[22em] text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)]
+                               tracking-wide leading-[1.2] font-semibold text-[#000000]"
                 >
                     Kyorugi brings together footwork, timing, and control. Training starts with how you move on your own,{" "}
                     <span className="text-[#666666]">then builds toward moving with a partner.</span>
