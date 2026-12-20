@@ -6,12 +6,13 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 import { SplitText } from "gsap/SplitText";
 import useCompactNavbar from "../hooks/useCompactNavbar.js";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function Schedule() {
 
     const headerRef = useRef(null);
     const marqueeRef = useRef(null);
-    const compactNavigationRef = useCompactNavbar(marqueeRef, "clamp(top bottom)");
+    const compactNavigationRef = useCompactNavbar(marqueeRef, () => Math.min(500, ScrollTrigger.maxScroll(window) / 2));
 
     useGSAP(() => {
         const media = gsap.matchMedia();

@@ -8,7 +8,6 @@ export default function useCompactNavbar(triggerRef, start = "clamp(top 20%)") {
 
     useGSAP(() => {
         const compactNavigation = compactNavigationRef.current;
-        const fullNavigation = compactNavigation.previousElementSibling;
         const menu = compactNavigation.querySelector("[data-compact-menu]");
         const register = compactNavigation.querySelector("[data-compact-register]");
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -20,32 +19,21 @@ export default function useCompactNavbar(triggerRef, start = "clamp(top 20%)") {
         compactNavigation.inert = true;
         gsap.set([menu, register], { yPercent: hiddenY });
 
-        function restoreFullNavigation() {
-            fullNavigation.style.visibility = "";
-            fullNavigation.inert = false;
-        }
-
         function syncCompactNavigation(trigger) {
             // Keep the compact controls visible a little longer on the way back up.
             const buffer = Math.min(64, window.innerHeight * 0.1);
             const threshold = trigger.start + (visible ? 0 : buffer);
-            const fullNavOnScreen = fullNavigation.getBoundingClientRect().bottom > 0;
-            const shouldShow = !fullNavOnScreen && trigger.scroll() > threshold;
+            const shouldShow = trigger.scroll() > threshold;
             if (shouldShow === visible) return;
 
             visible = shouldShow;
             compactNavigation.inert = !visible;
             tween?.kill();
-            if (visible) {
-                fullNavigation.style.visibility = "hidden";
-                fullNavigation.inert = true;
-            }
 
             const buttons = visible ? [menu, register] : [register, menu];
             const yPercent = visible ? 0 : hiddenY;
             if (!initialized || reducedMotion.matches) {
                 gsap.set(buttons, { yPercent });
-                if (!visible) restoreFullNavigation();
                 return;
             }
 
@@ -54,7 +42,6 @@ export default function useCompactNavbar(triggerRef, start = "clamp(top 20%)") {
                 duration: visible ? 0.9 : 0.85,
                 ease: "power4.out",
                 stagger: visible ? 0.1 : 0.06,
-                onComplete: visible ? undefined : restoreFullNavigation,
             });
         }
 
@@ -72,7 +59,6 @@ export default function useCompactNavbar(triggerRef, start = "clamp(top 20%)") {
         return () => {
             tween?.kill();
             trigger.kill();
-            restoreFullNavigation();
         };
     });
 
