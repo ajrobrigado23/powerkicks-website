@@ -9,6 +9,7 @@ export default function SlideUpText({
                                         isButton,
                                         isArrowRight,
                                         isArrowLeft,
+                                        isColorWhite= true,
                                         disabled= false }) {
 
     const containerRef = useRef(null);
@@ -75,7 +76,7 @@ export default function SlideUpText({
             circleTween.current?.kill();
 
             circleTween.current = gsap.to(circleRef.current, {
-                fill: "#ffffff",
+                fill:  isColorWhite ? "#ffffff" : "#000000",
                 duration: 0.25,
                 ease: "power3.out",
                 scale: 0.6,

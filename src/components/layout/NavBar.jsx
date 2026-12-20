@@ -82,8 +82,8 @@ export default function NavBar({
 
     const registerButton = lightRegister ? (
         <Link to="/contact" aria-label="Register now"
-              className="flex items-center justify-center rounded-full bg-white text-sm font-bold tracking-wider text-[#171A18] uppercase focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current">
-            <SlideUpText isButton padding="px-4 py-3">Register now</SlideUpText>
+              className="flex items-center justify-center rounded-full bg-white text-sm font-bold tracking-wider text-[#000000] uppercase focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current">
+            <SlideUpText isButton padding="px-4 py-3" isColorWhite={false}>Register now</SlideUpText>
         </Link>
     ) : (
         <Button

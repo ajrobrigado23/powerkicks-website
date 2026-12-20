@@ -5,7 +5,7 @@ const classPhoto = scheduleImages.find((image) => image.id === 2);
 
 export default function ScheduleHero({ ref }) {
     return (
-        <section ref={ref} aria-labelledby="schedule-title" className="pt-[clamp(7rem,12vw,14rem)] pb-10 text-white">
+        <section ref={ref} aria-labelledby="schedule-title" className="pt-[clamp(7rem,8vw,14rem)] pb-10 text-white">
             <div className="grid gap-y-7 px-page-gutter tablet:grid-cols-12 tablet:gap-x-6">
                 <div className="text-xs leading-snug font-bold uppercase tablet:col-span-5">
                     <p>On the mat</p>
@@ -23,11 +23,11 @@ export default function ScheduleHero({ ref }) {
                     </p>
                 </div>
             </div>
-            <div className="mt-[clamp(2.5rem,5vw,6rem)] overflow-hidden">
-                <div aria-hidden="true" className="schedule-class-track flex w-max font-humane font-bold">
+            <div className="mt-[clamp(2.5rem,2vw,6rem)] overflow-hidden">
+                <div aria-hidden="true" className="schedule-class-track flex w-max font-bold">
                     {[0, 1].map((copy) => (
                         <div key={copy} className="schedule-class-group">
-                            <span>The class</span>
+                            <span className="font-extrabold">Schedule</span>
                             <img src={classPhoto.src} alt="" style={{ objectPosition: `center ${classPhoto.centerPercentage}` }} />
                         </div>
                     ))}

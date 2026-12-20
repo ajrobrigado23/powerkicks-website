@@ -1,23 +1,32 @@
 .schedule-class-group {
+    --marquee-gap: clamp(0.75rem, 3vw, 4rem);
     display: flex;
     flex: none;
     /* Use the lettering's baseline rather than the center of its line box. */
     align-items: baseline;
     min-width: 100vw;
-    gap: 1.5vw;
-    padding-inline-end: 1.5vw;
-    font-size: max(10rem, 32vw);
+    gap: var(--marquee-gap);
+    padding-inline-end: var(--marquee-gap);
+    font-family: var(--font-inter);
+    font-size: clamp(6rem, 28vw, 12rem);
+    letter-spacing: -0.020em;
+    font-kerning: none;
     line-height: 1;
     text-transform: uppercase;
     white-space: nowrap;
 }
 
+@media (min-width: 650px) {
+    .schedule-class-group {
+        font-size: clamp(10rem, 24vw, 36rem);
+    }
+}
+
 .schedule-class-group img {
     flex: 1 0 28vw;
     width: 28vw;
-    /* Humane Bold's curved capitals extend slightly above and below its cap box. */
-    height: calc(1cap + 0.034em);
-    transform: translateY(0.016em);
+    height: calc(1cap + 0.02em);
+    transform: translateY(0.01em);
     object-fit: cover;
 }
 
