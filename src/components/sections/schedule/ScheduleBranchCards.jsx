@@ -15,20 +15,37 @@ export default function ScheduleBranchCards() {
         media.add("(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)", () => {
             const cards = [...sectionRef.current.querySelectorAll("article")];
             const outgoing = cards.slice(0, -1);
-            const measure = () => outgoing.forEach((card) => {
-                card.style.setProperty("--branch-height", card.offsetHeight + "px");
-            });
+            const measure = () => {
+                outgoing.forEach((card) => {
+                    card.style.setProperty("--branch-height", card.offsetHeight + "px");
+                });
+                // On short viewports the timetable needs to scroll before it can stick.
+                const first = cards[0];
+                const table = first.querySelector("table");
+                const lastCell = table.rows[table.rows.length - 1].cells[0];
+                const textBottom = table.offsetTop + table.offsetHeight - parseFloat(getComputedStyle(lastCell).paddingBottom);
+                first.classList.toggle("branch-needs-flow", textBottom > window.innerHeight);
+            };
             measure();
             outgoing.forEach((card, index) => {
+                // The markers stay in document flow while the cards stick to the viewport.
+                const arrival = card.previousElementSibling;
+                const nextArrival = cards[index + 1].previousElementSibling;
+                const panel = card.firstElementChild;
                 gsap.timeline({
                     scrollTrigger: {
-                        trigger: cards[index + 1].previousElementSibling,
-                        start: "top bottom",
-                        end: "top top",
+                        trigger: arrival,
+                        start: "bottom top",
+                        endTrigger: nextArrival,
+                        end: "bottom top",
                         scrub: true,
                     },
-                }).to(card.firstElementChild, { scale: 0.9, rotationX: 8, ease: "none" }, 0)
-                    .to(card.querySelector(".branch-shade"), { opacity: 0.15, ease: "none" }, 0);
+                }).fromTo(panel, { scale: 1 }, {
+                    scale: 0.78, duration: 1, ease: "power2.out",
+                    ...(index === 0 && { rotation: -1.6, y: "1.2vw" }),
+                }, 0).to(card.querySelector(".branch-shade"), {
+                    opacity: 0.18, duration: 1, ease: "none",
+                }, 0);
             });
 
             const observer = new ResizeObserver(() => ScrollTrigger.refresh(true));
@@ -38,6 +55,7 @@ export default function ScheduleBranchCards() {
                 observer.disconnect();
                 ScrollTrigger.removeEventListener("refreshInit", measure);
                 outgoing.forEach((card) => card.style.removeProperty("--branch-height"));
+                cards[0].classList.remove("branch-needs-flow");
             };
         });
         return () => media.revert();
@@ -47,8 +65,8 @@ export default function ScheduleBranchCards() {
         <section ref={sectionRef} aria-label="Training schedules by branch" className="branch-schedules relative isolate">
             {scheduleAddress.map(({ id, name, address, sessions }, index) => (
                 <Fragment key={id}>
-                    {/* A normal-flow marker keeps scroll measurements independent of sticky positioning. */}
-                    <div aria-hidden="true" />
+                    {/* The gap gives the outgoing card time to recede before the next one enters. */}
+                    <div className="branch-transition" aria-hidden="true" />
                     <article aria-labelledby={`branch-${id}`} className="branch-card">
                         <div className={`branch-panel px-page-gutter ${index === 1 ? "bg-[#EAE8DF]" : "bg-white"}`}>
                             <img className="aspect-[2/1] w-full object-cover tablet:aspect-[3.2/1] tablet:max-h-[30svh] tablet:w-3/4"
