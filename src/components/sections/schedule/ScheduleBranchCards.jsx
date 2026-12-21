@@ -5,7 +5,10 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scheduleAddress, scheduleImages } from "./schedule.js";
 import "./schedule-branch-cards.css";
 
-const trainingPhoto = scheduleImages.find((image) => image.id === 3);
+const branchSchedules = scheduleAddress.map((branch) => ({
+    ...branch,
+    trainingPhoto: scheduleImages.find((image) => image.id === branch.imageId),
+}));
 
 export default function ScheduleBranchCards() {
     const sectionRef = useRef(null);
@@ -62,15 +65,16 @@ export default function ScheduleBranchCards() {
 
     return (
         <section ref={sectionRef} aria-label="Training schedules by branch" className="branch-schedules relative isolate">
-            {scheduleAddress.map(({ id, name, address, sessions }, index) => (
+            {branchSchedules.map(({ id, name, address, sessions, trainingPhoto }, index) => (
                 <Fragment key={id}>
                     {/* The gap gives the outgoing card time to recede before the next one enters. */}
                     <div className="branch-transition" aria-hidden="true" />
                     <article aria-labelledby={`branch-${id}`} className="branch-card">
                         <div className={`branch-panel px-page-gutter ${index === 1 ? "bg-[#EAE8DF]" : "bg-white"}`}>
                             {/* Image */}
-                            <img className="aspect-[2/1] w-full object-cover tablet:aspect-[3.2/1] tablet:max-h-[30svh] tablet:w-3/4"
-                                 src={trainingPhoto.src} alt="A young Powerkicks student having her height measured"
+                            <img className="aspect-[2/1] w-full object-cover tablet:aspect-[3.2/1] tablet:max-h-[40svh] tablet:w-3/4"
+                                 style={{ objectPosition: `center ${trainingPhoto.centerPercentage}` }}
+                                 src={trainingPhoto.src} alt={trainingPhoto.alt}
                                  loading="lazy" decoding="async" />
                             {/* Heading */}
                             <h2 id={`branch-${id}`} className="mt-5 text-[clamp(2.5rem,5.6vw,6rem)] leading-none font-semibold tracking-tight">
