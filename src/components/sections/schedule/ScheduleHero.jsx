@@ -1,9 +1,12 @@
+import { useState } from "react";
 import { scheduleImages } from "./schedule.js";
 import "./schedule-hero.css";
 
-const classPhoto = scheduleImages.find((image) => image.id === 2);
+const classPhotos = scheduleImages.filter(({ id }) => id === 1 || id === 2);
 
 export default function ScheduleHero({ marqueeRef }) {
+    const [classPhoto] = useState(() => classPhotos[Math.floor(Math.random() * classPhotos.length)]);
+
     return (
         <section aria-labelledby="schedule-title" className="pt-[clamp(7rem,8vw,14rem)] pb-10 text-white">
             <div className="grid gap-y-7 px-page-gutter tablet:grid-cols-12 tablet:gap-x-6">
