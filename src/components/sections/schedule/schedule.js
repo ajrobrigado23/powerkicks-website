@@ -15,7 +15,7 @@ export const scheduleImages = [
         id: 2,
         src: scheduleImgTwo,
         alt: "Powerkicks training image 2",
-        centerPercentage: "20%",
+        centerPercentage: "30%",
     },
     {
         id: 3,

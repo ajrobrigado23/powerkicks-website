@@ -8,7 +8,7 @@ export default function ScheduleHero({ marqueeRef }) {
     const [classPhoto] = useState(() => classPhotos[Math.floor(Math.random() * classPhotos.length)]);
 
     return (
-        <section aria-labelledby="schedule-title" className="pt-[clamp(7rem,8vw,14rem)] pb-10 text-white">
+        <section aria-labelledby="schedule-title" className="pt-[clamp(7rem,8vw,14rem)] pb-10 text-white max-[650px]:flex max-[650px]:flex-col">
             <div className="grid gap-y-7 px-page-gutter tablet:grid-cols-12 tablet:gap-x-6">
                 <div data-schedule-label className="text-xs leading-snug font-medium uppercase tablet:col-span-5">
                     <p>On the mat</p>
@@ -26,7 +26,7 @@ export default function ScheduleHero({ marqueeRef }) {
                     </p>
                 </div>
             </div>
-            <div ref={marqueeRef} className="mt-[clamp(2.5rem,2vw,6rem)] overflow-hidden">
+            <div ref={marqueeRef} className="mt-[clamp(2.5rem,2vw,6rem)] overflow-hidden max-[650px]:order-first max-[650px]:mt-0 max-[650px]:mb-6">
                 <div data-marquee-entrance>
                     <div aria-hidden="true" className="schedule-class-track flex w-max font-bold">
                         {[0, 1].map((copy) => (

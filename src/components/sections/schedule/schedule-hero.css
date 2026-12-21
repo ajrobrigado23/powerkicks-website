@@ -32,7 +32,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
     .schedule-class-track {
-        animation: schedule-class-scroll 20s linear infinite;
+        animation: schedule-class-scroll var(--marquee-duration, 20s) linear infinite;
+    }
+}
+
+@media (width < 650px) {
+    /* The repeat is 1.75 times wider, so scale its duration by the same factor. */
+    .schedule-class-track { --marquee-duration: 35s; }
+    .schedule-class-group {
+        font-size: clamp(10.5rem, 49vw, 21rem);
+        --marquee-gap: clamp(1.3125rem, 5.25vw, 7rem);
+    }
+    .schedule-class-group img {
+        width: 49vw;
+        flex-basis: 49vw;
     }
 }
 
