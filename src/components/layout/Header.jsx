@@ -60,7 +60,7 @@ const Header = forwardRef(({ playHeroEntrance, videoSectionRef }, ref) => {
     return (
         <header ref={ref} className="relative w-full bg-white">
             <NavBar animateOnMount={false} compactNavigationRef={compactNavigationRef} />
-            <HeroSection videoSectionRef={videoSectionRef} />
+            <HeroSection playVideo={playHeroEntrance} videoSectionRef={videoSectionRef} />
         </header>
     );
 });

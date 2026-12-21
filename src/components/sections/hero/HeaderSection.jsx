@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import SlideUpText from "../../animations/SlideUpText.jsx";
 import BrandSection from "../brand/BrandSection.jsx";
 
-export default function HeroSection({ videoSectionRef }) {
+export default function HeroSection({ videoSectionRef, playVideo }) {
     const videoRef = useRef(null);
     const [hasPlayingFrame, setHasPlayingFrame] = useState(false);
 
     useEffect(() => {
         const video = videoRef.current;
+        if (!video) return;
+
         let frameCallback;
 
         function revealVideo() {
@@ -34,6 +36,13 @@ export default function HeroSection({ videoSectionRef }) {
             if (frameCallback !== undefined) video.cancelVideoFrameCallback(frameCallback);
         };
     }, []);
+
+    useEffect(() => {
+        if (playVideo) {
+            // The poster stays visible if the browser blocks playback.
+            videoRef.current.play().catch(() => {});
+        }
+    }, [playVideo]);
 
     return (
         <section aria-labelledby="home-hero-title">
@@ -83,9 +92,9 @@ export default function HeroSection({ videoSectionRef }) {
             <div ref={videoSectionRef} className="relative h-[60vh] w-full overflow-hidden bg-black">
                 <video
                     ref={videoRef}
-                    className="absolute inset-0 block h-full w-full object-cover object-top"
-                    preload="metadata"
-                    autoPlay
+                    className="absolute inset-0 block h-full w-full object-cover object-center"
+                    preload="auto"
+                    data-hero-video
                     muted
                     loop
                     playsInline

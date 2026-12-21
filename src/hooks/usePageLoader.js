@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-const MIN_INTRO_MS = 1250;
+const MIN_HOLD_AFTER_ENTRANCE_MS = 450;
 
 export default function usePageLoader(routeElement) {
     const [deadline] = useState(() => {
@@ -9,23 +9,33 @@ export default function usePageLoader(routeElement) {
     });
     const [phase, setPhase] = useState(deadline ? "loading" : "done");
 
+    const [intro] = useState(() => {
+        let markComplete;
+        const completed = new Promise((resolve) => { markComplete = resolve; });
+        return { completed, markComplete };
+    });
+
     useEffect(() => {
         delete document.documentElement.dataset.pageLoaderDeadline;
         if (!deadline || !routeElement) return;
 
         const maxWait = Math.max(0, deadline - performance.now());
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        const minWait = reducedMotion ? 0 : Math.min(MIN_INTRO_MS, maxWait);
 
+        const listeners = new AbortController();
         let waiting = true;
         let introTimer;
-        const introVisible = new Promise((resolve) => {
-            introTimer = window.setTimeout(resolve, minWait);
+        const introVisible = reducedMotion ? Promise.resolve() : intro.completed.then((completedAt) => {
+            if (!waiting) return;
+            return new Promise((resolve) => {
+                introTimer = window.setTimeout(resolve, Math.max(0, completedAt + MIN_HOLD_AFTER_ENTRANCE_MS - performance.now()));
+            });
         });
         const deadlineTimer = window.setTimeout(reveal, maxWait);
 
         function stopWaiting() {
             waiting = false;
+            listeners.abort();
             window.clearTimeout(introTimer);
             window.clearTimeout(deadlineTimer);
         }
@@ -38,14 +48,25 @@ export default function usePageLoader(routeElement) {
 
         const poster = routeElement.querySelector('img[data-hero-poster], [data-marquee-entrance] img, img[fetchpriority="high"], img[loading="eager"]');
 
-        // Reveal after the intro has been visible and the poster has loaded or failed.
-        Promise.allSettled([introVisible, poster?.decode()]).then(reveal);
+        const video = routeElement.querySelector("video[data-hero-video]");
+        const videoReady = new Promise((resolve) => {
+            if (!video || reducedMotion || video.error || video.readyState >= video.HAVE_FUTURE_DATA) {
+                resolve();
+                return;
+            }
+
+            const options = { once: true, signal: listeners.signal };
+            video.addEventListener("canplay", resolve, options);
+            video.addEventListener("error", resolve, options);
+        });
+
+        Promise.allSettled([introVisible, poster?.decode(), videoReady]).then(reveal);
 
         return stopWaiting;
-    }, [deadline, routeElement]);
+    }, [deadline, routeElement, intro]);
 
     const startFade = useCallback(() => setPhase("fading"), []);
     const finishExit = useCallback(() => setPhase("done"), []);
 
-    return { phase, startFade, finishExit };
+    return { phase, markEntranceComplete: intro.markComplete, startFade, finishExit };
 }
