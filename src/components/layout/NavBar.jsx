@@ -187,7 +187,10 @@ export default function NavBar({
                 >
                     <div className="me-2 overflow-hidden max-[901px]:me-4">
                         <div data-compact-register className="pointer-events-auto">
-                            {registerButton}
+                            <Link to="/contact" aria-label="Register now"
+                                  className="flex items-center justify-center rounded-full bg-[#B91C1C] text-sm font-bold tracking-wider text-[#FFFFFF] uppercase focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current">
+                                <SlideUpText isButton padding="px-4 py-3" isColorWhite>Register now</SlideUpText>
+                            </Link>
                         </div>
                     </div>
                     <div className="me-page-gutter overflow-hidden">

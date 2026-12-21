@@ -14,9 +14,8 @@ export default function ScheduleBranchCards() {
         const media = gsap.matchMedia();
         media.add("(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)", () => {
             const cards = [...sectionRef.current.querySelectorAll("article")];
-            const outgoing = cards.slice(0, -1);
             const measure = () => {
-                outgoing.forEach((card) => {
+                cards.forEach((card) => {
                     card.style.setProperty("--branch-height", card.offsetHeight + "px");
                 });
                 // On short viewports the timetable needs to scroll before it can stick.
@@ -27,10 +26,10 @@ export default function ScheduleBranchCards() {
                 first.classList.toggle("branch-needs-flow", textBottom > window.innerHeight);
             };
             measure();
-            outgoing.forEach((card, index) => {
+            cards.forEach((card, index) => {
                 // The markers stay in document flow while the cards stick to the viewport.
                 const arrival = card.previousElementSibling;
-                const nextArrival = cards[index + 1].previousElementSibling;
+                const nextArrival = card.nextElementSibling;
                 const panel = card.firstElementChild;
                 gsap.timeline({
                     scrollTrigger: {
@@ -42,7 +41,7 @@ export default function ScheduleBranchCards() {
                     },
                 }).fromTo(panel, { scale: 1 }, {
                     scale: 0.78, duration: 1, ease: "power2.out",
-                    ...(index === 0 && { rotation: -1.6, y: "1.2vw" }),
+                    ...((index === 0 || index === cards.length - 1) && { rotation: -1.6, y: "1.2vw" }),
                 }, 0).to(card.querySelector(".branch-shade"), {
                     opacity: 0.18, duration: 1, ease: "none",
                 }, 0);
@@ -54,7 +53,7 @@ export default function ScheduleBranchCards() {
             return () => {
                 observer.disconnect();
                 ScrollTrigger.removeEventListener("refreshInit", measure);
-                outgoing.forEach((card) => card.style.removeProperty("--branch-height"));
+                cards.forEach((card) => card.style.removeProperty("--branch-height"));
                 cards[0].classList.remove("branch-needs-flow");
             };
         });
@@ -69,13 +68,18 @@ export default function ScheduleBranchCards() {
                     <div className="branch-transition" aria-hidden="true" />
                     <article aria-labelledby={`branch-${id}`} className="branch-card">
                         <div className={`branch-panel px-page-gutter ${index === 1 ? "bg-[#EAE8DF]" : "bg-white"}`}>
+                            {/* Image */}
                             <img className="aspect-[2/1] w-full object-cover tablet:aspect-[3.2/1] tablet:max-h-[30svh] tablet:w-3/4"
                                  src={trainingPhoto.src} alt="A young Powerkicks student having her height measured"
                                  loading="lazy" decoding="async" />
+                            {/* Heading */}
                             <h2 id={`branch-${id}`} className="mt-5 text-[clamp(2.5rem,5.6vw,6rem)] leading-none font-semibold tracking-tight">
                                 {name}
                             </h2>
+                            {/* Address */}
                             <p className="mt-3 font-semibold text-[#666666]">{address}</p>
+
+                            {/* Table */}
                             <table aria-labelledby={`branch-${id}`} className="branch-table mt-[clamp(2rem,5vw,6rem)] w-full text-left tablet:mt-[clamp(2rem,5svh,6rem)]">
                                 <thead><tr>{["Training day", "Session time", "Belt level"].map((label) => (
                                     <th key={label} scope="col">{label}</th>
@@ -90,11 +94,13 @@ export default function ScheduleBranchCards() {
                                     </tr>
                                 ))}</tbody>
                             </table>
+
                             <div aria-hidden="true" className="branch-shade pointer-events-none absolute inset-0 bg-black opacity-0" />
                         </div>
                     </article>
                 </Fragment>
             ))}
+            <div className="branch-transition" aria-hidden="true" />
         </section>
     );
 }

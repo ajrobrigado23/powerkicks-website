@@ -7,11 +7,11 @@ export default function ScheduleHero({ marqueeRef }) {
     return (
         <section aria-labelledby="schedule-title" className="pt-[clamp(7rem,8vw,14rem)] pb-10 text-white">
             <div className="grid gap-y-7 px-page-gutter tablet:grid-cols-12 tablet:gap-x-6">
-                <div data-schedule-label className="text-xs leading-snug font-bold uppercase tablet:col-span-5">
+                <div data-schedule-label className="text-xs leading-snug font-medium uppercase tablet:col-span-5">
                     <p>On the mat</p>
                     <h1 id="schedule-title">Weekly schedule</h1>
                 </div>
-                <div data-schedule-copy className="grid gap-[1.25em] tracking-wide text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)] leading-[1.20] font-medium tablet:col-span-7">
+                <div data-schedule-copy className="grid gap-[1.25em] tracking-wide text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)] leading-[1.20] font-semibold tablet:col-span-7">
                     <p>
                         Every day, somewhere in Cavite, we’re on the mat. Find your time to train in{" "}
                         <span className="text-[#7F7F7F]">Dasmariñas, General Trias, or Imus.</span>
