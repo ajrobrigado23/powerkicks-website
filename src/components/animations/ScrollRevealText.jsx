@@ -2,7 +2,10 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function ScrollRevealText({ as: Tag = "p", className, children, start = "top 80%" }) {
+export default function ScrollRevealText({ as: Tag = "p",
+                                             className,
+                                             children,
+                                             start = "top 80%" }) {
     const textRef = useRef(null);
 
     useGSAP(() => {

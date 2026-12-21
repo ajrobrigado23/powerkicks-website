@@ -89,7 +89,7 @@ export default function HeroSection({ videoSectionRef, playVideo }) {
 
             <BrandSection />
 
-            <div ref={videoSectionRef} className="relative h-[60vh] w-full overflow-hidden bg-black">
+            <div ref={videoSectionRef} className="relative h-[50vh] w-full overflow-hidden bg-black tablet:h-[70vh]">
                 <video
                     ref={videoRef}
                     className="absolute inset-0 block h-full w-full object-cover object-center"

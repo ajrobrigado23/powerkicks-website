@@ -32,7 +32,7 @@ export default function DisciplineSection() {
                                 text-[clamp(1.25rem,0.8981rem_+_1.4327vw,2.1875rem)] leading-[1.20] font-medium
                                 tablet:row-span-2 tablet:mt-0 tablet:grid tablet:grid-rows-subgrid tablet:space-y-0
                                 tablet:max-w-[20em]">
-                    <ScrollRevealText className="tablet:pt-10">
+                    <ScrollRevealText className="tablet:pt-10" start="top 90%">
                         At Powerkicks, discipline begins in the moment after a missed kick. You listen to your coach,
                         reset your stance,{" "}
                         <span className="text-[#7F7F7F]">and give the next attempt your full attention.</span>
