@@ -12,6 +12,7 @@ import useNavigationMenu from "../../hooks/useNavigationMenu.js";
 export default function NavBar({
                                    navScrolled,
                                    isBlack = false,
+                                   lightRegister = false,
                                    compactNavigationRef,
                                    animateOnMount = true,
                                }) {
@@ -79,7 +80,12 @@ export default function NavBar({
         );
     }
 
-    const registerButton = (
+    const registerButton = lightRegister ? (
+        <Link to="/contact" aria-label="Register now"
+              className="flex items-center justify-center rounded-full bg-white text-sm font-bold tracking-wider text-[#000000] uppercase focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current">
+            <SlideUpText isButton padding="px-4 py-3" isColorWhite={false}>Register now</SlideUpText>
+        </Link>
+    ) : (
         <Button
             className="flex rounded-full items-center justify-center font-bold tracking-wider text-sm uppercase"
             padding="px-4 py-3"
@@ -110,7 +116,7 @@ export default function NavBar({
             <nav
                 id="main-nav"
                 ref={navigationRef}
-                className={`${compactNavigationRef ? "absolute" : "fixed"} top-0 left-0 w-full z-40`}
+                className={`${compactNavigationRef ? "absolute z-41" : "fixed z-40"} top-0 left-0 w-full`}
             >
                 <div className="nav-mask overflow-hidden">
                     <div
@@ -181,7 +187,10 @@ export default function NavBar({
                 >
                     <div className="me-2 overflow-hidden max-[901px]:me-4">
                         <div data-compact-register className="pointer-events-auto">
-                            {registerButton}
+                            <Link to="/contact" aria-label="Register now"
+                                  className="flex items-center justify-center rounded-full bg-[#B91C1C] text-sm font-bold tracking-wider text-[#FFFFFF] uppercase focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-current">
+                                <SlideUpText isButton padding="px-4 py-3" isColorWhite>Register now</SlideUpText>
+                            </Link>
                         </div>
                     </div>
                     <div className="me-page-gutter overflow-hidden">

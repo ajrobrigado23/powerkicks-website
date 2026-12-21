@@ -1,0 +1,71 @@
+.branch-card {
+    position: relative;
+}
+
+.branch-panel {
+    --branch-inset: clamp(2.5rem, 4vw, 3rem);
+    position: relative;
+    padding-block: var(--branch-inset);
+    transform-origin: center 35%;
+}
+
+.branch-table thead th {
+    color: #666;
+    font-size: 0.9rem;
+    padding-bottom: 0.6rem;
+}
+
+.branch-table tbody tr {
+    border-bottom: 1px solid currentColor;
+}
+
+.branch-table tbody :is(th, td) {
+    padding-block: clamp(0.75rem, 1vw, 1.5rem);
+    padding-inline-end: 1rem;
+}
+
+.branch-table tbody {
+    font-size: clamp(1.125rem, 2vw, 2.25rem);
+}
+
+@media (min-width: 56.25rem) {
+    .branch-table { table-layout: fixed; }
+    .branch-table th:nth-child(1) { width: 35%; }
+    .branch-table th:nth-child(2) { width: 43%; }
+}
+
+@media (min-width: 56.25rem) and (prefers-reduced-motion: no-preference) {
+    body:has(.branch-schedules), #root:has(.branch-schedules) { overflow-x: clip; }
+    .branch-panel { min-height: 100svh; }
+    .branch-transition:not(:first-child) { height: clamp(4rem, 18svh, 10rem); }
+    .branch-card:is(:first-of-type, :last-of-type) .branch-panel {
+        transform-origin: center top;
+    }
+    .branch-card {
+        position: sticky;
+        background: #171a18;
+        /* Let the last row scroll into view before the next panel covers it. */
+        top: min(0px, calc(100dvh - var(--branch-height, 100dvh)));
+    }
+    .branch-card:first-of-type:not(.branch-needs-flow) { top: 0; }
+    /* Keep Imus pinned until the footer's leading edge reaches the top. */
+    .branch-schedules::after {
+        content: "";
+        display: block;
+        height: 100dvh;
+    }
+    .schedule-main + footer { margin-top: -100dvh; }
+}
+
+@media (max-width: 56.249rem) {
+    .branch-table thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    .branch-table tbody, .branch-table tbody :is(th, td) { display: block; }
+    .branch-table tbody tr { display: grid; gap: 0.3rem; padding-block: 1rem; }
+    .branch-table tbody :is(th, td) { padding: 0; }
+}

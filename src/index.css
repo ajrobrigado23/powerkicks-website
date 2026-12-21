@@ -5,6 +5,7 @@
     /* Font families */
     --font-sans: "General Sans", sans-serif;
     --font-humane: "Humane", sans-serif;
+    --font-inter: "Inter", sans-serif;
 
     --spacing-page-inset: clamp(24px, 9.143px + 3.81vw, 64px);
     --spacing-page-gutter: var(--spacing-page-inset);

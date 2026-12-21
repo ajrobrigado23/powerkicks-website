@@ -1,0 +1,55 @@
+.schedule-class-group {
+    --marquee-gap: clamp(0.75rem, 3vw, 4rem);
+    display: flex;
+    flex: none;
+    /* Use the lettering's baseline rather than the center of its line box. */
+    align-items: baseline;
+    min-width: 100vw;
+    gap: var(--marquee-gap);
+    padding-inline-end: var(--marquee-gap);
+    font-family: var(--font-inter);
+    font-size: clamp(6rem, 28vw, 12rem);
+    letter-spacing: -0.020em;
+    font-kerning: none;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+@media (min-width: 650px) {
+    .schedule-class-group {
+        font-size: clamp(10rem, 24vw, 36rem);
+    }
+}
+
+.schedule-class-group img {
+    flex: 1 0 28vw;
+    width: 28vw;
+    height: calc(1cap + 0.02em);
+    transform: translateY(0.01em);
+    object-fit: cover;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .schedule-class-track {
+        animation: schedule-class-scroll var(--marquee-duration, 20s) linear infinite;
+    }
+}
+
+@media (width < 650px) {
+    /* The repeat is 1.75 times wider, so scale its duration by the same factor. */
+    .schedule-class-track { --marquee-duration: 35s; }
+    .schedule-class-group {
+        font-size: clamp(10.5rem, 49vw, 21rem);
+        --marquee-gap: clamp(1.3125rem, 5.25vw, 7rem);
+    }
+    .schedule-class-group img {
+        width: 49vw;
+        flex-basis: 49vw;
+    }
+}
+
+@keyframes schedule-class-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
