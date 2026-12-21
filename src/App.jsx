@@ -20,14 +20,14 @@ const NewsArticle = lazy(() => import("./pages/NewsArticle.jsx"));
 
 const App = () => {
     const [routeElement, setRouteElement] = useState(null);
-    const { phase, startFade, finishExit } = usePageLoader(routeElement);
+    const { phase, markEntranceComplete, startFade, finishExit } = usePageLoader(routeElement);
     const playHeroEntrance = phase === "fading" || phase === "done";
 
     return (
         // Wrapped my app with react router, so that my website can show different pages depending on the url
         <BrowserRouter>
             <SmoothScrollProvider>
-                {phase !== "done" && <PageLoader phase={phase} onFadeStart={startFade} onExit={finishExit} />}
+                {phase !== "done" && <PageLoader phase={phase} onEntranceComplete={markEntranceComplete} onFadeStart={startFade} onExit={finishExit} />}
                 <Suspense fallback={phase === "done" ? <span role="status" className="sr-only">Loading page…</span> : null}>
                     <div ref={setRouteElement} inert={phase !== "done"}>
                         <Routes>

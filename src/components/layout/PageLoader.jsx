@@ -3,8 +3,10 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
 
 const TENETS = ["Courtesy", "Integrity", "Perseverance", "Self-Control", "Indomitable Spirit"];
-const WORD_PAUSE = 0.4;
 const SLIDE_DURATION = 0.8;
+const MAX_PREP_MS = 1000;
+const MAX_ENTRANCE_STEP = 1 / 30;
+const WORD_PAUSE = 0.4;
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 function shuffleArray(array) {
@@ -22,10 +24,11 @@ function shuffleArray(array) {
 // Shuffle once when the module is loaded.
 const SHUFFLED_TENETS = shuffleArray(TENETS);
 
-export default function PageLoader({ phase, onFadeStart, onExit }) {
+export default function PageLoader({ phase, onEntranceComplete, onFadeStart, onExit }) {
     const overlayRef = useRef(null);
     const progressRef = useRef(null);
     const fillTimelineRef = useRef(null);
+    const cancelPrepRef = useRef(null);
     const isFading = phase === "fading";
 
     useLayoutEffect(() => {
@@ -50,26 +53,71 @@ export default function PageLoader({ phase, onFadeStart, onExit }) {
         const motion = gsap.matchMedia();
         motion.add("(prefers-reduced-motion: no-preference)", () => {
             const words = overlayRef.current.querySelectorAll(".home-loader-word");
+            const timeline = gsap.timeline({ paused: true, defaults: { duration: SLIDE_DURATION, ease: "power3.inOut" } });
+            gsap.set(words, { yPercent: 100, visibility: "hidden" });
+            timeline.set(words[0], { visibility: "visible" })
+                .to(words[0], { yPercent: 0, ease: "power2.out" });
+
+            // Repeat the swaps after the first word has made its entrance.
             const cycle = gsap.timeline({ repeat: -1, defaults: { duration: SLIDE_DURATION, ease: "power3.inOut" } });
-
-            cycle.set(words, { yPercent: 100, visibility: "hidden" });
-            cycle.set(words[0], { yPercent: 0, visibility: "visible" });
-
             words.forEach((word, index) => {
-                const nextWord = words[(index + 1) % words.length];
+                const next = words[(index + 1) % words.length];
                 const start = WORD_PAUSE + index * (WORD_PAUSE + SLIDE_DURATION);
-
-                cycle.set(nextWord, { yPercent: 100, visibility: "visible" }, start);
-                cycle.to(word, { yPercent: -100 }, start);
-                cycle.to(nextWord, { yPercent: 0 }, start);
-                cycle.set(word, { visibility: "hidden" }, start + SLIDE_DURATION);
+                cycle.set(next, { yPercent: 100, visibility: "visible" }, start)
+                    .fromTo(word, { yPercent: 0 }, { yPercent: -100, immediateRender: false }, start)
+                    .fromTo(next, { yPercent: 100 }, { yPercent: 0, immediateRender: false }, start)
+                    .set(word, { visibility: "hidden" }, start + SLIDE_DURATION);
             });
+            timeline.add(cycle);
 
             // Extend the line in two stages and leave the final stretch for the reveal.
             const progress = progressRef.current;
-            fillTimelineRef.current = gsap.timeline()
-                .fromTo(progress, { scaleX: 0 }, { scaleX: 0.58, duration: 1, ease: "power3.inOut" })
+            const fill = gsap.timeline({ paused: true })
+                .to(progress, { scaleX: 0.58, duration: 1, ease: "power3.inOut" })
                 .to(progress, { scaleX: 0.9, duration: 4.5, ease: "power1.out" });
+            fillTimelineRef.current = fill;
+
+            let pending = true;
+            let frame;
+            const timeout = window.setTimeout(start, MAX_PREP_MS);
+
+            function cancel() {
+                gsap.ticker.remove(advanceEntrance);
+                pending = false;
+                window.clearTimeout(timeout);
+                window.cancelAnimationFrame(frame);
+            }
+
+            // Keep a delayed browser frame from skipping the visible entrance.
+            let entranceTime = 0;
+            function advanceEntrance(time, deltaMs) {
+                entranceTime = Math.min(SLIDE_DURATION, entranceTime + Math.min(deltaMs / 1000, MAX_ENTRANCE_STEP));
+                timeline.time(entranceTime);
+                fill.time(entranceTime);
+                if (entranceTime < SLIDE_DURATION) return;
+
+                gsap.ticker.remove(advanceEntrance);
+                timeline.play();
+                fill.play();
+                onEntranceComplete(performance.now());
+            }
+
+            function start() {
+                if (!pending) return;
+                cancel();
+                gsap.ticker.add(advanceEntrance);
+            }
+
+            function afterPaint() {
+                if (!pending) return;
+                frame = requestAnimationFrame(() => {
+                    frame = requestAnimationFrame(start);
+                });
+            }
+
+            cancelPrepRef.current = cancel;
+            document.fonts.load('700 1em "Humane"').then(afterPaint, afterPaint);
+            return cancel;
         }, overlayRef);
 
         return () => motion.revert();
@@ -79,6 +127,7 @@ export default function PageLoader({ phase, onFadeStart, onExit }) {
 
     useGSAP(() => {
         if (!isExiting) return;
+        cancelPrepRef.current?.();
 
         if (window.matchMedia(REDUCED_MOTION).matches) {
             onExit();
