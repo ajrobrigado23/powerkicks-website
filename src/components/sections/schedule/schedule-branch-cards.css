@@ -38,16 +38,23 @@
     body:has(.branch-schedules), #root:has(.branch-schedules) { overflow-x: clip; }
     .branch-panel { min-height: 100svh; }
     .branch-transition:not(:first-child) { height: clamp(4rem, 18svh, 10rem); }
-    .branch-card:first-of-type .branch-panel {
+    .branch-card:is(:first-of-type, :last-of-type) .branch-panel {
         transform-origin: center top;
     }
-    .branch-card:not(:last-child) {
+    .branch-card {
         position: sticky;
         background: #171a18;
         /* Let the last row scroll into view before the next panel covers it. */
         top: min(0px, calc(100dvh - var(--branch-height, 100dvh)));
     }
     .branch-card:first-of-type:not(.branch-needs-flow) { top: 0; }
+    /* Keep Imus pinned until the footer's leading edge reaches the top. */
+    .branch-schedules::after {
+        content: "";
+        display: block;
+        height: 100dvh;
+    }
+    .schedule-main + footer { margin-top: -100dvh; }
 }
 
 @media (max-width: 56.249rem) {

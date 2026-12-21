@@ -1,7 +1,7 @@
 import NavBar from "../components/layout/NavBar.jsx";
 import ScheduleHero from "../components/sections/schedule/ScheduleHero.jsx";
 import ScheduleBranchCards from "../components/sections/schedule/ScheduleBranchCards.jsx";
-import Footer from "../components/layout/Footer.jsx";
+import SiteFooter from "../components/layout/SiteFooter.jsx";
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "gsap";
@@ -39,11 +39,11 @@ export default function Schedule() {
                 <ScheduleHero marqueeRef={marqueeRef} />
             </header>
 
-            <main>
+            <main className="schedule-main">
                 <ScheduleBranchCards />
             </main>
 
-            <Footer/>
+            <SiteFooter theme="dark" />
         </div>
     );
 }
