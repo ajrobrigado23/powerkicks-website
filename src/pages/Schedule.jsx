@@ -9,13 +9,14 @@ import { SplitText } from "gsap/SplitText";
 import useCompactNavbar from "../hooks/useCompactNavbar.js";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function Schedule() {
+export default function Schedule({ playHeroEntrance }) {
 
     const headerRef = useRef(null);
     const marqueeRef = useRef(null);
     const compactNavigationRef = useCompactNavbar(marqueeRef, () => Math.min(500, ScrollTrigger.maxScroll(window) / 2));
 
     useGSAP(() => {
+        if (!playHeroEntrance) return;
         const media = gsap.matchMedia();
         media.add("(prefers-reduced-motion: no-preference)", () => {
             const copy = SplitText.create(headerRef.current.querySelectorAll("[data-schedule-copy] p"), {
@@ -30,7 +31,7 @@ export default function Schedule() {
             return () => copy.revert();
         }, headerRef);
         return () => media.revert();
-    }, { scope: headerRef });
+    }, { scope: headerRef, dependencies: [playHeroEntrance], revertOnUpdate: true });
 
     return (
         <div className="min-h-screen bg-black">
