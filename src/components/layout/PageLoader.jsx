@@ -22,7 +22,7 @@ function shuffleArray(array) {
 // Shuffle once when the module is loaded.
 const SHUFFLED_TENETS = shuffleArray(TENETS);
 
-export default function HomepageLoader({ phase, onFadeStart, onExit }) {
+export default function PageLoader({ phase, onFadeStart, onExit }) {
     const overlayRef = useRef(null);
     const progressRef = useRef(null);
     const fillTimelineRef = useRef(null);

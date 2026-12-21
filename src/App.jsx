@@ -1,6 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import SmoothScrollProvider from "./components/animations/SmoothScrollProvider.jsx";
+import PageLoader from "./components/layout/PageLoader.jsx";
+import usePageLoader from "./hooks/usePageLoader.js";
 import Home from "./pages/Home.jsx";
 
 
@@ -17,22 +19,28 @@ const News = lazy(() => import("./pages/News.jsx"));
 const NewsArticle = lazy(() => import("./pages/NewsArticle.jsx"));
 
 const App = () => {
+    const [routeElement, setRouteElement] = useState(null);
+    const { phase, startFade, finishExit } = usePageLoader(routeElement);
+    const playHeroEntrance = phase === "fading" || phase === "done";
 
     return (
         // Wrapped my app with react router, so that my website can show different pages depending on the url
         <BrowserRouter>
             <SmoothScrollProvider>
-                <Suspense fallback={<p role="status" className="p-6">Loading page…</p>}>
-                    <Routes>
-                        <Route element={<div className="wide-page-gutter"><Outlet /></div>}>
-                            <Route path="/" element={<Home />} />
-                            <Route path="/schedule" element={<Schedule />} />
-                            <Route path="/gallery" element={<Gallery />} />
-                            <Route path="/contact" element={<Contact />} />
-                        </Route>
-                        <Route path="/news" element={<News />} />
-                        <Route path="/news/:slug" element={<NewsArticle />} />
-                    </Routes>
+                {phase !== "done" && <PageLoader phase={phase} onFadeStart={startFade} onExit={finishExit} />}
+                <Suspense fallback={phase === "done" ? <span role="status" className="sr-only">Loading page…</span> : null}>
+                    <div ref={setRouteElement} inert={phase !== "done"}>
+                        <Routes>
+                            <Route element={<div className="wide-page-gutter"><Outlet /></div>}>
+                                <Route path="/" element={<Home playHeroEntrance={playHeroEntrance} />} />
+                                <Route path="/schedule" element={<Schedule playHeroEntrance={playHeroEntrance} />} />
+                                <Route path="/gallery" element={<Gallery />} />
+                                <Route path="/contact" element={<Contact />} />
+                            </Route>
+                            <Route path="/news" element={<News />} />
+                            <Route path="/news/:slug" element={<NewsArticle />} />
+                        </Routes>
+                    </div>
                 </Suspense>
             </SmoothScrollProvider>
         </BrowserRouter>

@@ -2,16 +2,16 @@ import { useCallback, useEffect, useState } from "react";
 
 const MIN_INTRO_MS = 1250;
 
-export default function useHomepageLoader(headerRef) {
+export default function usePageLoader(routeElement) {
     const [deadline] = useState(() => {
-        const value = Number(document.documentElement.dataset.homeLoaderDeadline);
+        const value = Number(document.documentElement.dataset.pageLoaderDeadline);
         return value > performance.now() ? value : null;
     });
     const [phase, setPhase] = useState(deadline ? "loading" : "done");
 
     useEffect(() => {
-        delete document.documentElement.dataset.homeLoaderDeadline;
-        if (!deadline) return;
+        delete document.documentElement.dataset.pageLoaderDeadline;
+        if (!deadline || !routeElement) return;
 
         const maxWait = Math.max(0, deadline - performance.now());
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -36,13 +36,13 @@ export default function useHomepageLoader(headerRef) {
             setPhase("exiting");
         }
 
-        const poster = headerRef.current?.querySelector("img[data-hero-poster]");
+        const poster = routeElement.querySelector('img[data-hero-poster], [data-marquee-entrance] img, img[fetchpriority="high"], img[loading="eager"]');
 
         // Reveal after the intro has been visible and the poster has loaded or failed.
         Promise.allSettled([introVisible, poster?.decode()]).then(reveal);
 
         return stopWaiting;
-    }, [deadline, headerRef]);
+    }, [deadline, routeElement]);
 
     const startFade = useCallback(() => setPhase("fading"), []);
     const finishExit = useCallback(() => setPhase("done"), []);
