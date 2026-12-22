@@ -41,7 +41,7 @@ export default function Gallery() {
             <main>
                 <GalleryStrip sectionRef={sectionRef} />
             </main>
-            {isMobileGallery && <SiteFooter theme="dark" />}
+            {isMobileGallery && <SiteFooter theme="dark" sectionRef={sectionRef} />}
         </>
     );
 }
