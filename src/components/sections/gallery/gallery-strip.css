@@ -23,8 +23,10 @@
     object-fit: cover;
 }
 
-.gallery-track figure:nth-child(odd) img {
-    height: min(29svh, 54vw);
+@media (min-width: 768px) {
+    .gallery-track figure:nth-child(odd) img {
+        height: min(29svh, 54vw);
+    }
 }
 
 @media (min-width: 56.25rem) {
@@ -33,7 +35,11 @@
     }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .gallery-info {
+        grid-row: 2;
+    }
+
     html:has(.gallery-strip) {
         overscroll-behavior-y: none;
     }
@@ -50,7 +56,7 @@
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
     .gallery-stage {
         padding-top: 7rem;
     }
@@ -68,4 +74,46 @@
     .gallery-track figure {
         width: 100%;
     }
+}
+
+@media (width < 768px) {
+    .gallery-stage {
+        grid-template-rows: auto auto;
+        gap: 2rem;
+        padding-block: 7rem 3rem;
+    }
+
+    .gallery-track {
+        display: grid;
+        width: 100%;
+        gap: 2rem;
+    }
+
+    .gallery-track figure {
+        width: 100%;
+    }
+
+    .gallery-track figure img {
+        height: auto;
+        aspect-ratio: 3 / 2;
+    }
+
+    .gallery-track figure[data-orientation="portrait"] img {
+        aspect-ratio: 4 / 5;
+    }
+}
+
+@supports (animation-timeline: view()) {
+    @media (width < 768px) and (prefers-reduced-motion: no-preference) {
+        .gallery-track figure {
+            animation: gallery-photo-enter linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 35%;
+        }
+    }
+}
+
+@keyframes gallery-photo-enter {
+    from { opacity: 0.8; }
+    to { opacity: 1; }
 }
