@@ -15,6 +15,17 @@ export default function ScheduleBranchCards() {
 
     useGSAP(() => {
         const media = gsap.matchMedia();
+        media.add("(width < 56.25rem) and (prefers-reduced-motion: no-preference)", () => {
+            const lastCard = sectionRef.current.querySelector(".branch-card:last-of-type");
+            const measure = () => lastCard.style.setProperty("--branch-height", lastCard.offsetHeight + "px");
+            measure();
+            const observer = new ResizeObserver(measure);
+            observer.observe(lastCard);
+            return () => {
+                observer.disconnect();
+                lastCard.style.removeProperty("--branch-height");
+            };
+        });
         media.add("(min-width: 56.25rem) and (prefers-reduced-motion: no-preference)", () => {
             const cards = [...sectionRef.current.querySelectorAll("article")];
             const measure = () => {
