@@ -34,17 +34,17 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    body:has(.gallery-strip), #root:has(.gallery-strip) {
-        overflow-x: clip;
+    html:has(.gallery-strip) {
+        overscroll-behavior-y: none;
     }
 
     .gallery-strip {
-        height: calc(100svh + var(--gallery-travel, 0px));
+        height: calc(100dvh + var(--gallery-travel, 0px));
     }
 
     .gallery-stage {
-        position: sticky;
-        top: 0;
+        position: fixed;
+        inset: 0 0 auto;
         height: 100svh;
         overflow: clip;
     }

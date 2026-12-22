@@ -70,7 +70,7 @@ export default function GalleryStrip({ sectionRef }) {
                 <div className="gallery-info grid grid-cols-2 items-end gap-3 px-page-gutter tablet:grid-cols-[1fr_auto_1fr]">
                     <h1 id="gallery-title" className="text-[clamp(2.5rem,6vw,7rem)] leading-none font-semibold tracking-tight uppercase">Gallery</h1>
                     <p className="col-span-full row-start-2 text-xs font-medium uppercase tablet:col-span-1 tablet:col-start-2 tablet:row-start-1 tablet:text-sm motion-reduce:hidden">
-                        Scroll more to explore <span ref={progressRef} className="inline-block w-[4ch] text-end font-bold tabular-nums">00%</span>
+                        Scroll more to explore <span ref={progressRef} className="ms-2 inline-block w-[5ch] text-end font-bold whitespace-nowrap tabular-nums">00%</span>
                     </p>
                     <p className="col-start-2 row-start-1 text-right text-xs leading-tight font-bold uppercase tablet:col-start-3 tablet:text-sm">
                         More gallery<br />last year
