@@ -32,7 +32,7 @@ const App = () => {
                     <div ref={setRouteElement} inert={phase !== "done"}>
                         <Routes>
                             <Route element={<div className="wide-page-gutter"><Outlet /></div>}>
-                                <Route path="/" element={<Home playHeroEntrance={playHeroEntrance} />} />
+                                <Route path="/" element={<Home playHeroEntrance={phase === "done"} playVideo={playHeroEntrance} />} />
                                 <Route path="/schedule" element={<Schedule playHeroEntrance={playHeroEntrance} />} />
                                 <Route path="/gallery" element={<Gallery />} />
                                 <Route path="/contact" element={<Contact />} />

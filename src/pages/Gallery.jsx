@@ -1,27 +1,25 @@
+import { useEffect, useRef, useState } from "react";
 import NavBar from "../components/layout/NavBar.jsx";
-import GalleryHero from "../components/sections/gallery/GalleryHero.jsx";
-import GalleryJourney from "../components/sections/gallery/GalleryJourney.jsx";
-import Footer from "../components/layout/Footer.jsx";
-import PowerkicksMarqueeSection from "../components/sections/marquee/PowerkicksMarqueeSection.jsx";
-import useScrollNavbar from "../hooks/useScrollNavbar.js";
+import GalleryStrip from "../components/sections/gallery/GalleryStrip.jsx";
 
 export default function Gallery() {
+    const sectionRef = useRef(null);
+    const [navScrolled, setNavScrolled] = useState(false);
 
-    const { firstContainerRef, secondContainerRef, navScrolled } = useScrollNavbar();
+    useEffect(() => {
+        const observer = new IntersectionObserver(([entry]) => {
+            setNavScrolled(entry.boundingClientRect.bottom <= 0);
+        });
+        observer.observe(sectionRef.current);
+        return () => observer.disconnect();
+    }, []);
 
     return (
         <>
-            <header ref={firstContainerRef} className="relative w-full tablet:overflow-hidden">
-                <NavBar navScrolled={navScrolled}></NavBar>
-                <GalleryHero ref={secondContainerRef}/>
-            </header>
-
+            <header><NavBar navScrolled={navScrolled} /></header>
             <main>
-                <GalleryJourney/>
-                <PowerkicksMarqueeSection backgroundColorBlack={false}/>
+                <GalleryStrip sectionRef={sectionRef} />
             </main>
-
-            <Footer backgroundColorBlack={false} textColorWhite={false}></Footer>
         </>
     );
 }

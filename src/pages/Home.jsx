@@ -9,7 +9,7 @@ import TestimonialSection from "../components/sections/testimonial/TestimonialSe
 import FAQSection from "../components/sections/faq/FAQSection.jsx";
 import SiteFooter from "../components/layout/SiteFooter.jsx";
 
-const Home = ({ playHeroEntrance }) => {
+const Home = ({ playHeroEntrance, playVideo }) => {
     const headerRef = useRef(null);
     const faqPanelRef = useRef(null);
     const videoSectionRef = useRef(null);
@@ -18,6 +18,7 @@ const Home = ({ playHeroEntrance }) => {
         <div className="home-page">
             <Header
                 ref={headerRef}
+                playVideo={playVideo}
                 playHeroEntrance={playHeroEntrance}
                 videoSectionRef={videoSectionRef}
             />

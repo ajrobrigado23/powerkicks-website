@@ -12,7 +12,7 @@ const revealKeyframes = [
 ];
 const revealTiming = { duration: 1000, easing: "cubic-bezier(0.16, 1, 0.35, 1)", fill: "backwards" };
 
-const Header = forwardRef(({ playHeroEntrance, videoSectionRef }, ref) => {
+const Header = forwardRef(({ playHeroEntrance, playVideo, videoSectionRef }, ref) => {
     const compactNavigationRef = useCompactNavbar(videoSectionRef);
 
     useGSAP(() => {
@@ -60,7 +60,7 @@ const Header = forwardRef(({ playHeroEntrance, videoSectionRef }, ref) => {
     return (
         <header ref={ref} className="relative w-full bg-white">
             <NavBar animateOnMount={false} compactNavigationRef={compactNavigationRef} />
-            <HeroSection playVideo={playHeroEntrance} videoSectionRef={videoSectionRef} />
+            <HeroSection playVideo={playVideo} videoSectionRef={videoSectionRef} />
         </header>
     );
 });
