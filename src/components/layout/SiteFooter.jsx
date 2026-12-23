@@ -7,22 +7,28 @@ import SlideUpText from "../animations/SlideUpText.jsx";
 import ScrollRevealText from "../animations/ScrollRevealText.jsx";
 
 const pages = [{ label: "Home", to: "/" }, ...MENU_ITEMS.slice(0, 4)];
+
 const socials = [
     { label: "Facebook", href: "https://www.facebook.com/powerkickstaekwondo/" },
     { label: "Instagram", href: "https://www.instagram.com/powerkickstkd/" },
     { label: "TikTok", href: "https://www.tiktok.com/@powerkicks_taekwondo" },
 ];
-const headingClass = "mb-4 text-sm font-semibold desktop:mb-6";
+
+
 const linksClass = "grid justify-items-start gap-2 text-[clamp(1.125rem,1.6vw,1.75rem)] font-semibold uppercase";
 const footerGridClass = "grid grid-cols-2 gap-x-6 px-page-gutter desktop:grid-cols-[1fr_1.15fr_2fr] desktop:gap-x-10";
 
 export default function SiteFooter({ theme = "light", sectionRef }) {
     const footerRef = useRef(null);
 
+    const headingClass = `mb-4 text-xs desktop:mb-6 ${
+        theme === "light" ? "font-semibold" : "font-medium"
+    }`;
+
     useFooterTakeover({ sectionRef, footerRef });
 
     return (
-        <footer ref={footerRef} className={`relative z-10 min-h-dvh overflow-clip ${theme === "dark" ? "bg-black text-white" : "bg-white text-black"}`}>
+        <footer ref={footerRef} className={`relative z-10 min-h-dvh overflow-clip ${theme === "dark" ? "bg-black text-white font-light" : "bg-white text-black"}`}>
             <div className="pt-[clamp(2.5rem,4vw,5rem)] pb-2">
                 <div className={`${footerGridClass} gap-y-10`}>
                     <section>
@@ -53,9 +59,18 @@ export default function SiteFooter({ theme = "light", sectionRef }) {
                         <section>
                             <h2 className={headingClass}>Information</h2>
                             <address className="grid gap-1 not-italic">
-                                <p><b aria-hidden="true">A: </b><span className="sr-only"> Address: </span>NIA Road, 210 Bucandala III, Imus, Cavite (near Imus National High School)</p>
-                                <p><b aria-hidden="true">E: </b><a className="break-words hover:underline" href="mailto:powerkickstkd2018@gmail.com">powerkickstkd2018@gmail.com</a></p>
-                                <p><b aria-hidden="true">H: </b> Monday to Friday, 8:30am - 5:00pm</p>
+                                <p><span className="font-semibold" aria-hidden="true">A</span>:
+                                    <span className="sr-only"> Address: </span>
+                                    {" "}NIA Road, 210 Bucandala III, Imus, Cavite (near Imus National High School)
+                                </p>
+                                <p><span className="font-semibold" aria-hidden="true">E</span>:
+                                    <a className="break-words hover:underline" href="mailto:powerkickstkd2018@gmail.com">
+                                        {" "}powerkickstkd2018@gmail.com
+                                    </a>
+                                </p>
+                                <p><span className="font-semibold" aria-hidden="true">H</span>:
+                                    {" "}Monday to Friday, 8:30am - 5:00pm
+                                </p>
                             </address>
                         </section>
                         <section className="pt-8">
@@ -89,7 +104,9 @@ export default function SiteFooter({ theme = "light", sectionRef }) {
                         <p className="ms-auto text-end">Design &amp; Development by Albert Robrigado</p>
                     </div>
                 </div>
+
             </div>
+
         </footer>
     );
 }
