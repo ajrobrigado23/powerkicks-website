@@ -1,12 +1,13 @@
-import galleryImgOne from "../../../assets/images/gallery-images/IMG_7550.webp";
-import galleryImgTwo from "../../../assets/images/gallery-images/IMG_7594.webp";
+import galleryImgOne from "../../../assets/images/gallery-images/gallery-image-1.jpg";
+import galleryImgTwo from "../../../assets/images/gallery-images/gallery-image-2.jpg";
 import galleryImgThree from "../../../assets/images/gallery-images/IMG_7095.webp";
 import galleryImgFour from "../../../assets/images/gallery-images/IMG_7640.webp";
 import galleryImgFive from "../../../assets/images/gallery-images/IMG_7666.webp";
-import galleryImgSix from "../../../assets/images/gallery-images/IMG_7553.webp";
+import galleryImgSix from "../../../assets/images/gallery-images/gallery-image-3.jpg";
 import galleryImgSeven from "../../../assets/images/gallery-images/IMG_7551.webp";
 import galleryImgEight from "../../../assets/images/gallery-images/IMG_7100.webp";
 import galleryImgNinth from "../../../assets/images/gallery-images/IMG_7119.webp";
+import galleryImgTenth from "../../../assets/images/gallery-images/gallery-image-4.jpg";
 
 export const galleryImages = [
     {
@@ -18,7 +19,7 @@ export const galleryImages = [
     },
     {
         id: 2,
-        orientation: "landscape",
+        orientation: "portrait",
         src: galleryImgTwo,
         alt: "Powerkicks training gallery image 2",
         centerPercentage: "20%",
@@ -31,6 +32,13 @@ export const galleryImages = [
         centerPercentage: "20%",
     },
     {
+        id: 6,
+        orientation: "portrait",
+        src: galleryImgSix,
+        alt: "Powerkicks training gallery image 6",
+        centerPercentage: "35%",
+    },
+    {
         id: 4,
         orientation: "landscape",
         src: galleryImgFour,
@@ -38,24 +46,17 @@ export const galleryImages = [
         centerPercentage: "20%",
     },
     {
-        id: 5,
-        orientation: "landscape",
-        src: galleryImgFive,
-        alt: "Powerkicks training gallery image 5",
-        centerPercentage: "35%",
-    },
-    {
-        id: 6,
-        orientation: "landscape",
-        src: galleryImgSix,
-        alt: "Powerkicks training gallery image 6",
-        centerPercentage: "35%",
-    },
-    {
         id: 7,
         orientation: "portrait",
         src: galleryImgSeven,
         alt: "Powerkicks training gallery image 7",
+        centerPercentage: "35%",
+    },
+    {
+        id: 5,
+        orientation: "landscape",
+        src: galleryImgFive,
+        alt: "Powerkicks training gallery image 5",
         centerPercentage: "35%",
     },
     {
@@ -70,6 +71,13 @@ export const galleryImages = [
         orientation: "landscape",
         src: galleryImgNinth,
         alt: "Powerkicks training gallery image 9",
+        centerPercentage: "20%",
+    },
+    {
+        id: 10,
+        orientation: "landscape",
+        src: galleryImgTenth,
+        alt: "Powerkicks training gallery image 10",
         centerPercentage: "20%",
     },
 ];
