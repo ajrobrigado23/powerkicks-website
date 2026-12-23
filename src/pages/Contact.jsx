@@ -2,12 +2,11 @@ import ContactHero from "../components/sections/contact/ContactHero.jsx";
 import NavBar from "../components/layout/NavBar.jsx";
 
 export default function Contact() {
-
-    return(
+    return (
         <>
-            <main className="min-h-screen bg-black text-white">
-                <NavBar isBlack={true}></NavBar>
-                <ContactHero></ContactHero>
+            <NavBar isBlack lightRegister />
+            <main className="min-h-dvh bg-black text-white">
+                <ContactHero />
             </main>
         </>
     );
