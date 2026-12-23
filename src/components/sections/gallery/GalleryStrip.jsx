@@ -69,7 +69,7 @@ export default function GalleryStrip({ sectionRef }) {
                         <figure key={id} data-orientation={orientation}>
                             <img src={src} alt={alt} loading={index === 0 ? "eager" : "lazy"}
                                  decoding="async" style={{ objectPosition: `center ${centerPercentage}` }} />
-                            <figcaption className="mt-2 flex justify-between gap-2 text-xs font-semibold tracking-widest uppercase">
+                            <figcaption className="mt-2 flex justify-between gap-2 text-[0.60rem] font-semibold tracking-widest uppercase">
                                 <span>Powerkicks training</span>
                                 <span>{String(id).padStart(2, "0")}</span>
                             </figcaption>
