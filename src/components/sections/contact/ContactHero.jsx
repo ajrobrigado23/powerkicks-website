@@ -1,67 +1,38 @@
-import TextReveal from "../../animations/TextReveal.jsx";
 import ContactInformation from "./ContactInformation.jsx";
+import { privacy, terms } from "../../../data/footer.js";
+
+const headingClass = "mb-4 text-[0.65rem] font-medium desktop:mb-6";
 
 export default function ContactHero() {
-
-    return(
-        <section className="grid grid-cols-12 px-page-gutter pt-[8rem] pb-[2rem] w-full">
-            <div className="col-span-12 text-white">
-                <TextReveal
-                    as="h1"
-                    type="letters"
-                    className="font-humane uppercase text-[clamp(3.25rem,34vw,24rem)] font-bold leading-none text-white"
-                    duration={2.50}
-                    stagger={0.07}
-                >
-                    Contact us
-                </TextReveal>
+    return (
+        <section aria-labelledby="contact-title" className="flex min-h-dvh flex-col px-page-gutter pt-[clamp(6rem,17svh,12rem)] pb-6">
+            <div className="grid gap-y-8 text-[clamp(1rem,1.15vw,1.25rem)] leading-relaxed font-light tablet:grid-cols-[0.82fr_1fr] tablet:gap-x-[8vw]">
+                <div className="max-w-[40ch]">
+                    <h2 className={headingClass}>Agreeing on our terms</h2>
+                    <p>Have a question about training at Powerkicks? Get in touch by email or visit our main gym in Imus. You can also read our terms and privacy policy here.</p>
+                </div>
+                <div className="grid gap-[clamp(1.25rem,3svh,3rem)]">
+                    <div>
+                        <h2 className={headingClass}>Information</h2>
+                        <ContactInformation />
+                    </div>
+                    <div>
+                        <h2 className={headingClass}>Terms of Service</h2>
+                        <p>{terms}</p>
+                    </div>
+                    <div>
+                        <h2 className={headingClass}>Privacy Policy</h2>
+                        <p>{privacy}</p>
+                    </div>
+                </div>
             </div>
-
-            <div className="col-span-6 tablet:-mt-[6rem]">
-                <TextReveal
-                    as="p"
-                    type="words"
-                    className="text-[clamp(0.70rem,1.25vw,1.75rem)] leading-[0.9] font-light"
-                    duration={1.2}
-                    delay={1}
-                    stagger={0.025}
-                >
-                    For any enquiries, or just to say hello, get in touch and contact us.
-                </TextReveal>
+            <div className="mt-auto grid gap-3 pt-8 text-xs font-medium uppercase tablet:grid-cols-[0.82fr_1fr] tablet:items-end tablet:gap-x-[8vw]">
+                <h1 id="contact-title" className="text-[clamp(2.5rem,6vw,7rem)] leading-none font-semibold tracking-[-0.04em]">Contact</h1>
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                    <p>Made by Albert Robrigado</p>
+                    <p className="text-end font-semibold">All rights reserved<br />Powerkicks Taekwondo</p>
+                </div>
             </div>
-
-            <div className="col-span-12 mt-12 grid grid-cols-2 gap-x-10 gap-y-10 tablet:col-span-6 tablet:-mt-[6rem]">
-                <ContactInformation
-                    label={"Email Address"}
-                    value={"powerkickstkd2018@gmail.com"}
-                />
-
-                <ContactInformation
-                    label={"Facebook"}
-                    value={"Powerkicks Taekwondo"}
-                />
-
-                <ContactInformation
-                    label={"Business Address"}
-                    value={"NIA Road, 210 Bucandala III, Imus, 4103 Cavite"}
-                />
-
-                <ContactInformation
-                    label={"Instagram"}
-                    value={"@powerkickstkd"}
-                />
-
-                <ContactInformation
-                    label={"Contact number"}
-                    value={"+63912-345-6789"}
-                />
-
-                <ContactInformation
-                    label={"Tiktok"}
-                    value={"Powerkicks Taekwondo"}
-                />
-            </div>
-
         </section>
     );
 }
