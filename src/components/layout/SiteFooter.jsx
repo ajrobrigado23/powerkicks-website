@@ -21,7 +21,7 @@ const footerGridClass = "grid grid-cols-2 gap-x-6 px-page-gutter desktop:grid-co
 export default function SiteFooter({ theme = "light", sectionRef }) {
     const footerRef = useRef(null);
 
-    const headingClass = `mb-4 text-xs desktop:mb-6 ${
+    const headingClass = `mb-4 text-[0.65rem] desktop:mb-6 ${
         theme === "light" ? "font-semibold" : "font-medium"
     }`;
 
