@@ -35,7 +35,7 @@ const App = () => {
                                 <Route path="/" element={<Home playHeroEntrance={phase === "done"} playVideo={playHeroEntrance} />} />
                                 <Route path="/schedule" element={<Schedule playHeroEntrance={playHeroEntrance} />} />
                                 <Route path="/gallery" element={<Gallery entranceReady={phase === "done"} />} />
-                                <Route path="/contact" element={<Contact />} />
+                                <Route path="/contact" element={<Contact playHeroEntrance={playHeroEntrance} />} />
                             </Route>
                             <Route path="/news" element={<News />} />
                             <Route path="/news/:slug" element={<NewsArticle />} />
