@@ -82,7 +82,7 @@ export default function GalleryStrip({ sectionRef, isMobile, entranceReady }) {
         <section ref={sectionRef} aria-labelledby="gallery-title" className="gallery-strip bg-white text-black">
             <div className="gallery-stage">
                 <div className="gallery-info grid grid-cols-2 items-end gap-3 px-page-gutter tablet:grid-cols-[1fr_auto_1fr]">
-                    <h1 id="gallery-title" className="text-[clamp(2.5rem,6vw,7rem)] max-[768px]:text-[clamp(2.5rem,10vw,4rem)] leading-none font-semibold tracking-tight uppercase overflow-hidden"><span className="gallery-label block">Gallery</span></h1>
+                    <h1 id="gallery-title" className="text-[clamp(2.5rem,6vw,7rem)] max-[768px]:text-[clamp(2.5rem,10vw,4rem)] max-[768px]:col-span-full leading-none font-semibold tracking-tight uppercase overflow-hidden"><span className="gallery-label block">Gallery</span></h1>
                     <p className="col-span-full row-start-2 text-xs font-medium uppercase max-[768px]:hidden tablet:col-span-1 tablet:col-start-2 tablet:row-start-1 tablet:text-sm motion-reduce:hidden overflow-hidden">
                         <span className="gallery-label block">
                         Scroll more to explore <span ref={progressRef} className="ms-2 inline-block w-[5ch] text-end font-bold whitespace-nowrap tabular-nums">00%</span></span>
