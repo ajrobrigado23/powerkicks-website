@@ -18,14 +18,14 @@ export default function NewsNavbar() {
 
     return (
         <>
-            <nav className="fixed inset-x-0 top-0 z-40 bg-transparent px-page-gutter py-2">
+            <nav className="fixed inset-x-0 top-0 z-40 bg-white px-page-gutter lg:bg-transparent py-2">
                 <div className="flex items-center justify-between">
                     <Link
                         to="/"
                         aria-label="Go to Powerkicks homepage"
                         className="inline-flex"
                     >
-                        <Logo isBlack={true} />
+                        <Logo isBlack={false} />
                     </Link>
 
                     <div className="flex gap-6">
@@ -38,7 +38,7 @@ export default function NewsNavbar() {
                         </Button>
 
                         <Button
-                            className="flex h-10 cursor-pointer flex-col items-center justify-center text-white"
+                            className="flex h-10 cursor-pointer flex-col items-center justify-center text-black lg:text-white"
                             ref={menuButtonRef}
                             onClick={handleToggle}
                             aria-label="Toggle menu"
