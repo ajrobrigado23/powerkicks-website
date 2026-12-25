@@ -1,6 +1,5 @@
 import NewsNavbar from "../components/layout/NewsNavbar.jsx";
 import NewsScrollColumn from "../components/sections/news/NewsScrollColumn.jsx";
-import TextTicker from "../components/animations/TextTicker.jsx";
 import NewsCard from "../components/sections/news/NewsCard.jsx";
 import NewsList from "../components/sections/news/NewsList.jsx";
 import gsap from "gsap";
@@ -8,6 +7,14 @@ import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { newsItems } from "../data/news.js";
+
+const categories = [
+    "Tournament Results Awards",
+    "Belt Promotions Achievements",
+    "Athlete Spotlights",
+    "Upcoming Events",
+    "Club Announcements",
+];
 
 export default function News() {
 
@@ -93,27 +100,31 @@ export default function News() {
                 {/* Left column - 60% */}
                 <section
                     ref={leftColumnRef}
-                    className="relative z-0 flex h-dvh w-full flex-col overflow-hidden bg-[#FBC352] lg:h-full lg:min-h-0">
-                    {/* Text ticker */}
-                    <div className="mt-18 -mb-[3rem]">
-                        <TextTicker
-                            textClassName="font-humane font-bold mx-7 text-[clamp(28rem,35vw,35rem)] min-[1245px]:text-[clamp(6rem,38vw,40rem)] leading-none tracking-[0.075rem]">
-                            Beyond the mat
-                        </TextTicker>
-                    </div>
+                    aria-labelledby="journal-title"
+                    className="@container relative z-0 grid min-h-dvh grid-rows-[1fr_auto_1fr] bg-white px-page-gutter text-black lg:h-full lg:min-h-0">
+                    <h1 id="journal-title" className="mt-17 self-start justify-self-end text-right text-[0.625rem] leading-tight uppercase lg:mt-4">
+                        Powerkicks Journal
+                        <span className="block font-bold">2026 Edition</span>
+                    </h1>
 
-                    <div className="text-white flex justify-between px-page-gutter">
-                        <h5>Top news</h5>
+                    <ol aria-label="Journal categories" className="py-4 text-center text-[clamp(1.375rem,6.15cqw,5rem)] leading-[0.94] font-bold tracking-[-0.04em] uppercase">
+                        {categories.map((category, index) => {
+                            const [firstWord, ...rest] = category.split(" ");
+                            return (
+                                <li key={category} className="inline">
+                                    <span className="whitespace-nowrap">
+                                        <sup className="static me-[0.16em] align-top text-[0.44em] leading-tight tracking-normal">{String(index + 1).padStart(2, "0")}.</sup>
+                                        {firstWord}
+                                    </span>{" "}{rest.join(" ")}{" "}
+                                </li>
+                            );
+                        })}
+                    </ol>
 
-                        <div className="w-[70%]">
-                            <p> Our mission is to help students grow through disciplined taekwondo training building
-                                confidence, focus, respect, and strength that extends beyond the mat.</p>
-                        </div>
-
-                        <div>
-                            {/* white space */}
-                        </div>
-
+                    <div className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.5cqw,0.75rem)] font-medium leading-tight uppercase">
+                        <p><strong className="block">Based in</strong>Cavite, Philippines</p>
+                        <p className="text-center">News &amp; Highlights</p>
+                        <p className="justify-self-end"><strong className="block">In focus</strong>Powerkicks in action</p>
                     </div>
                 </section>
 
