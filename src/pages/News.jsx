@@ -169,7 +169,7 @@ export default function News({ playHeroEntrance }) {
                         })}
                     </ol>
 
-                    <div data-journal-captions className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.694cqw,0.60rem)] font-medium leading-tight uppercase">
+                    <div data-journal-captions className="row-start-3 grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.694cqw,0.60rem)] font-medium leading-tight uppercase">
                         <p><strong className="block">Based in</strong>Cavite, Philippines</p>
                         <p className="text-center">News &amp; Highlights</p>
                         <p className="justify-self-end"><strong className="block">In focus</strong>Powerkicks in action</p>

@@ -5,8 +5,11 @@ const headingClass = "mb-4 text-[0.65rem] font-medium desktop:mb-6";
 
 export default function ContactHero() {
     return (
-        <section aria-labelledby="contact-title" className="flex min-h-dvh flex-col px-page-gutter pt-[clamp(6rem,17svh,12rem)] pb-6">
-            <div className="grid gap-y-8 text-[clamp(1rem,1.15vw,1.25rem)] leading-relaxed font-light tablet:grid-cols-[0.82fr_1fr] tablet:gap-x-[8vw]">
+        <section aria-labelledby="contact-title" className="grid min-h-dvh grid-rows-[auto_1fr_auto] gap-y-8 px-page-gutter phone:grid-cols-[auto_1fr] phone:grid-rows-[1fr_auto] phone:gap-x-3 tablet:grid-cols-[0.82fr_1fr] tablet:gap-x-[8vw] pt-[clamp(6rem,17svh,12rem)] pb-6">
+            <h1 id="contact-title" className="self-end text-[clamp(2.5rem,6vw,7rem)] leading-none font-semibold tracking-[-0.04em] overflow-hidden uppercase phone:row-start-2">
+                <span className="block">Contact</span>
+            </h1>
+            <div className="col-span-full grid self-start gap-y-8 phone:row-start-1 text-[clamp(1rem,1.15vw,1.25rem)] leading-relaxed font-light tablet:grid-cols-[0.82fr_1fr] tablet:gap-x-[8vw]">
                 <div className="max-w-[40ch]">
                     <h2 className={headingClass}>Agreeing on our terms</h2>
                     <p data-contact-copy>Have a question about training at Powerkicks? Get in touch by email or visit our main gym in Imus. You can also read our terms and privacy policy here.</p>
@@ -26,14 +29,9 @@ export default function ContactHero() {
                     </div>
                 </div>
             </div>
-            <div className="mt-auto grid gap-3 pt-8 text-xs font-medium uppercase tablet:grid-cols-[0.82fr_1fr] tablet:items-end tablet:gap-x-[8vw]">
-                <h1 id="contact-title" className="text-[clamp(2.5rem,6vw,7rem)] leading-none font-semibold tracking-[-0.04em] overflow-hidden">
-                    <span className="block">Contact</span>
-                </h1>
-                <div data-contact-credits className="flex flex-wrap items-end justify-between gap-3">
-                    <p>Made by Albert Robrigado</p>
-                    <p className="text-end font-semibold">All rights reserved<br />Powerkicks Taekwondo</p>
-                </div>
+            <div data-contact-credits className="flex flex-wrap items-end justify-between gap-3 self-end text-xs font-medium uppercase phone:col-start-2">
+                <p>Made by Albert Robrigado</p>
+                <p className="text-end font-semibold">All rights reserved<br />Powerkicks Taekwondo</p>
             </div>
         </section>
     );
