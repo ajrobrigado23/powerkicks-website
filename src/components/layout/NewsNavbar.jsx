@@ -18,7 +18,7 @@ export default function NewsNavbar() {
 
     return (
         <>
-            <nav className="fixed inset-x-0 top-0 z-40 bg-white px-page-gutter lg:bg-transparent py-2">
+            <nav id="news-nav" className="fixed inset-x-0 top-0 z-40 bg-white px-page-gutter lg:bg-transparent py-2">
                 <div className="flex items-center justify-between">
                     <Link
                         to="/"

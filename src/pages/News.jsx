@@ -5,6 +5,7 @@ import NewsList from "../components/sections/news/NewsList.jsx";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { useRef } from "react";
+import { SplitText } from "gsap/SplitText";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { newsItems } from "../data/news.js";
 
@@ -16,7 +17,8 @@ const categories = [
     "Club Announcements",
 ];
 
-export default function News() {
+export default function News({ playHeroEntrance }) {
+    const pageRef = useRef(null);
 
     // Add these animations ScrollTrigger pinning, overlapping sections, or stacked sections on scroll.
     const leftColumnRef = useRef(null);
@@ -81,8 +83,54 @@ export default function News() {
         return () => mm.revert();
     }, []);
 
+    useGSAP(() => {
+        if (!playHeroEntrance) return;
+        const media = gsap.matchMedia();
+        media.add("(prefers-reduced-motion: no-preference)", () => {
+            const cover = leftColumnRef.current;
+            const feed = newsContentRef.current;
+            const categories = SplitText.create(cover.querySelector("ol"), {
+                type: "lines",
+                mask: "lines",
+                aria: "none",
+            });
+            gsap.timeline({ defaults: { duration: 0.8, ease: "power4.out" } })
+                .from("#news-nav a, #news-nav button", { y: 12, opacity: 0, stagger: 0.04, clearProps: "transform,opacity" }, 0)
+                .from("#journal-title", { y: 8, opacity: 0 }, 0.08)
+                .from(categories.lines, {
+                    yPercent: 105, stagger: 0.06, onComplete: () => categories.revert(),
+                }, 0.12)
+                .from("[data-journal-captions] p", { y: 8, opacity: 0, stagger: 0.04 }, 0.4);
+
+            const article = feed.querySelector("article");
+            const reveal = gsap.timeline({ paused: true })
+                .from(feed.querySelector("h3"), { y: 12, opacity: 0, duration: 0.8, ease: "power4.out" }, 0)
+                .fromTo(article.querySelector("img"), { clipPath: "inset(100% 0 0 0)" }, {
+                    clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "power3.out", clearProps: "clipPath",
+                }, 0);
+
+            // Observe the article so the photo's animated mask cannot affect its trigger.
+            const observer = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) {
+                    reveal.play();
+                    observer.disconnect();
+                }
+            });
+            if (window.matchMedia("(min-width: 64rem)").matches) {
+                reveal.delay(0.25).play();
+            } else {
+                observer.observe(article);
+            }
+            return () => {
+                observer.disconnect();
+                categories.revert();
+            };
+        }, pageRef);
+        return () => media.revert();
+    }, { scope: pageRef, dependencies: [playHeroEntrance], revertOnUpdate: true });
+
     return (
-        <div className="
+        <div ref={pageRef} className="
             flex min-h-dvh flex-col
             bg-black text-white
             lg:h-dvh lg:overflow-hidden
@@ -121,7 +169,7 @@ export default function News() {
                         })}
                     </ol>
 
-                    <div className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.5cqw,0.75rem)] font-medium leading-tight uppercase">
+                    <div data-journal-captions className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.5cqw,0.75rem)] font-medium leading-tight uppercase">
                         <p><strong className="block">Based in</strong>Cavite, Philippines</p>
                         <p className="text-center">News &amp; Highlights</p>
                         <p className="justify-self-end"><strong className="block">In focus</strong>Powerkicks in action</p>
