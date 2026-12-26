@@ -29,10 +29,10 @@ export default function NavBar({
 
     // Reveal the navbar content when the navbar mounts.
     useGSAP(() => {
-        if (!animateOnMount) return;
+        if (!animateOnMount || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
         gsap.fromTo(
-            [".nav-text-inner", ".nav-button-inner"],
+            [".nav-text-inner", ".nav-button-inner", "[aria-label='Toggle menu'] > span"],
             {
                 yPercent: 110,
             },
@@ -97,7 +97,7 @@ export default function NavBar({
     const compactMenuClassName = "text-black px-[0.70rem] py-[0.65rem] bg-[#dee2e6] rounded-4xl";
     const renderMenuButton = (className) => (
         <Button
-            className={`max-[901px]:flex flex-col justify-center items-center gap-1 cursor-pointer ${className}`}
+            className={`overflow-hidden max-[901px]:flex flex-col justify-center items-center gap-1 cursor-pointer ${className}`}
             onClick={(event) => {
                 menuButtonRef.current = event.currentTarget;
                 handleToggle();

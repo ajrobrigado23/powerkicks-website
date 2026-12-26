@@ -34,10 +34,10 @@ const App = () => {
                             <Route element={<div className="wide-page-gutter"><Outlet /></div>}>
                                 <Route path="/" element={<Home playHeroEntrance={phase === "done"} playVideo={playHeroEntrance} />} />
                                 <Route path="/schedule" element={<Schedule playHeroEntrance={playHeroEntrance} />} />
-                                <Route path="/gallery" element={<Gallery />} />
-                                <Route path="/contact" element={<Contact />} />
+                                <Route path="/gallery" element={<Gallery entranceReady={phase === "done"} />} />
+                                <Route path="/contact" element={<Contact playHeroEntrance={playHeroEntrance} />} />
                             </Route>
-                            <Route path="/news" element={<News />} />
+                            <Route path="/news" element={<News playHeroEntrance={playHeroEntrance} />} />
                             <Route path="/news/:slug" element={<NewsArticle />} />
                         </Routes>
                     </div>
