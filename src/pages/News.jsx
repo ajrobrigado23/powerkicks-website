@@ -150,18 +150,18 @@ export default function News({ playHeroEntrance }) {
                     ref={leftColumnRef}
                     aria-labelledby="journal-title"
                     className="@container relative z-0 grid min-h-dvh grid-rows-[1fr_auto_1fr] bg-white px-page-gutter text-black lg:h-full lg:min-h-0">
-                    <h1 id="journal-title" className="mt-17 self-start justify-self-end text-right text-[0.625rem] leading-tight uppercase lg:mt-4">
-                        Powerkicks Journal
+                    <h1 id="journal-title" className="max-phone:sr-only mt-17 self-start justify-self-end text-right font-medium text-[0.60rem] leading-tight uppercase lg:mt-4">
                         <span className="block font-bold">2026 Edition</span>
+                        Powerkicks Journal
                     </h1>
 
-                    <ol aria-label="Journal categories" className="py-4 text-center text-[clamp(1.375rem,6.15cqw,5rem)] leading-[0.94] font-bold tracking-[-0.04em] uppercase">
+                    <ol aria-label="Journal categories" className="row-start-2 py-4 text-center text-[clamp(1.375rem,6.15cqw,5rem)] leading-[0.94] font-bold tracking-[-0.04em] uppercase">
                         {categories.map((category, index) => {
                             const [firstWord, ...rest] = category.split(" ");
                             return (
                                 <li key={category} className="inline">
                                     <span className="whitespace-nowrap">
-                                        <sup className="static me-[0.16em] align-top text-[0.44em] leading-tight tracking-normal">{String(index + 1).padStart(2, "0")}.</sup>
+                                        <sup className="font-semibold static me-[0.16em] align-top text-[0.44em] leading-tight tracking-normal">{String(index + 1).padStart(2, "0")}.</sup>
                                         {firstWord}
                                     </span>{" "}{rest.join(" ")}{" "}
                                 </li>
@@ -169,7 +169,7 @@ export default function News({ playHeroEntrance }) {
                         })}
                     </ol>
 
-                    <div data-journal-captions className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.5cqw,0.75rem)] font-medium leading-tight uppercase">
+                    <div data-journal-captions className="grid grid-cols-3 items-end gap-2 self-end pb-4 text-[clamp(0.55rem,1.694cqw,0.60rem)] font-medium leading-tight uppercase">
                         <p><strong className="block">Based in</strong>Cavite, Philippines</p>
                         <p className="text-center">News &amp; Highlights</p>
                         <p className="justify-self-end"><strong className="block">In focus</strong>Powerkicks in action</p>
