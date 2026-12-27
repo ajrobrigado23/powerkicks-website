@@ -55,6 +55,7 @@ export default function NewsScrollColumn({ children }) {
     return (
         <section
             ref={wrapperRef}
+            data-route-scroll
             data-lenis-prevent={isDesktop ? "" : undefined}
             className="
                 min-h-0
