@@ -1,40 +1,22 @@
-import { newsItems } from "../../../data/news.js";
+import { Link } from "react-router-dom";
 
-export default function NewsList() {
-
+export default function NewsList({ stories }) {
     return (
-        <div className="
-            grid gap-x-6 gap-y-4
-            grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))]
-            min-[1024px]:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]
-            min-[1300px]:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]
-        ">
-            {newsItems.map((news) => (
-                <article
-                    key={news.id}
-                    className="grid grid-rows-subgrid row-span-4 min-w-0 py-8"
-                >
-                    <p className="text-xs font-semibold uppercase tracking-widest text-gray-400">
-                        {news.category}
+        <ul aria-label="More journal stories" className="mt-8 divide-y divide-white/25 border-y border-white/25">
+            {stories.map(({ id, category, title, slug }) => (
+                <li key={id} className="py-5">
+                    <p className="text-[clamp(0.625rem,2.4cqw,0.75rem)] font-semibold tracking-widest text-neutral-300 uppercase">
+                        {category}
                     </p>
-
-                    <img
-                        src={news.img}
-                        className="w-full aspect-[4/3] object-cover"
-                        alt={news.title}
-                        loading="lazy"
-                        decoding="async"
-                    />
-
-                    <h2 className="text-[clamp(1.5rem,2.5vw,3rem)] font-semibold leading-tight">
-                        {news.title}
-                    </h2>
-
-                    <p className="text-sm leading-relaxed text-gray-400">
-                        {news.description}
-                    </p>
-                </article>
+                    <h3 className="mt-1 text-[clamp(1.125rem,4.5cqw,1.5rem)] leading-tight font-semibold">
+                        {slug ? (
+                            <Link to={`/news/${slug}`} className="hover:underline focus-visible:outline-offset-4">
+                                {title}
+                            </Link>
+                        ) : title}
+                    </h3>
+                </li>
             ))}
-        </div>
+        </ul>
     );
 }

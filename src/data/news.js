@@ -13,6 +13,7 @@ export const newsItems = [
         month: "10",
         day:"20",
         img: galleryImgOne,
+        imageAlt: "Two taekwondo athletes wearing red and blue sparring gear.",
         content: [
             {
                 heading: "Training with Purpose",

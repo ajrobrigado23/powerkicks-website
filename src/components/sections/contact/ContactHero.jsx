@@ -29,7 +29,7 @@ export default function ContactHero() {
                     </div>
                 </div>
             </div>
-            <div data-contact-credits className="flex flex-wrap items-end justify-between gap-3 self-end text-xs font-medium uppercase phone:col-start-2">
+            <div data-contact-credits className="flex flex-wrap items-end justify-between gap-3 self-end text-[clamp(0.55rem,1.694cqw,0.60rem)] font-medium uppercase phone:col-start-2">
                 <p>Made by Albert Robrigado</p>
                 <p className="text-end font-semibold">All rights reserved<br />Powerkicks Taekwondo</p>
             </div>
