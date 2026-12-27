@@ -17,10 +17,10 @@ export default function NewsCard({ story }) {
                     </time>
                 )}
             </div>
-            <h3 className="mt-3 text-[clamp(1.5rem,6cqw,2.25rem)] leading-[1.1] font-semibold tracking-tight">
+            <h3 className="mt-4 text-[clamp(1.5rem,6cqw,2.25rem)] leading-[1.2] font-semibold">
                 {title}
             </h3>
-            <p className="mt-4 max-w-[55ch] text-[clamp(0.9375rem,3.5cqw,1.125rem)] leading-relaxed text-neutral-300">
+            <p className="mt-5 max-w-[55ch] text-[clamp(0.9375rem,3.5cqw,1.125rem)] leading-relaxed text-[#7F7F7F]">
                 {description}
             </p>
             {slug && (
