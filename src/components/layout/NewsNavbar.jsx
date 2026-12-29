@@ -30,9 +30,9 @@ export default function NewsNavbar() {
 
                     <div className="flex gap-6">
                         <Button
-                            className="flex h-10 items-center justify-center font-bold tracking-wider leading-none text-sm uppercase"
-                            padding="px-4"
-                            backgroundColor="bg-[#B91C1C]"
+                            className="flex h-10 rounded-full items-center justify-center font-bold tracking-wider leading-none text-sm uppercase"
+                            padding="px-4 py-3"
+                            backgroundColor="bg-[#A61B1B]"
                         >
                             Get Free Trial
                         </Button>

@@ -1,43 +1,34 @@
+import { Link } from "react-router-dom";
 import SlideUpText from "../../animations/SlideUpText.jsx";
-import galleryImgOne from "../../../assets/images/gallery-images/IMG_7550.webp";
 
-export default function NewsCard({
-                                     title,
-                                     description,
-                                     loading="lazy"}) {
+export default function NewsCard({ story }) {
+    const { title, category, description, img, day, month, year, slug } = story;
+    const date = year && month && day ? new Date(year, month - 1, day) : null;
 
     return (
         <article>
-            {/* Image */}
-            <img
-                src={galleryImgOne}
-                className="py-4"
-                alt="Powerkicks news image"
-                loading={loading}
-                decoding="async"/>
-
-            {/* News */}
-            <div>
-                {/* Title */}
-                <h4
-                    className="text-[clamp(1rem,1.75vw,2rem)] font-medium">
-                    { title }
-                </h4>
-                {/* Description */}
-                <p className="py-4 text-[#7F7F7F]">{description}</p>
+            <img src={img} alt={story.imageAlt ?? ""} loading="eager" decoding="async"
+                className="aspect-[3/2] w-full object-cover" />
+            <div className="mt-4 flex flex-wrap justify-between gap-2 text-[clamp(0.625rem,2.4cqw,0.75rem)] font-semibold tracking-widest text-[#666666] uppercase">
+                <span>{category}</span>
+                {date && (
+                    <time dateTime={`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`}>
+                        {date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
+                    </time>
+                )}
             </div>
-
-            {/* Read Article */}
-            <div className="flex justify-end pt-2">
-                <button className="uppercase font-semibold">
-                    <SlideUpText
-                        isArrowRight={true}
-                    >
-                        Read more
-                    </SlideUpText>
-                </button>
-            </div>
-
+            <h3 className="mt-4 text-[clamp(1.5rem,6cqw,2.25rem)] leading-[1.2] font-semibold">
+                {title}
+            </h3>
+            <p className="mt-5 max-w-[55ch] text-[clamp(0.9375rem,3.5cqw,1.125rem)] leading-relaxed text-[#7F7F7F]">
+                {description}
+            </p>
+            {slug && (
+                <Link to={`/news/${slug}`} aria-label={`Read article: ${title}`}
+                    className="mt-3 inline-flex min-h-11 items-center text-xs font-bold tracking-wide uppercase focus-visible:outline-offset-4">
+                    <SlideUpText isArrowRight>Read article</SlideUpText>
+                </Link>
+            )}
         </article>
     );
 }

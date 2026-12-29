@@ -25,7 +25,7 @@ export default function NewsArticleNavbar() {
                         to="/news"
                         aria-label="Back to Powerkicks news"
                     >
-                        <button className="uppercase font-semibold text-sm">
+                        <button className="uppercase font-bold text-sm">
                             <SlideUpText
                                 isArrowLeft={true}
                             >
@@ -40,7 +40,7 @@ export default function NewsArticleNavbar() {
                             <Button
                                 className="flex h-10 items-center justify-center font-bold tracking-wider leading-none text-sm uppercase"
                                 padding="px-4"
-                                backgroundColor="bg-[#B91C1C]"
+                                backgroundColor="bg-[#A61B1B]"
                             >
                                 Get Free Trial
                             </Button>

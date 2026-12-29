@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 const MIN_HOLD_AFTER_ENTRANCE_MS = 450;
 
@@ -9,6 +9,8 @@ export default function usePageLoader(routeElement) {
     });
     const [phase, setPhase] = useState(deadline ? "loading" : "done");
 
+    const finished = useRef(false);
+
     const [intro] = useState(() => {
         let markComplete;
         const completed = new Promise((resolve) => { markComplete = resolve; });
@@ -17,7 +19,7 @@ export default function usePageLoader(routeElement) {
 
     useEffect(() => {
         delete document.documentElement.dataset.pageLoaderDeadline;
-        if (!deadline || !routeElement) return;
+        if (finished.current || !deadline || !routeElement) return;
 
         const maxWait = Math.max(0, deadline - performance.now());
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -66,7 +68,10 @@ export default function usePageLoader(routeElement) {
     }, [deadline, routeElement, intro]);
 
     const startFade = useCallback(() => setPhase("fading"), []);
-    const finishExit = useCallback(() => setPhase("done"), []);
+    const finishExit = useCallback(() => {
+        finished.current = true;
+        setPhase("done");
+    }, []);
 
     return { phase, markEntranceComplete: intro.markComplete, startFade, finishExit };
 }

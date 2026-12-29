@@ -1,12 +1,9 @@
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export default function SmoothScrollProvider({ children }) {
-    // Use Lenis for smooth scrolling.
-    const lenisRef = useRef(null);
-
+export default function SmoothScrollProvider({ children, lenisRef }) {
     useEffect(() => {
         const lenis = new Lenis({
                                     duration: 1.05,
@@ -40,7 +37,7 @@ export default function SmoothScrollProvider({ children }) {
             lenis.destroy();
             lenisRef.current = null;
         };
-    }, []);
+    }, [lenisRef]);
 
     // Refresh ScrollTrigger after fonts finish loading.
     useEffect(() => {

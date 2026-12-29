@@ -17,6 +17,8 @@ const categories = [
     "Club Announcements",
 ];
 
+const [featuredStory, ...otherStories] = newsItems;
+
 export default function News({ playHeroEntrance }) {
     const pageRef = useRef(null);
 
@@ -104,7 +106,7 @@ export default function News({ playHeroEntrance }) {
 
             const article = feed.querySelector("article");
             const reveal = gsap.timeline({ paused: true })
-                .from(feed.querySelector("h3"), { y: 12, opacity: 0, duration: 0.8, ease: "power4.out" }, 0)
+                .from(feed.querySelector("#latest-news"), { y: 12, opacity: 0, duration: 0.8, ease: "power4.out" }, 0)
                 .fromTo(article.querySelector("img"), { clipPath: "inset(100% 0 0 0)" }, {
                     clipPath: "inset(0% 0 0 0)", duration: 1.2, ease: "power3.out", clearProps: "clipPath",
                 }, 0);
@@ -192,32 +194,13 @@ export default function News({ playHeroEntrance }) {
                         className="flow-root lg:contents"
                     >
                         <NewsScrollColumn>
-                            {/* Latest news */}
-                            <div className="mt-18 mb-12">
-                                <h3 className="text-[clamp(3.50rem,4vw,5rem)] font-medium leading-[-0.04em] mb-2 lg:text-[clamp(2rem,3.50vw,5rem)]">
-                                    The Latest News
-                                </h3>
-
-                                <div className="flex flex-col gap-6">
-                                    <NewsCard
-                                        title={newsItems[0].title}
-                                        description={newsItems[0].description}
-                                        loading="eager"
-                                    />
-                                    <NewsCard
-                                        title={newsItems[0].title}
-                                        description={newsItems[0].description}
-                                    />
-                                </div>
-                            </div>
-
-                            {/* News list */}
-                            <div className="flex flex-col">
-                                <h3 className="text-[clamp(3.50rem,4vw,5rem)] font-medium leading-[-0.04em] mb-2 lg:text-[clamp(2rem,3.50vw,5rem)]">
-                                    September 2026
-                                </h3>
-                                <NewsList />
-                            </div>
+                            <section aria-labelledby="latest-news" className="@container mt-12">
+                                <h2 id="latest-news" className="mb-4 border-b border-white/30 pb-3 text-xs font-bold tracking-widest uppercase">
+                                    Latest News
+                                </h2>
+                                <NewsCard story={featuredStory} />
+                                <NewsList stories={otherStories} />
+                            </section>
                         </NewsScrollColumn>
                     </div>
                 </section>
