@@ -9,7 +9,7 @@ export default function NewsCard({ story }) {
         <article>
             <img src={img} alt={story.imageAlt ?? ""} loading="eager" decoding="async"
                 className="aspect-[3/2] w-full object-cover" />
-            <div className="mt-4 flex flex-wrap justify-between gap-2 text-[clamp(0.625rem,2.4cqw,0.75rem)] font-semibold tracking-widest text-neutral-300 uppercase">
+            <div className="mt-4 flex flex-wrap justify-between gap-2 text-[clamp(0.625rem,2.4cqw,0.75rem)] font-semibold tracking-widest text-[#666666] uppercase">
                 <span>{category}</span>
                 {date && (
                     <time dateTime={`${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`}>

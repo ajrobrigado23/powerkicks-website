@@ -32,7 +32,7 @@ export default function NewsNavbar() {
                         <Button
                             className="flex h-10 rounded-full items-center justify-center font-bold tracking-wider leading-none text-sm uppercase"
                             padding="px-4 py-3"
-                            backgroundColor="bg-[#B91C1C]"
+                            backgroundColor="bg-[#A61B1B]"
                         >
                             Get Free Trial
                         </Button>
