@@ -38,8 +38,8 @@ export default function NewsArticleNavbar() {
 
                         <div className="flex gap-6">
                             <Button
-                                className="flex h-10 items-center justify-center font-bold tracking-wider leading-none text-sm uppercase"
-                                padding="px-4"
+                                className="flex h-10 items-center justify-center font-bold rounded-full tracking-wider leading-none text-sm uppercase"
+                                padding="px-4 py-3"
                                 backgroundColor="bg-[#A61B1B]"
                             >
                                 Get Free Trial
