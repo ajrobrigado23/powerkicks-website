@@ -14,7 +14,6 @@ export default function NewsArticle() {
                 <article className="grid grid-cols-12 gap-x-6 gap-y-12">
 
                     {/* Article image */}
-                    {/* Article image */}
                     <figure className="col-span-12">
                         <img
                             src={newsItems[0].img}
@@ -92,13 +91,6 @@ export default function NewsArticle() {
                 </article>
 
             </main>
-
-            <PowerkicksMarqueeSection
-                backgroundColorBlack={false}
-                textIsBlack={true}
-            />
-
-            <Footer backgroundColorBlack={false} textColorWhite={false}></Footer>
         </>
     );
 

@@ -23,7 +23,7 @@ export default function SiteFooter({ theme = "light", sectionRef }) {
     const footerRef = useRef(null);
 
     const headingClass = `mb-4 text-[0.65rem] desktop:mb-6 ${
-        theme === "light" ? "font-semibold" : "font-medium"
+        theme === "light" ? "font-bold" : "font-semibold"
     }`;
 
     useFooterTakeover({ sectionRef, footerRef });
@@ -74,7 +74,7 @@ export default function SiteFooter({ theme = "light", sectionRef }) {
                 <div className="@container mt-20 tablet:mt-[clamp(3rem,7vw,8rem)]">
                     <p className="-translate-x-[0.05em] text-[16.16cqw] leading-none font-semibold tracking-[-0.055em]">POWERKICKS</p>
                 </div>
-                <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-medium uppercase max-phone:mt-6 max-phone:gap-x-2 max-phone:text-[0.4375rem] tablet:mt-6 tablet:font-semibold tablet:text-xs`}>
+                <div className={`${footerGridClass} items-end gap-y-2 text-[0.50rem] font-medium uppercase max-phone:mt-6 max-phone:gap-x-2 max-phone:text-[0.4375rem] tablet:mt-6 tablet:font-semibold tablet:text-[0.65rem]`}>
                     <p className="col-span-full max-phone:col-span-1 phone:mt-6 tablet:mt-0 desktop:col-span-1">© {new Date().getFullYear()} Powerkicks, All rights reserved</p>
 
                     <div className="col-span-full flex flex-wrap items-end justify-between gap-x-6 gap-y-2 max-phone:col-span-1 desktop:col-start-3 desktop:col-span-1">

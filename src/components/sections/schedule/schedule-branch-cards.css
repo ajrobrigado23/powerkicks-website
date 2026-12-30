@@ -47,7 +47,6 @@
         /* Let the last row scroll into view before the next panel covers it. */
         top: min(0px, calc(100dvh - var(--branch-height, 100dvh)));
     }
-    .branch-card:first-of-type:not(.branch-needs-flow) { top: 0; }
     /* Keep Imus pinned until the footer's leading edge reaches the top. */
     .branch-schedules::after {
         content: "";
