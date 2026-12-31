@@ -112,6 +112,8 @@ No automated test suite or coverage threshold is configured. Run lint and build 
 
 ## Agent workflow
 
+Before editing, verify the active WebStorm project root and its checked-out branch with `git worktree list` and `git status -sb`. Make changes and run checks directly in that project on its current branch so the user's `npm run dev` serves the edits. If the session starts in a separate Codex worktree, target the WebStorm folder explicitly. Ask before switching branches or using a different worktree. If the project is ambiguous or inaccessible, confirm the path or request access before editing.
+
 When asked for a plan, propose the affected components and implementation steps, then wait for approval before editing. Preserve existing functionality and user-made changes. Keep edits within the requested scope.
 
 ## Before completing a task
