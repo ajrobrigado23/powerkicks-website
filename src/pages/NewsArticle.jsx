@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import NewsArticleNavbar from "../components/layout/NewsArticleNavbar.jsx";
 import { newsItems } from "../data/news.js";
@@ -20,7 +19,7 @@ function ArticlePhoto({ photo }) {
     );
 }
 
-function Article({ story, nextStory }) {
+function Article({ story }) {
     const { year, month, day } = story;
     const date = year && month && day
         ? [year, String(month).padStart(2, "0"), String(day).padStart(2, "0")].join("-")
@@ -70,16 +69,6 @@ function Article({ story, nextStory }) {
                     </div>
                     {story.img && <div className="tablet:col-span-full"><ArticlePhoto photo={story} /></div>}
                 </div>
-                {nextStory && (
-                    <Link to={`/news/${nextStory.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-x-5 gap-y-2 border-y border-black py-6 focus-visible:outline-offset-4 tablet:grid-cols-12 tablet:gap-x-6">
-                        <span className="col-span-full text-xs font-semibold uppercase tracking-wider tablet:col-span-4">Next story</span>
-                        <span className="tablet:col-span-7">
-                            <span className="block text-xs font-semibold uppercase tracking-wider text-[#A61B1B]">{nextStory.category}</span>
-                            <span className="mt-1 block text-[clamp(1.5rem,3vw,3rem)] leading-tight font-semibold tracking-tight group-hover:underline">{nextStory.title}</span>
-                        </span>
-                        <ArrowRight aria-hidden="true" className="justify-self-end" />
-                    </Link>
-                )}
             </div>
         </article>
     );
@@ -87,15 +76,13 @@ function Article({ story, nextStory }) {
 
 export default function NewsArticle() {
     const { slug } = useParams();
-    const index = newsItems.findIndex((item) => item.slug === slug);
-    const story = newsItems[index];
-    const nextStory = newsItems.length > 1 ? newsItems[(index + 1) % newsItems.length] : null;
+    const story = newsItems.find((item) => item.slug === slug);
 
     return (
         <>
             <NewsArticleNavbar />
             <main>
-                {story ? <Article story={story} nextStory={nextStory} /> : (
+                {story ? <Article story={story} /> : (
                     <div className="space-y-4 border-t px-page-gutter py-6">
                         <h1 className="text-4xl font-semibold">Article not found</h1>
                         <Link className="underline underline-offset-4" to="/news">Browse all news</Link>
