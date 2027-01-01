@@ -1,8 +1,11 @@
 import { Link, useParams } from "react-router-dom";
 import NewsArticleNavbar from "../components/layout/NewsArticleNavbar.jsx";
+import editorialPortrait from "../assets/images/togashi.webp";
 import { newsItems } from "../data/news.js";
 
 const monthFormat = new Intl.DateTimeFormat("en-PH", { month: "short", timeZone: "UTC" });
+
+const eventDateFormat = new Intl.DateTimeFormat("en-PH", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
 function ArticlePhoto({ photo }) {
     return (
@@ -64,16 +67,33 @@ function Article({ story }) {
 
             <div className="px-page-gutter">
                 <div className="grid gap-y-6 py-[clamp(2rem,5vw,5rem)] tablet:grid-cols-2 tablet:gap-x-8 tablet:gap-y-14">
-                    <div>
-                        <h2 className="max-w-[16ch] text-[clamp(2rem,4vw,4rem)] leading-[1.04] font-medium tracking-[-0.045em]">
-                            {story.content?.[0]?.heading || story.category}
-                        </h2>
+                    <div className="flex flex-col justify-between gap-6">
+                        <div>
+                            <h2 className="max-w-[16ch] text-[clamp(2rem,4vw,4rem)] leading-[1.04] font-medium tracking-[-0.045em]">
+                                {story.editorialHeading || story.content?.[0]?.heading || story.category}
+                            </h2>
+                            <p className="mt-3 text-sm font-medium">{story.editorialLabel || story.category}</p>
+                        </div>
+                        <div className="flex items-center gap-3 text-sm leading-tight">
+                            <img className="size-11 rounded-full object-cover" src={editorialPortrait} alt="" loading="lazy" />
+                            <div>
+                                <p className="font-semibold">Powerkicks Taekwondo</p>
+                                <p className="text-neutral-700">Editorial Team</p>
+                            </div>
+                        </div>
                     </div>
                     <div className="max-w-[58ch] space-y-5 text-[clamp(1rem,1.35vw,1.125rem)] leading-relaxed">
-                        {story.description && <p>{story.description}</p>}
+                        {story.eventDate && (
+                            <time className="block text-xs font-semibold tracking-wider text-[#A61B1B] uppercase" dateTime={story.eventDate}>
+                                {eventDateFormat.format(new Date(story.eventDate))}
+                            </time>
+                        )}
+                        {story.description?.split("\n\n").map((paragraph, index) => (
+                            <p key={index}>{paragraph}</p>
+                        ))}
                         {story.content?.map((section, index) => (
                             <div key={section.id ?? index} className="space-y-2">
-                                {index > 0 && section.heading && <h3 className="text-xl font-semibold leading-tight">{section.heading}</h3>}
+                                {section.heading && (index > 0 || story.editorialHeading) && <h3 className="text-xl font-semibold leading-tight">{section.heading}</h3>}
                                 {section.text && <p>{section.text}</p>}
                                 {section.img && <ArticlePhoto photo={section} />}
                             </div>

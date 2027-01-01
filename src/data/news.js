@@ -6,9 +6,17 @@ export const newsItems = [
         id: 1,
         slug: "powerkicks-training-updates",
         category: "Competitions",
+        editorialHeading: "Behind the podium finish",
+        editorialLabel: "Competition Report",
         title: "Powerkicks Taekwondo won 1st runner up in 2026 Cavite Taekwondo Championship",
-        description: " Our mission is to help students grow through disciplined taekwondo training building confidence, focus,\n" +
-            " respect, and strength that extends beyond the mat.",
+        eventDate: "2026-10-20",
+        description: "Powerkicks Taekwondo finished as first runner-up at the 2026 Cavite Taekwondo Championship. " +
+            "For our students, the competition was a chance to put their training to the test against an opponent. " +
+            "On the mat, they had to judge the distance, choose when to attack, and stay composed after each exchange.\n\n" +
+            "In training, we often break those decisions down into small steps. A student might practice stepping in for a kick, " +
+            "then moving out of reach before a partner can counter. In competition, the other athlete sets a different pace. " +
+            "A kick that worked a moment ago might fall short on the next attempt, so our students have to watch their opponent’s feet " +
+            "and adjust their timing.",
         year: "2026",
         month: "10",
         day:"20",
@@ -29,6 +37,8 @@ export const newsItems = [
         id: 2,
         slug: "training-session-updates",
         category: "Training",
+        editorialHeading: "Inside a training session",
+        editorialLabel: "Training Notes",
         title: "Powerkicks Training Updates",
         description: "Latest stories from our training sessions.",
         img: galleryImgOne,
@@ -38,6 +48,8 @@ export const newsItems = [
         id: 3,
         slug: "tournament-highlights",
         category: "Competitions",
+        editorialHeading: "Moments from the tournament",
+        editorialLabel: "Competition Report",
         title: "Tournament Highlights",
         description: "Highlights from Powerkicks competitions.",
         img: galleryImgOne,
@@ -47,6 +59,8 @@ export const newsItems = [
         id: 4,
         slug: "whats-new-at-powerkicks",
         category: "Announcements",
+        editorialHeading: "What’s coming up",
+        editorialLabel: "Club Announcements",
         title: "What's New at Powerkicks",
         description: "Important news and upcoming activities.",
         img: galleryImgOne,
@@ -56,6 +70,8 @@ export const newsItems = [
         id: 5,
         slug: "celebrating-our-athletes",
         category: "Achievements",
+        editorialHeading: "The work behind the achievement",
+        editorialLabel: "Athlete Spotlight",
         title: "Celebrating Our Athletes",
         description: "Recognizing the dedication of our students.",
         img: galleryImgOne,
@@ -65,6 +81,8 @@ export const newsItems = [
         id: 6,
         slug: "life-at-powerkicks-taekwondo",
         category: "Community",
+        editorialHeading: "Beyond the mat",
+        editorialLabel: "Community Stories",
         title: "Life at Powerkicks Taekwondo",
         description: "Stories from our growing community.",
         img: galleryImgOne,
