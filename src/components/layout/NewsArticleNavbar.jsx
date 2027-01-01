@@ -5,7 +5,7 @@ import MenuOverlay from "./MenuOverlay.jsx";
 import {MENU_ITEMS} from "../../data/navigation.js";
 import SlideUpText from "../animations/SlideUpText.jsx";
 
-export default function NewsArticleNavbar() {
+export default function NewsArticleNavbar({ overlay = false }) {
 
     const {
         menuButtonRef,
@@ -17,7 +17,7 @@ export default function NewsArticleNavbar() {
 
     return (
         <>
-            <nav className="relative inset-x-0 top-0 bg-transparent px-page-gutter py-4">
+            <nav className={`inset-x-0 top-0 bg-transparent px-page-gutter py-4 ${overlay ? "absolute z-10 text-white" : "relative"}`}>
                 <div className="flex items-center justify-between">
 
                     {/* Back to news */}
@@ -36,7 +36,7 @@ export default function NewsArticleNavbar() {
 
                     <div className="flex items-center justify-between">
 
-                        <div className="flex gap-6">
+                        <div className="flex gap-3 phone:gap-6">
                             <Button
                                 className="flex h-10 items-center justify-center font-bold rounded-full tracking-wider leading-none text-sm uppercase"
                                 padding="px-4 py-3"
