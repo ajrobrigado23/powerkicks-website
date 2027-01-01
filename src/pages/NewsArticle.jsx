@@ -2,7 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import NewsArticleNavbar from "../components/layout/NewsArticleNavbar.jsx";
 import { newsItems } from "../data/news.js";
 
-const dateFormat = new Intl.DateTimeFormat("en-PH", { dateStyle: "long", timeZone: "UTC" });
+const dateFormat = new Intl.DateTimeFormat("en-PH", { month: "short", year: "numeric", timeZone: "UTC" });
 
 function ArticlePhoto({ photo }) {
     return (
@@ -39,10 +39,27 @@ function Article({ story }) {
                     />
                 )}
                 <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/40 via-35% to-transparent to-75%" />
-                <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-black/75 to-transparent" />
-                <h1 className="max-w-[24ch] text-[clamp(2.125rem,9vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-pretty tablet:w-2/3 tablet:text-[clamp(3rem,4.7vw,5.5rem)]">
-                    {story.title}
-                </h1>
+                <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-64 bg-linear-to-b from-black/75 via-black/45 to-transparent" />
+                {date && (
+                    <time
+                        dateTime={date}
+                        className="absolute top-20 right-page-gutter flex items-start gap-2 font-medium [text-shadow:0_1px_6px_rgb(0_0_0/0.5)]"
+                    >
+                        <span className="mt-1 text-xs font-semibold tracking-wider uppercase tablet:mt-2 tablet:text-sm">
+                            {dateFormat.format(new Date(date))}
+                        </span>
+                        <span className="text-[clamp(4rem,9vw,9rem)] leading-[0.85] tracking-[-0.06em]">{day}</span>
+                    </time>
+                )}
+                <div className="flex w-full flex-col gap-5 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-8">
+                    <h1 className="max-w-[24ch] text-[clamp(2.125rem,9vw,3.25rem)] leading-[1.02] font-medium tablet:text-[clamp(3rem,4.7vw,5.5rem)]">
+                        {story.title}
+                    </h1>
+                    <div className="shrink-0 text-right text-xs leading-snug tablet:text-sm">
+                        <p className="font-semibold tracking-wider">POWERKICKS JOURNAL</p>
+                        <p className="mt-1">{story.category}</p>
+                    </div>
+                </div>
             </header>
 
             <div className="px-page-gutter">
@@ -51,14 +68,8 @@ function Article({ story }) {
                         <h2 className="max-w-[16ch] text-[clamp(2rem,4vw,4rem)] leading-[1.04] font-medium tracking-[-0.045em]">
                             {story.content?.[0]?.heading || story.category}
                         </h2>
-                        {story.content?.[0]?.heading && <p className="mt-3 text-sm font-medium">{story.category}</p>}
                     </div>
                     <div className="max-w-[58ch] space-y-5 text-[clamp(1rem,1.35vw,1.125rem)] leading-relaxed">
-                        {date && (
-                            <time className="block text-xs font-semibold tracking-wider text-[#A61B1B] uppercase" dateTime={date}>
-                                {dateFormat.format(new Date(date))}
-                            </time>
-                        )}
                         {story.description && <p>{story.description}</p>}
                         {story.content?.map((section, index) => (
                             <div key={section.id ?? index} className="space-y-2">
