@@ -27,7 +27,7 @@ function Article({ story }) {
 
     return (
         <article className="bg-[#EAE8DF] pb-[clamp(2rem,5vw,5rem)] text-black">
-            <header className="relative isolate flex min-h-[clamp(25rem,110vw,36rem)] items-end bg-neutral-900 px-page-gutter pt-36 pb-[clamp(1.75rem,4vw,4rem)] text-white tablet:min-h-[clamp(26rem,41vw,42rem)]">
+            <header className="relative isolate flex min-h-[clamp(29.5rem,110vw_+_4.5rem,40.5rem)] items-end bg-neutral-900 px-page-gutter pt-52 pb-[clamp(1.75rem,4vw,4rem)] text-white tablet:min-h-[clamp(30.5rem,41vw_+_4.5rem,46.5rem)]">
                 {story.img && (
                     <img
                         className="absolute inset-0 -z-20 size-full object-cover"
@@ -38,7 +38,8 @@ function Article({ story }) {
                         decoding="async"
                     />
                 )}
-                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/40 to-transparent" />
+                <div aria-hidden="true" className="absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/40 via-35% to-transparent to-75%" />
+                <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-40 bg-linear-to-b from-black/75 to-transparent" />
                 <h1 className="max-w-[24ch] text-[clamp(2.125rem,9vw,3.25rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-pretty tablet:w-2/3 tablet:text-[clamp(3rem,4.7vw,5.5rem)]">
                     {story.title}
                 </h1>
@@ -80,7 +81,7 @@ export default function NewsArticle() {
 
     return (
         <>
-            <NewsArticleNavbar />
+            <NewsArticleNavbar overlay={Boolean(story)} />
             <main>
                 {story ? <Article story={story} /> : (
                     <div className="space-y-4 border-t px-page-gutter py-6">
