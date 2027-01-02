@@ -7,6 +7,8 @@ const monthFormat = new Intl.DateTimeFormat("en-PH", { month: "short", timeZone:
 
 const eventDateFormat = new Intl.DateTimeFormat("en-PH", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 
+const readingColumn = "space-y-5 text-[clamp(1rem,1.35vw,1.125rem)] leading-relaxed tablet:col-start-2 tablet:max-w-[46ch]";
+
 function ArticlePhoto({ photo }) {
     return (
         <figure>
@@ -29,7 +31,7 @@ function Article({ story }) {
         : null;
 
     return (
-        <article className="bg-[#EAE8DF] pb-[clamp(2rem,5vw,5rem)] text-black">
+        <article className="bg-[#EAE8DF] text-black">
             <header className="relative isolate flex min-h-[clamp(29.5rem,110vw_+_4.5rem,40.5rem)] items-end bg-neutral-900 px-page-gutter pt-52 pb-[clamp(1.75rem,4vw,4rem)] text-white tablet:min-h-[clamp(30.5rem,41vw_+_4.5rem,46.5rem)]">
                 {story.img && (
                     <img
@@ -66,7 +68,7 @@ function Article({ story }) {
             </header>
 
             <div className="px-page-gutter">
-                <div className="grid gap-y-6 py-[clamp(2rem,5vw,5rem)] tablet:grid-cols-2 tablet:gap-x-8 tablet:gap-y-14">
+                <div className="grid gap-y-6 py-[clamp(2rem,5vw,5rem)] tablet:grid-cols-[3fr_2fr] tablet:gap-x-8 tablet:gap-y-14">
                     <div className="flex flex-col justify-between gap-6">
                         <div>
                             <h2 className="max-w-[16ch] text-[clamp(2rem,4vw,4rem)] leading-[1.04] font-medium tracking-[-0.045em]">
@@ -82,7 +84,7 @@ function Article({ story }) {
                             </div>
                         </div>
                     </div>
-                    <div className="max-w-[58ch] space-y-5 text-[clamp(1rem,1.35vw,1.125rem)] leading-relaxed">
+                    <div className={readingColumn}>
                         {story.eventDate && (
                             <time className="block text-xs font-semibold tracking-wider text-[#A61B1B] uppercase" dateTime={story.eventDate}>
                                 {eventDateFormat.format(new Date(story.eventDate))}
@@ -91,15 +93,19 @@ function Article({ story }) {
                         {story.description?.split("\n\n").map((paragraph, index) => (
                             <p key={index}>{paragraph}</p>
                         ))}
-                        {story.content?.map((section, index) => (
-                            <div key={section.id ?? index} className="space-y-2">
-                                {section.heading && (index > 0 || story.editorialHeading) && <h3 className="text-xl font-semibold leading-tight">{section.heading}</h3>}
-                                {section.text && <p>{section.text}</p>}
-                                {section.img && <ArticlePhoto photo={section} />}
-                            </div>
-                        ))}
                     </div>
                     {story.img && <div className="tablet:col-span-full"><ArticlePhoto photo={story} /></div>}
+                    {story.content?.length > 0 && (
+                        <div className={readingColumn}>
+                            {story.content?.map((section, index) => (
+                                <div key={section.id ?? index} className="space-y-2">
+                                    {section.heading && (index > 0 || story.editorialHeading) && <h3 className="text-xl font-semibold leading-tight">{section.heading}</h3>}
+                                    {section.text && <p>{section.text}</p>}
+                                    {section.img && <ArticlePhoto photo={section} />}
+                                </div>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </div>
         </article>
