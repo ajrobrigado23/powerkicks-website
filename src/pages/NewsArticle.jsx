@@ -99,7 +99,7 @@ function Article({ story }) {
                         <div className={readingColumn}>
                             {story.content?.map((section, index) => (
                                 <div key={section.id ?? index} className="space-y-2">
-                                    {section.heading && (index > 0 || story.editorialHeading) && <h3 className="text-xl font-semibold leading-tight">{section.heading}</h3>}
+                                    {section.heading && (index > 0 || story.editorialHeading) && <h3 className="pt-2 text-xl font-semibold leading-tight">{section.heading}</h3>}
                                     {section.text && <p>{section.text}</p>}
                                     {section.img && <ArticlePhoto photo={section} />}
                                 </div>
