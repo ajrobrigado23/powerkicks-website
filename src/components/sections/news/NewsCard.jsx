@@ -1,8 +1,12 @@
 import { Link } from "react-router-dom";
 import SlideUpText from "../../animations/SlideUpText.jsx";
 
+const sentences = new Intl.Segmenter("en", { granularity: "sentence" });
+
 export default function NewsCard({ story }) {
     const { title, category, description, img, day, month, year, slug } = story;
+    const [first, second] = sentences.segment(description?.trim() ?? "");
+    const preview = [first, second].map((sentence) => sentence?.segment.trim()).join(" ").trim();
     const date = year && month && day ? new Date(year, month - 1, day) : null;
 
     return (
@@ -21,12 +25,12 @@ export default function NewsCard({ story }) {
                 {title}
             </h3>
             <p className="mt-5 max-w-[55ch] text-[clamp(0.9375rem,3.5cqw,1.125rem)] leading-relaxed text-[#7F7F7F]">
-                {description}
+                {preview}
             </p>
             {slug && (
-                <Link to={`/news/${slug}`} aria-label={`Read article: ${title}`}
+                <Link to={`/news/${slug}`} aria-label={`Read more: ${title}`}
                     className="mt-3 inline-flex min-h-11 items-center text-xs font-bold tracking-wide uppercase focus-visible:outline-offset-4">
-                    <SlideUpText isArrowRight>Read article</SlideUpText>
+                    <SlideUpText isArrowRight>Read more</SlideUpText>
                 </Link>
             )}
         </article>
