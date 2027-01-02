@@ -24,6 +24,11 @@ export const newsItems = [
         imageAlt: "Two taekwondo athletes wearing red and blue sparring gear.",
         content: [
             {
+                text: "Sometimes the best decision is to wait. If an opponent steps back just as you start to kick, " +
+                    "it can be tempting to chase them across the mat. Taking a moment to reset your stance gives you " +
+                    "time to see what they do next and choose a better moment to move in."
+            },
+            {
                 heading: "Training with Purpose",
                 text: "Our athletes continue to develop their skills, discipline, and confidence through regular training sessions."
             },
